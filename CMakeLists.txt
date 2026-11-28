@@ -126,6 +126,15 @@ endif()
 
 install(TARGETS ghostwriter ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
 
+# With MSVC, ghostwriter links cmark-gfm dynamically (see src/CMakeLists.txt).
+# The cmark-gfm subdirectory is EXCLUDE_FROM_ALL, so its own install rules are
+# skipped; install the DLLs here so that the installed ghostwriter can start.
+if(MSVC)
+    install(TARGETS libcmark-gfm libcmark-gfm-extensions
+        RUNTIME DESTINATION ${KDE_INSTALL_BINDIR}
+    )
+endif()
+
 ecm_install_icons(
     ICONS ${ICON_FILES}
     DESTINATION ${KDE_INSTALL_ICONDIR}
