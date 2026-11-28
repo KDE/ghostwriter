@@ -137,3 +137,5 @@ set_target_properties(ghostwriter PROPERTIES
     MACOSX_BUNDLE ON
 )
 
+ecm_add_app_icon(ghostwriter ICONS ${ICON_FILES})
+

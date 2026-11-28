@@ -73,16 +73,7 @@ set_package_properties(KF${KF_MAJOR_VERSION}DocTools PROPERTIES DESCRIPTION
     TYPE OPTIONAL
 )
 
-set(CMARK_TESTS OFF)
-add_subdirectory(3rdparty/cmark-gfm EXCLUDE_FROM_ALL)
-add_subdirectory(src)
-
-if(KF${QT_MAJOR_VERSION}DocTools_FOUND)
-    kdoctools_install(po)
-    add_subdirectory(doc)
-endif()
-
-# Add icon files to the application's source files to have CMake bundle them in the executable.
+# Icon files, bundled in the executable by src/CMakeLists.txt and installed below.
 set(ICONS_FOLDER ${CMAKE_CURRENT_SOURCE_DIR}/resources/icons)
 
 set(ICON_FILES
@@ -95,8 +86,14 @@ set(ICON_FILES
     ${ICONS_FOLDER}/256-apps-ghostwriter.png
 )
 
-ecm_add_app_icon(ICONS_SOURCES ICONS ${ICON_FILES})
-target_sources(ghostwriter PRIVATE ${ICONS_SOURCES})
+set(CMARK_TESTS OFF)
+add_subdirectory(3rdparty/cmark-gfm EXCLUDE_FROM_ALL)
+add_subdirectory(src)
+
+if(KF${QT_MAJOR_VERSION}DocTools_FOUND)
+    kdoctools_install(po)
+    add_subdirectory(doc)
+endif()
 
 if(BUILD_TESTING)
    add_subdirectory(autotest)
