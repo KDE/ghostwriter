@@ -156,6 +156,7 @@
   <url type="homepage">https://ghostwriter.kde.org</url>
   <url type="bugtracker">https://bugs.kde.org</url>
   <url type="donation">https://kde.org/community/donations/?app=ghostwriter</url>
+  <url type="vcs-browser">https://invent.kde.org/office/ghostwriter/</url>
   <developer_name>Megan Conkle</developer_name>
   <developer_name xml:lang="ar">ميغان كونكل</developer_name>
   <developer_name xml:lang="ca">Megan Conkle</developer_name>
