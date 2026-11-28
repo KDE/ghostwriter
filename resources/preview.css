@@ -150,7 +150,7 @@ pre code, pre tt {
 blockquote {
     color: $block-quote-color;
     background-color: transparent;
-    border-left: 4px solid $separator-color;
+    border-inline-start: 4px solid $separator-color;
     padding: 0 15px;
 }
 
@@ -163,6 +163,11 @@ hr {
 
 ul, ol {
     line-height: 2;
+    padding-inline-end: 40px;
+}
+
+li {
+    text-align: start;
 }
 
 kbd {

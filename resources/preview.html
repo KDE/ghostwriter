@@ -32,6 +32,34 @@ SPDX-License-Identifier: GPL-3.0-or-later
         <div id="livepreviewplaceholder"><p></p></div>
         <script language='Javascript' type='text/javascript'>
 
+            // Let the browser choose the text direction of each block from its
+            // content, so that right-to-left paragraphs are aligned to the
+            // right in the preview.
+            var bidiBlockTags = ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+                                 'ul', 'ol', 'li', 'blockquote'];
+
+            var parserOptions = {
+                replace: function(domNode) {
+                    if (!domNode.attribs
+                            || (bidiBlockTags.indexOf(domNode.name) < 0)
+                            || domNode.attribs.dir) {
+                        return;
+                    }
+
+                    // A paragraph inside a block quote or a list item takes the
+                    // direction of its container, which is detected from the
+                    // whole content of the container.
+                    var parentName = domNode.parent ? domNode.parent.name : null;
+
+                    if (('p' === domNode.name)
+                            && (('blockquote' === parentName) || ('li' === parentName))) {
+                        return;
+                    }
+
+                    domNode.attribs.dir = 'auto';
+                }
+            };
+
             class LivePreview extends React.Component {
                 constructor(props) {
                     super(props);
@@ -172,7 +200,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
                 render() {
                     return React.createElement('div', null,
-                        HTMLReactParser(this.getLivePreviewContent()));
+                        HTMLReactParser(this.getLivePreviewContent(), parserOptions));
                 }
             }
 
