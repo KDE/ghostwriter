@@ -161,8 +161,11 @@ int main(int argc, char *argv[])
 
     QCommandLineOption renderingOption("disable-gpu",
         QCoreApplication::translate("main", "Disables GPU acceleration."));
+    QCommandLineOption readingModeOption("reading-mode",
+        QCoreApplication::translate("main", "Starts in HTML preview mode."));
 
     clParser.addOption(renderingOption);
+    clParser.addOption(readingModeOption);
     clParser.process(app);
     aboutData.processCommandLine(&clParser);
 
@@ -176,8 +179,11 @@ int main(int argc, char *argv[])
 
     // Note: --disable-gpu option was already processed. We added it here
     //       only so it is displayed in the help output.
-    ghostwriter::MainWindow window(filePath);
-
+    const ghostwriter::MainWindow::StartupOptions windowOptions{
+        .filePath = filePath,
+        .startInHtmlPreview = clParser.isSet(readingModeOption)
+    };
+    ghostwriter::MainWindow window(windowOptions);
     window.show();
     return app.exec();
 }

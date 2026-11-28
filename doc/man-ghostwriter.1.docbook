@@ -64,6 +64,12 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 <para>Disable GPU acceleration.</para>
   </listitem>
   </varlistentry>
+  <varlistentry>
+  <term><option>--reading-mode</option></term>
+  <listitem>
+<para>Start in HTML preview mode.</para>
+  </listitem>
+  </varlistentry>
 </variablelist>
 </refsect1>
 

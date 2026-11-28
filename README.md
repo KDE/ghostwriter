@@ -122,6 +122,10 @@ An option to disable GPU acceleration `--disable-gpu` is also available.  Simply
 
     $ ghostwriter --disable-gpu
 
+Use `--reading-mode` to start directly in HTML preview mode:
+
+    $ ghostwriter --reading-mode myfile.md
+
 A scenario where you may consider using software rendering would be if compiling against Qt 6 on Windows, and running the application in full screen mode.  See the documented bug under the Windows build instructions above for further details.  Note that the application may inconsistently launch on Windows with GPU acceleration disabled, and it may take several attempts before you can start it successfully.
 
 ## Additional Markdown Processors

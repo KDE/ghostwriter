@@ -53,7 +53,13 @@ class MainWindow : public QMainWindow
     Q_OBJECT
 
 public:
-    explicit MainWindow(const QString &filePath = QString(), QWidget *parent = nullptr);
+    struct StartupOptions {
+        QString filePath;
+        bool startInHtmlPreview = false;
+    };
+
+    explicit MainWindow(StartupOptions options, QWidget *parent = nullptr);
+    explicit MainWindow(QWidget *parent = nullptr);
     virtual ~MainWindow();
 
 protected:
@@ -67,7 +73,6 @@ private slots:
     void quitApplication();
     void changeTheme();
     void openPreferencesDialog();
-    void toggleHtmlPreview(bool checked);
     void toggleHemingwayMode(bool checked);
     void toggleFocusMode(bool checked);
     void toggleFullScreen(bool checked);
@@ -103,6 +108,7 @@ private:
     FindReplace* findReplace;
     QSplitter *previewSplitter;
     QSplitter *splitter;
+    QList<int> splitPreviewSizes;
     DocumentManager *documentManager;
     ThemeRepository *themeRepo;
     Theme theme;
@@ -137,6 +143,15 @@ private:
     KHelpMenu *m_helpMenu;
 
     KActionCollection *actionCollection() const;
+
+    enum class PreviewMode {
+        MarkdownOnly,
+        MarkdownAndHtml,
+        HtmlOnly
+    };
+
+    void setPreviewMode(PreviewMode mode);
+    void adjustPreviewSizes(PreviewMode mode);
 
     QMenu *addMenuBarMenu(const QString &name);
 

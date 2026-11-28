@@ -148,6 +148,9 @@ public:
     bool htmlPreviewVisible() const;
     void setHtmlPreviewVisible(bool visible);
 
+    bool editorPreviewVisible() const;
+    void setEditorPreviewVisible(bool visible);
+
     bool sidebarVisible() const;
     void setSidebarVisible(bool visible);
 

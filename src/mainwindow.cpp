@@ -5,6 +5,7 @@
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
+#include <QActionGroup>
 #include <QApplication>
 #include <QClipboard>
 #include <QDesktopServices>
@@ -78,10 +79,10 @@ enum SidebarTabIndex {
     LastSidebarTab = CheatSheetSidebarTab
 };
 
-MainWindow::MainWindow(const QString &filePath, QWidget *parent)
+MainWindow::MainWindow(StartupOptions options, QWidget *parent)
     : QMainWindow(parent)
 {
-    Bookmark fileToOpen(filePath);
+    Bookmark fileToOpen(options.filePath);
 
     focusModeEnabled = false;
     appSettings = AppSettings::instance();
@@ -93,6 +94,11 @@ MainWindow::MainWindow(const QString &filePath, QWidget *parent)
     setupGui();
     setupActions();
 
+    if (options.startInHtmlPreview) {
+        appAction(AppActions::HtmlOnlyPreview)->setChecked(true);
+        setPreviewMode(PreviewMode::HtmlOnly);
+    }
+
     setWindowTitle(documentManager->document()->displayName() + "[*] - " + qAppName());
 
     // If the file specified as a command line argument does not exist, then
@@ -102,7 +108,7 @@ MainWindow::MainWindow(const QString &filePath, QWidget *parent)
         if (!file.open(QIODevice::WriteOnly)) {
             // Trigger opening an untitled, new document instead.
             fileToOpen = Bookmark();
-            MessageBoxHelper::critical(this, tr("Could not create file: %1").arg(filePath), file.errorString());
+            MessageBoxHelper::critical(this, tr("Could not create file: %1").arg(options.filePath), file.errorString());
         } else {
             file.close();
         }
@@ -173,6 +179,11 @@ MainWindow::MainWindow(const QString &filePath, QWidget *parent)
     } else {
         documentManager->createUntitled();
     }
+}
+
+MainWindow::MainWindow(QWidget *parent)
+    : MainWindow(StartupOptions{}, parent)
+{
 }
 
 MainWindow::~MainWindow()
@@ -328,11 +339,18 @@ void MainWindow::openPreferencesDialog()
     preferencesDialog->show();
 }
 
-void MainWindow::toggleHtmlPreview(bool checked)
+void MainWindow::setPreviewMode(PreviewMode mode)
 {
-    htmlPreview->setVisible(checked);
+    const bool showMarkdown = mode != PreviewMode::HtmlOnly;
+    const bool showHtml = mode != PreviewMode::MarkdownOnly;
+
+    editor->setVisible(showMarkdown);
+    htmlPreview->setVisible(showHtml);
     htmlPreview->updatePreview();
-    appSettings->setHtmlPreviewVisible(checked);
+
+    appSettings->setEditorPreviewVisible(showMarkdown);
+    appSettings->setHtmlPreviewVisible(showHtml);
+    adjustPreviewSizes(mode);
     this->update();
     adjustEditor();
 }
@@ -824,8 +842,50 @@ void MainWindow::setupActions()
     m_actions->connect(AppActions::FullScreen, this, &MainWindow::toggleFullScreen);
     appAction(AppActions::DistractionFreeMode)->setChecked(false);
     m_actions->connect(AppActions::DistractionFreeMode, this, &MainWindow::toggleFocusMode);
-    appAction(AppActions::Preview)->setChecked(appSettings->htmlPreviewVisible());
-    m_actions->connect(AppActions::Preview, this, &MainWindow::toggleHtmlPreview);
+
+    auto *previewActionGroup = new QActionGroup(this);
+    previewActionGroup->setExclusive(true);
+    previewActionGroup->addAction(appAction(AppActions::MarkdownOnlyPreview));
+    previewActionGroup->addAction(appAction(AppActions::MarkdownAndHtmlPreview));
+    previewActionGroup->addAction(appAction(AppActions::HtmlOnlyPreview));
+
+    PreviewMode previewMode = PreviewMode::MarkdownAndHtml;
+    if (appSettings->editorPreviewVisible() && !appSettings->htmlPreviewVisible()) {
+        previewMode = PreviewMode::MarkdownOnly;
+    } else if (!appSettings->editorPreviewVisible() && appSettings->htmlPreviewVisible()) {
+        previewMode = PreviewMode::HtmlOnly;
+    }
+
+    switch (previewMode) {
+    case PreviewMode::MarkdownOnly:
+        appAction(AppActions::MarkdownOnlyPreview)->setChecked(true);
+        break;
+    case PreviewMode::MarkdownAndHtml:
+        appAction(AppActions::MarkdownAndHtmlPreview)->setChecked(true);
+        break;
+    case PreviewMode::HtmlOnly:
+        appAction(AppActions::HtmlOnlyPreview)->setChecked(true);
+        break;
+    }
+
+    m_actions->connect(AppActions::MarkdownOnlyPreview, this, [this]() {
+        setPreviewMode(PreviewMode::MarkdownOnly);
+    });
+    m_actions->connect(AppActions::MarkdownAndHtmlPreview, this, [this]() {
+        setPreviewMode(PreviewMode::MarkdownAndHtml);
+    });
+    m_actions->connect(AppActions::HtmlOnlyPreview, this, [this]() {
+        setPreviewMode(PreviewMode::HtmlOnly);
+    });
+    m_actions->connect(AppActions::CyclePreviewMode, this, [this]() {
+        if (appAction(AppActions::MarkdownOnlyPreview)->isChecked()) {
+            appAction(AppActions::MarkdownAndHtmlPreview)->trigger();
+        } else if (appAction(AppActions::MarkdownAndHtmlPreview)->isChecked()) {
+            appAction(AppActions::HtmlOnlyPreview)->trigger();
+        } else {
+            appAction(AppActions::MarkdownOnlyPreview)->trigger();
+        }
+    });
     m_actions->connect(AppActions::HemingwayMode, this, &MainWindow::toggleHemingwayMode);
     appAction(AppActions::DarkMode)->setChecked(appSettings->darkModeEnabled());
     m_actions->connect(AppActions::DarkMode, this, [this](bool enabled) {
@@ -881,6 +941,7 @@ void MainWindow::setupGui()
 
     editor = new MarkdownEditor(document, theme.lightColorScheme(), this);
     editor->setMinimumWidth(0.1 * qApp->primaryScreen()->size().width());
+    editor->setVisible(appSettings->editorPreviewVisible());
     editor->setFont(appSettings->editorFont().family(), appSettings->editorFont().pointSize());
     editor->setUseUnderlineForEmphasis(appSettings->useUnderlineForEmphasis());
     editor->setEnableLargeHeadingSizes(appSettings->largeHeadingSizesEnabled());
@@ -1003,9 +1064,20 @@ void MainWindow::setupGui()
         splitter->restoreState(windowSettings.value(GW_SPLITTER_GEOMETRY_KEY).toByteArray());
     }
 
+    if (editor->isVisible() && htmlPreview->isVisible()) {
+        splitPreviewSizes = splitter->sizes();
+    }
+
     connect(splitter, &QSplitter::splitterMoved, splitter, [this](int pos, int index) {
         Q_UNUSED(pos)
-        Q_UNUSED(index)
+
+        // Preserve the editor-to-HTML-preview ratio when the sidebar is resized.
+        if (index == 1 && editor->isVisible() && htmlPreview->isVisible()) {
+            adjustPreviewSizes(PreviewMode::MarkdownAndHtml);
+        } else if (index == 2 && editor->isVisible() && htmlPreview->isVisible()) {
+            splitPreviewSizes = splitter->sizes();
+        }
+
         adjustEditor();
     });
 
@@ -1102,7 +1174,10 @@ void MainWindow::setupMenuBar()
     menu = addMenuBarMenu(tr("&View"));
     menu->addAction(appAction(AppActions::FullScreen));
     menu->addAction(appAction(AppActions::DistractionFreeMode));
-    menu->addAction(appAction(AppActions::Preview));
+    menu->addAction(appAction(AppActions::MarkdownOnlyPreview));
+    menu->addAction(appAction(AppActions::MarkdownAndHtmlPreview));
+    menu->addAction(appAction(AppActions::HtmlOnlyPreview));
+    menu->addAction(appAction(AppActions::CyclePreviewMode));
     menu->addAction(appAction(AppActions::HemingwayMode));
     menu->addAction(appAction(AppActions::DarkMode));
     menu->addSeparator();
@@ -1226,13 +1301,37 @@ void MainWindow::setupStatusBar()
     rightLayout->addWidget(button, 0, Qt::AlignRight);
     statusBarWidgets.append(button);
 
-    button = new QToolButton();
-    button->setDefaultAction(appAction(AppActions::Preview));
+    QWidget *previewModeButtonGroup = new QWidget(rightWidget);
+    previewModeButtonGroup->setObjectName("previewModeButtonGroup");
+    QHBoxLayout *previewModeButtonLayout = new QHBoxLayout(previewModeButtonGroup);
+    previewModeButtonLayout->setContentsMargins(1, 1, 1, 1);
+
+    button = new QToolButton(previewModeButtonGroup);
+    button->setDefaultAction(appAction(AppActions::MarkdownOnlyPreview));
+    button->setIcon(secondaryIconTheme->icon("outline"));
+    button->setIconSize(QSize(16, 16));
+    button->setObjectName("markdownOnlyPreviewButton");
+    button->setFocusPolicy(Qt::NoFocus);
+    previewModeButtonLayout->addWidget(button);
+
+    button = new QToolButton(previewModeButtonGroup);
+    button->setDefaultAction(appAction(AppActions::MarkdownAndHtmlPreview));
+    button->setIcon(secondaryIconTheme->icon("split-preview"));
+    button->setIconSize(QSize(16, 16));
+    button->setObjectName("markdownAndHtmlPreviewButton");
+    button->setFocusPolicy(Qt::NoFocus);
+    previewModeButtonLayout->addWidget(button);
+
+    button = new QToolButton(previewModeButtonGroup);
+    button->setDefaultAction(appAction(AppActions::HtmlOnlyPreview));
     button->setIcon(secondaryIconTheme->icon("live-preview"));
     button->setIconSize(QSize(16, 16));
+    button->setObjectName("htmlOnlyPreviewButton");
     button->setFocusPolicy(Qt::NoFocus);
-    rightLayout->addWidget(button, 0, Qt::AlignRight);
-    statusBarWidgets.append(button);
+    previewModeButtonLayout->addWidget(button);
+
+    rightLayout->addWidget(previewModeButtonGroup, 0, Qt::AlignRight);
+    statusBarWidgets.append(previewModeButtonGroup);
 
     button = new QToolButton();
     button->setDefaultAction(appAction(AppActions::HemingwayMode));
@@ -1391,27 +1490,50 @@ void MainWindow::setupSidebar()
 
 void MainWindow::adjustEditor()
 {
-    // Make sure editor size is updated.
-    qApp->processEvents();
-
-    int width = this->width();
-    int sidebarWidth = 0;
-
-    // Make sure live preview does not crowd out editor.
-    // It should not take up more than 50% of the window space
-    // left after the sidebar is accounted for.
-    //
-    if (sidebar->isVisible()) {
-        sidebarWidth = sidebar->width();
-    }
-
-    htmlPreview->setMaximumWidth((width - sidebarWidth) / 2);
-
     // Resize the editor's margins.
     editor->setupPaperMargins();
 
     // Scroll to cursor position.
     editor->centerCursor();
+}
+
+void MainWindow::adjustPreviewSizes(PreviewMode mode)
+{
+    const QList<int> currentSizes = splitter->sizes();
+    if (currentSizes.size() < 3) {
+        return;
+    }
+
+    QList<int> sizes = currentSizes;
+    const int previewWidth = sizes.at(1) + sizes.at(2);
+
+    switch (mode) {
+    case PreviewMode::MarkdownOnly:
+        sizes[1] = previewWidth;
+        sizes[2] = 0;
+        break;
+    case PreviewMode::MarkdownAndHtml:
+        if (splitPreviewSizes.size() >= 3 && splitPreviewSizes.at(1) > 0 && splitPreviewSizes.at(2) > 0) {
+            const int previousPreviewWidth = splitPreviewSizes.at(1) + splitPreviewSizes.at(2);
+            sizes[1] = previewWidth * splitPreviewSizes.at(1) / previousPreviewWidth;
+        } else {
+            sizes[1] = previewWidth / 2;
+        }
+        sizes[2] = previewWidth - sizes[1];
+        break;
+    case PreviewMode::HtmlOnly:
+        sizes[1] = 0;
+        sizes[2] = previewWidth;
+        break;
+    }
+
+    if (sizes != currentSizes) {
+        splitter->setSizes(sizes);
+    }
+
+    if (mode == PreviewMode::MarkdownAndHtml && sizes[1] > 0 && sizes[2] > 0) {
+        splitPreviewSizes = sizes;
+    }
 }
 
 void MainWindow::applyTheme()

@@ -47,11 +47,19 @@
     width: -webkit-calc(100% - 16px);
     height: inherit;
     left: 0px;
+    right: 8px;
     top: 8px;
     bottom: 0px;
     background: $background-color;
     margin: 0;
     padding: 5px;
+}
+
+#livepreviewplaceholder > div {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 80ch;
+    margin: 0 auto;
 }
 
 body {

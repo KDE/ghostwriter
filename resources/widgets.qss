@@ -238,6 +238,27 @@ QMainWindow QPlainTextEdit {
     font-size: $editor-font-size;
 }
 
+QWidget#previewModeButtonGroup {
+    background-color: $tertiary-fill-color;
+    border: 0;
+    border-radius: 3px;
+}
+
+QToolButton#markdownOnlyPreviewButton,
+QToolButton#markdownAndHtmlPreviewButton,
+QToolButton#htmlOnlyPreviewButton {
+    background-color: transparent;
+}
+
+QToolButton#markdownOnlyPreviewButton:hover,
+QToolButton#markdownAndHtmlPreviewButton:hover,
+QToolButton#htmlOnlyPreviewButton:hover,
+QToolButton#markdownOnlyPreviewButton:checked,
+QToolButton#markdownAndHtmlPreviewButton:checked,
+QToolButton#htmlOnlyPreviewButton:checked {
+    background-color: $fill-color-hover;
+}
+
 QMainWindow QSplitter::handle {
     border: 0;
     padding: 0;

@@ -96,7 +96,10 @@ public:
         // View Menu
         FullScreen,
         DistractionFreeMode,
-        Preview,
+        MarkdownOnlyPreview,
+        MarkdownAndHtmlPreview,
+        HtmlOnlyPreview,
+        CyclePreviewMode,
         HemingwayMode,
         DarkMode,
         ShowMenubar,
