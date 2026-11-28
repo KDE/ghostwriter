@@ -1,4 +1,4 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2014-2026 Megan Conkle <megan.conkle@kdemail.net>
  * SPDX-FileCopyrightText: 2014 Aurélien Gâteau <agateau@kde.org>
  * SPDX-FileCopyrightText: 2015 Alex Merry <alex.merry@kde.org>
@@ -886,27 +886,15 @@ AppSettings::AppSettings()
 
 QString AppSettingsPrivate::firstAvailableFont(const QStringList& fontList) const
 {
-    QFontDatabase fontDb;
-    QStringList fontFamilies = fontDb.families();
+    const QStringList fontFamilies = QFontDatabase::families();
 
     // Pick the first font in the list of preferredFonts that is installed
     // (i.e., in the font database) to use as the default font on the very
     // first start up of this program.
     //
-    bool fontMatchFound = false;
-
     for (int i = 0; i < fontList.size(); i++)
     {
-        fontMatchFound =
-            std::binary_search
-            (
-                fontFamilies.begin(),
-                fontFamilies.end(),
-                fontList[i]
-            );
-
-        if (fontMatchFound)
-        {
+        if (fontFamilies.contains(fontList[i])) {
             return fontList[i];
         }
     }
