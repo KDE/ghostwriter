@@ -809,6 +809,7 @@ void MainWindow::setupActions()
     m_actions->connect(AppActions::CodeFences, editor, &MarkdownEditor::insertCodeFences);
     m_actions->connect(AppActions::BlockQuote, editor, &MarkdownEditor::createBlockquote);
     m_actions->connect(AppActions::StripBlockQuote, editor, &MarkdownEditor::removeBlockquote);
+    m_actions->connect(AppActions::ToggleTextDirection, editor, &MarkdownEditor::toggleTextDirection);
     m_actions->connect(AppActions::BulletListAsterisk, editor, &MarkdownEditor::createBulletListWithAsteriskMarker);
     m_actions->connect(AppActions::BulletListMinus, editor, &MarkdownEditor::createBulletListWithMinusMarker);
     m_actions->connect(AppActions::BulletListPlus, editor, &MarkdownEditor::createBulletListWithPlusMarker);
@@ -1093,6 +1094,8 @@ void MainWindow::setupMenuBar()
     menu->addSeparator();
     menu->addAction(appAction(AppActions::TaskList));
     menu->addAction(appAction(AppActions::TaskComplete));
+    menu->addSeparator();
+    menu->addAction(appAction(AppActions::ToggleTextDirection));
 
     // View Menu
 

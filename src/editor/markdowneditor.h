@@ -236,6 +236,14 @@ public slots:
     void strikethrough();
 
     /**
+     * Toggles forced left-to-right or right-to-left text direction
+     * for the current paragraph, overriding automatic direction
+     * detection. This only affects the visual presentation of the
+     * text and does not modify the underlying Markdown content.
+     */
+    void toggleTextDirection();
+
+    /**
      * Inserts Code Block.
      */
     void insertCodeFences();

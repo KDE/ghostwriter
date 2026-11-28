@@ -482,13 +482,29 @@ void MarkdownEditor::paintEvent(QPaintEvent *event)
         // Credit goes to Patrizio Bekerle (qmarkdowntextedit) for discovering
         // this workaround.
         //
-        if (block.text().isRightToLeft()) {
-            QTextLayout *layout = block.layout();
-            QTextOption opt = document()->defaultTextOption();
+        // A direction forced by the user (see toggleTextDirection()) takes
+        // precedence over the automatic detection based on the text.
+        Qt::LayoutDirection forcedDirection = block.blockFormat().layoutDirection();
+        bool useRtl = block.text().isRightToLeft();
+
+        if (Qt::RightToLeft == forcedDirection) {
+            useRtl = true;
+        } else if (Qt::LeftToRight == forcedDirection) {
+            useRtl = false;
+        }
+
+        QTextLayout *layout = block.layout();
+        QTextOption opt = document()->defaultTextOption();
+
+        if (useRtl) {
             opt = QTextOption(Qt::AlignRight);
             opt.setTextDirection(Qt::RightToLeft);
-            layout->setTextOption(opt);
+        } else if (Qt::LeftToRight == forcedDirection) {
+            opt.setTextDirection(Qt::LeftToRight);
+            opt.setAlignment(Qt::AlignLeft);
         }
+
+        layout->setTextOption(opt);
 
         block = block.next();
         firstVisible = false;
@@ -1130,6 +1146,51 @@ void MarkdownEditor::strikethrough()
     
     InlineMarkupToggle toggle(MarkdownNode::Strikethrough);
     toggle(this);
+}
+
+void MarkdownEditor::toggleTextDirection()
+{
+    QTextCursor cursor = this->textCursor();
+    QTextBlock block;
+    QTextBlock end;
+
+    if (cursor.hasSelection()) {
+        block = this->document()->findBlock(cursor.selectionStart());
+        end = this->document()->findBlock(cursor.selectionEnd()).next();
+    } else {
+        block = cursor.block();
+        end = block.next();
+    }
+
+    // Cycle the direction based on the first block (auto -> RTL -> LTR -> auto),
+    // so every block in the selection ends up with the same direction.
+    Qt::LayoutDirection direction = block.blockFormat().layoutDirection();
+
+    switch (direction) {
+    case Qt::LayoutDirectionAuto:
+        direction = Qt::RightToLeft;
+        break;
+    case Qt::RightToLeft:
+        direction = Qt::LeftToRight;
+        break;
+    case Qt::LeftToRight:
+        direction = Qt::LayoutDirectionAuto;
+        break;
+    }
+
+    cursor.beginEditBlock();
+
+    while (block != end) {
+        cursor.setPosition(block.position());
+
+        QTextBlockFormat format = cursor.blockFormat();
+        format.setLayoutDirection(direction);
+        cursor.setBlockFormat(format);
+
+        block = block.next();
+    }
+
+    cursor.endEditBlock();
 }
 
 void MarkdownEditor::insertCodeFences()

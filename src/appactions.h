@@ -92,6 +92,7 @@ public:
         NumberedListParenthesis,
         TaskList,
         TaskComplete,
+        ToggleTextDirection,
         // View Menu
         FullScreen,
         DistractionFreeMode,

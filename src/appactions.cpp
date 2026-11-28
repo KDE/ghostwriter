@@ -209,6 +209,14 @@ AppActions::AppActions(KActionCollection *collection, SvgIconTheme *iconTheme, Q
            "<p>Note that task lists are not supported by all Markdown "
            "processors and are not part of CommonMark.</p>"));
 
+    action = d->addAction(ToggleTextDirection, "format_toggle_text_direction", tr("Toggle Text Direction"), NO_ICON, tr("CTRL+SHIFT+X"));
+    action->setToolTip(tr("Forces the text direction of the current or selected paragraphs."));
+    action->setWhatsThis(
+        tr("Cycles the text direction of the current paragraph or selected "
+           "paragraphs between automatic detection, right-to-left and "
+           "left-to-right. This only changes how the text is displayed, "
+           "not the contents of the document."));
+
     // View Menu Actions
 
     d->addCheckAction(FullScreen, KStandardAction::FullScreen, "full-screen");
