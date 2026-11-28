@@ -1,4 +1,4 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2014-2026 Megan Conkle <megan.conkle@kdemail.net>
  * SPDX-FileCopyrightText: 2009-2014 Graeme Gott <graeme@gottcode.org>
  * SPDX-FileCopyrightText: 2026 Nate Peterson
@@ -29,14 +29,18 @@
 #include <QSizePolicy>
 #include <QStatusBar>
 #include <QStyleFactory>
+#include <QStyleHints>
 #include <QTextDocumentFragment>
 #include <QToolButton>
 #include <QWhatsThis>
+#include <QWindow>
 
 #include <KAboutData>
 #include <KActionCollection>
+#include <KColorSchemeManager>
 #include <KHelpMenu>
 #include <KStandardAction>
+#include <kcolorscheme_version.h>
 
 #include "export/exporter.h"
 #include "export/exporterfactory.h"
@@ -1419,7 +1423,68 @@ void MainWindow::applyTheme()
         colorScheme = theme.darkColorScheme();
     }
 
+    const bool isDark = appSettings->darkModeEnabled() || (colorScheme.background.lightness() < 128);
+
+    // Update Qt color scheme hint for cross-platform OS / window decoration integration (Qt 6.5+)
+    qApp->styleHints()->setColorScheme(isDark ? Qt::ColorScheme::Dark : Qt::ColorScheme::Light);
+
+    // Update KDE Plasma / KWin server-side window decoration scheme (title bar)
+#if KCOLORSCHEME_VERSION >= QT_VERSION_CHECK(6, 6, 0)
+    auto kcsManager = KColorSchemeManager::instance();
+#else
+    static auto kcsManager = new KColorSchemeManager(qApp);
+#endif
+    kcsManager->setAutosaveChanges(false);
+
+    QModelIndex schemeIndex = kcsManager->indexForScheme(isDark ? QStringLiteral("Breeze Dark") : QStringLiteral("Breeze Light"));
+#if KCOLORSCHEME_VERSION >= QT_VERSION_CHECK(6, 6, 0)
+    if (!schemeIndex.isValid()) {
+        schemeIndex = kcsManager->indexForSchemeId(isDark ? QStringLiteral("BreezeDark") : QStringLiteral("BreezeLight"));
+    }
+#endif
+    if (!schemeIndex.isValid()) {
+        auto model = kcsManager->model();
+        for (int i = 0; i < model->rowCount(); ++i) {
+            auto idx = model->index(i, 0);
+            QString name = idx.data(Qt::DisplayRole).toString();
+            if (isDark && name.contains(QLatin1String("Dark"), Qt::CaseInsensitive)) {
+                schemeIndex = idx;
+                break;
+            } else if (!isDark && name.contains(QLatin1String("Light"), Qt::CaseInsensitive)) {
+                schemeIndex = idx;
+                break;
+            }
+        }
+    }
+
+    if (schemeIndex.isValid()) {
+        kcsManager->activateScheme(schemeIndex);
+    }
+
+    if (this->windowHandle()) {
+        this->windowHandle()->setProperty("KDE_COLOR_SCHEME_PATH", qApp->property("KDE_COLOR_SCHEME_PATH"));
+    }
+
     ChromeColors chromeColors(colorScheme);
+
+    // Update application-wide palette so native dialogs, FolderViewWidget, and un-styled widgets match the theme
+    QPalette pal = qApp->palette();
+    pal.setColor(QPalette::Window, chromeColors.color(ChromeColors::Background));
+    pal.setColor(QPalette::WindowText, chromeColors.color(ChromeColors::Label));
+    pal.setColor(QPalette::Base, chromeColors.color(ChromeColors::Background));
+    pal.setColor(QPalette::AlternateBase, chromeColors.color(ChromeColors::SecondaryBackground));
+    pal.setColor(QPalette::Text, chromeColors.color(ChromeColors::Text));
+    pal.setColor(QPalette::Button, chromeColors.color(ChromeColors::Background));
+    pal.setColor(QPalette::ButtonText, chromeColors.color(ChromeColors::Label));
+    pal.setColor(QPalette::Highlight, chromeColors.color(ChromeColors::SelectedTextBg));
+    pal.setColor(QPalette::HighlightedText, chromeColors.color(ChromeColors::SelectedTextFg));
+    pal.setColor(QPalette::PlaceholderText, chromeColors.color(ChromeColors::PlaceholderText));
+
+    pal.setColor(QPalette::Disabled, QPalette::Text, chromeColors.color(ChromeColors::SecondaryLabel, ChromeColors::DisabledState));
+    pal.setColor(QPalette::Disabled, QPalette::ButtonText, chromeColors.color(ChromeColors::SecondaryLabel, ChromeColors::DisabledState));
+    pal.setColor(QPalette::Disabled, QPalette::WindowText, chromeColors.color(ChromeColors::SecondaryLabel, ChromeColors::DisabledState));
+
+    qApp->setPalette(pal);
 
     primaryIconTheme->setColor(QIcon::Normal, chromeColors.color(ChromeColors::SecondaryLabel, ChromeColors::NormalState));
     primaryIconTheme->setColor(QIcon::Active, chromeColors.color(ChromeColors::Label, ChromeColors::NormalState));

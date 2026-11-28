@@ -1,4 +1,4 @@
-﻿/*
+/*
  * SPDX-FileCopyrightText: 2022-2024 Megan Conkle <megan.conkle@kdemail.net>
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
@@ -334,28 +334,39 @@ ghostwriter--Sidebar QPushButton[checkable="false"]:pressed {
 
 /* Stacked widgets inside sidebar pane */
 
-ghostwriter--Sidebar QListWidget {
+ghostwriter--Sidebar QListWidget,
+ghostwriter--Sidebar QTreeView,
+ghostwriter--FolderViewWidget {
     outline: none;
     border: 0;
     padding: 1;
     background-color: $background-color;
     color: $label-color;
     font-size: 11pt;
-    font-weight: normal
+    font-weight: normal;
 }
 
-ghostwriter--Sidebar QListWidget::item {
+ghostwriter--Sidebar QListWidget::item,
+ghostwriter--Sidebar QTreeView::item,
+ghostwriter--FolderViewWidget::item {
     border: 0;
     padding: 1 0 1 0;
     margin: 0;
     background-color: $background-color;
     color: $label-color;
-    font-weight: normal
+    font-weight: normal;
 }
 
-ghostwriter--Sidebar QListWidget::item:selected {
+ghostwriter--Sidebar QListWidget::item:selected,
+ghostwriter--Sidebar QTreeView::item:selected,
+ghostwriter--FolderViewWidget::item:selected {
     border-radius: 0px;
     color: $selected-text-fg-color;
+    background-color: $selected-text-bg-color;
+}
+
+ghostwriter--Sidebar QTreeView::branch:selected,
+ghostwriter--FolderViewWidget::branch:selected {
     background-color: $selected-text-bg-color;
 }
 

@@ -93,6 +93,7 @@ find_package(
     KF${KF_MAJOR_VERSION} ${KF_MIN_VERSION}
     REQUIRED
     COMPONENTS
+    ColorScheme
     ConfigWidgets
     CoreAddons
     Sonnet
@@ -121,6 +122,7 @@ target_link_libraries(ghostwriter PRIVATE
     Qt::WebChannel
     Qt::WebEngineWidgets
     Qt::Widgets
+    KF${KF_MAJOR_VERSION}::ColorScheme
     KF${KF_MAJOR_VERSION}::ConfigCore
     KF${KF_MAJOR_VERSION}::ConfigWidgets
     KF${KF_MAJOR_VERSION}::CoreAddons
