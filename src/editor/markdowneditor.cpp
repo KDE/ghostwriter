@@ -993,6 +993,22 @@ void MarkdownEditor::keyPressEvent(QKeyEvent *e)
         break;
     case Qt::Key_Backspace:
         if (!d->hemingwayModeEnabled) {
+#if defined(Q_OS_MAC)
+            if (e->modifiers() == Qt::ControlModifier) {
+                QTextCursor cursor = this->textCursor();
+                if (cursor.hasSelection()) {
+                    cursor.removeSelectedText();
+                } else {
+                    cursor.movePosition(QTextCursor::StartOfLine, QTextCursor::KeepAnchor);
+                    if (cursor.hasSelection()) {
+                        cursor.removeSelectedText();
+                    } else {
+                        cursor.deletePreviousChar();
+                    }
+                }
+                return;
+            }
+#endif
             if (!d->handleBackspaceKey()) {
                 QPlainTextEdit::keyPressEvent(e);
             }
