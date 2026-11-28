@@ -14,7 +14,7 @@ A quick reference guide is available [here](https://ghostwriter.kde.org/document
 
 ### Windows
 
-An installer will be forthcoming at the [KDE binary factory](https://binary-factory.kde.org/), along with a nightly build.
+Portable binaries for Windows are available as tagged releases on the [GitHub Releases page](https://github.com/KDE/ghostwriter/releases). Currently, there are no official CI builds available.
 
 ### Linux
 
