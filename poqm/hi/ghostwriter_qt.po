@@ -336,42 +336,92 @@ msgstr ""
 "p><p> ध्यान दें कि कार्य सूचियाँ सभी मार्कडाउन प्रोसेसरों द्वारा समर्थित नहीं हैं और "
 "कॉमनमार्क का हिस्सा नहीं हैं।</p>"
 
-#: src/appactions.cpp:216
+#: src/appactions.cpp:212
+msgctxt "ghostwriter::AppActions|"
+msgid "Toggle Text Direction"
+msgstr ""
+
+#: src/appactions.cpp:212
+#, fuzzy
+#| msgctxt "ghostwriter::AppActions|"
+#| msgid "CTRL+SHIFT+."
+msgctxt "ghostwriter::AppActions|"
+msgid "CTRL+SHIFT+X"
+msgstr "CTRL+शिफ्ट+."
+
+#: src/appactions.cpp:213
+msgctxt "ghostwriter::AppActions|"
+msgid "Forces the text direction of the current or selected paragraphs."
+msgstr ""
+
+#: src/appactions.cpp:215
+msgctxt "ghostwriter::AppActions|"
+msgid ""
+"Cycles the text direction of the current paragraph or selected paragraphs "
+"between automatic detection, right-to-left and left-to-right. This only "
+"changes how the text is displayed, not the contents of the document."
+msgstr ""
+
+#: src/appactions.cpp:224
 msgctxt "ghostwriter::AppActions|"
 msgid "Distraction-Free Mode"
 msgstr "विकर्षण-मुक्त मोड"
 
-#: src/appactions.cpp:216
+#: src/appactions.cpp:224
 msgctxt "ghostwriter::AppActions|"
 msgid "SHIFT+F11"
 msgstr "शिफ्ट+F11"
 
-#: src/appactions.cpp:218
+#: src/appactions.cpp:226
+#, fuzzy
+#| msgctxt "ghostwriter::DocumentManager|"
+#| msgid "Markdown"
 msgctxt "ghostwriter::AppActions|"
-msgid "Live Preview"
+msgid "Markdown Only"
+msgstr "markdown"
+
+#: src/appactions.cpp:227
+#, fuzzy
+#| msgctxt "ghostwriter::DocumentManager|"
+#| msgid "Markdown"
+msgctxt "ghostwriter::AppActions|"
+msgid "Markdown + HTML"
+msgstr "markdown"
+
+#: src/appactions.cpp:228
+msgctxt "ghostwriter::AppActions|"
+msgid "HTML Only"
+msgstr ""
+
+#: src/appactions.cpp:229
+#, fuzzy
+#| msgctxt "ghostwriter::AppActions|"
+#| msgid "Live Preview"
+msgctxt "ghostwriter::AppActions|"
+msgid "Cycle Preview Mode"
 msgstr "लाइव पूर्वावलोकन"
 
-#: src/appactions.cpp:218
+#: src/appactions.cpp:229
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+P"
 msgstr "सीटीआरएल+पी"
 
-#: src/appactions.cpp:220
+#: src/appactions.cpp:231
 msgctxt "ghostwriter::AppActions|"
 msgid "Hemingway Mode"
 msgstr "हेमिंग्वे मोड"
 
-#: src/appactions.cpp:220
+#: src/appactions.cpp:231
 msgctxt "ghostwriter::AppActions|"
 msgid "SHIFT+Backspace"
 msgstr "SHIFT+बैकस्पेस"
 
-#: src/appactions.cpp:221
+#: src/appactions.cpp:232
 msgctxt "ghostwriter::AppActions|"
 msgid "Toggles Hemingway mode."
 msgstr "हेमिंग्वे मोड टॉगल करता है."
 
-#: src/appactions.cpp:223
+#: src/appactions.cpp:234
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "Hemingway mode disables the backspace and delete keys to help you resist the "
@@ -380,17 +430,17 @@ msgstr ""
 "हेमिंग्वे मोड बैकस्पेस और डिलीट कुंजियों को निष्क्रिय कर देता है, जिससे आपको लिखते समय अपने "
 "दस्तावेज़ को संपादित करने के प्रलोभन से बचने में मदद मिलती है।"
 
-#: src/appactions.cpp:226
+#: src/appactions.cpp:237
 msgctxt "ghostwriter::AppActions|"
 msgid "Dark Mode"
 msgstr "डार्क मोड"
 
-#: src/appactions.cpp:227
+#: src/appactions.cpp:238
 msgctxt "ghostwriter::AppActions|"
 msgid "Enables/disables the current theme's dark color scheme."
 msgstr "वर्तमान थीम की गहरे रंग योजना को सक्षम/अक्षम करता है।"
 
-#: src/appactions.cpp:229
+#: src/appactions.cpp:240
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "<p>Enables/disables the current theme's dark color scheme.</p><p>If the "
@@ -400,32 +450,32 @@ msgstr ""
 "<p>वर्तमान थीम की गहरे रंग योजना को सक्षम/अक्षम करता है।</p><p> यदि वर्तमान थीम गहरे "
 "रंग योजना का समर्थन नहीं करती है, तो इस विकल्प का कोई प्रभाव नहीं होगा।</p>"
 
-#: src/appactions.cpp:233
+#: src/appactions.cpp:244
 msgctxt "ghostwriter::AppActions|"
 msgid "Show Sidebar"
 msgstr "साइडबार दिखाएँ"
 
-#: src/appactions.cpp:233
+#: src/appactions.cpp:244
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+Space"
 msgstr "CTRL+स्पेस"
 
-#: src/appactions.cpp:235
+#: src/appactions.cpp:246
 msgctxt "ghostwriter::AppActions|"
 msgid "Outline"
 msgstr "रूपरेखा"
 
-#: src/appactions.cpp:235
+#: src/appactions.cpp:246
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+J"
 msgstr "सीटीआरएल+जे"
 
-#: src/appactions.cpp:236
+#: src/appactions.cpp:247
 msgctxt "ghostwriter::AppActions|"
 msgid "Shows the document outline."
 msgstr "दस्तावेज़ की रूपरेखा दिखाता है."
 
-#: src/appactions.cpp:238
+#: src/appactions.cpp:249
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "<p>Shows the document outline.</p><p>Use the mouse plus left click on a "
@@ -437,37 +487,37 @@ msgstr ""
 "माउस के साथ बाईं ओर क्लिक करें, या कीबोर्ड पर ऊपर और नीचे तीर के साथ एंटर कुंजी का "
 "उपयोग करें।</p>"
 
-#: src/appactions.cpp:243
+#: src/appactions.cpp:254
 msgctxt "ghostwriter::AppActions|"
 msgid "Session Statistics"
 msgstr "सत्र सांख्यिकी"
 
-#: src/appactions.cpp:245
+#: src/appactions.cpp:256
 msgctxt "ghostwriter::AppActions|"
 msgid "Document Statistics"
 msgstr "दस्तावेज़ सांख्यिकी"
 
-#: src/appactions.cpp:247
+#: src/appactions.cpp:258
 msgctxt "ghostwriter::AppActions|"
 msgid "Cheat Sheet"
 msgstr "प्रवंचक पत्रक"
 
-#: src/appactions.cpp:248
+#: src/appactions.cpp:259
 msgctxt "ghostwriter::AppActions|"
 msgid "Shows a quick reference guide for Markdown in the sidebar."
 msgstr "साइडबार में मार्कडाउन के लिए त्वरित संदर्भ मार्गदर्शिका दिखाता है।"
 
-#: src/appactions.cpp:255
+#: src/appactions.cpp:266
 msgctxt "ghostwriter::AppActions|"
 msgid "Theme..."
 msgstr "विषय..."
 
-#: src/appactions.cpp:256
+#: src/appactions.cpp:267
 msgctxt "ghostwriter::AppActions|"
 msgid "Font..."
 msgstr "फ़ॉन्ट..."
 
-#: src/appactions.cpp:258
+#: src/appactions.cpp:269
 msgctxt "ghostwriter::AppActions|"
 msgid "Preview Options..."
 msgstr "पूर्वावलोकन विकल्प..."
@@ -553,6 +603,11 @@ msgctxt "main|"
 msgid "Disables GPU acceleration."
 msgstr "GPU त्वरण अक्षम करता है."
 
+#: src/appmain.cpp:165
+msgctxt "main|"
+msgid "Starts in HTML preview mode."
+msgstr ""
+
 #: src/documentmanager.cpp:56
 msgctxt "ghostwriter::DocumentManager|"
 msgid "untitled"
@@ -573,7 +628,7 @@ msgctxt "ghostwriter::DocumentManager|"
 msgid "All"
 msgstr "सभी"
 
-#: src/documentmanager.cpp:215 src/documentmanager.cpp:710
+#: src/documentmanager.cpp:215 src/documentmanager.cpp:712
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Error saving %1"
@@ -596,112 +651,115 @@ msgid "Permission denied."
 msgstr "अनुमति नहीं मिली।"
 
 #: src/documentmanager.cpp:430
+#, fuzzy
+#| msgctxt "ghostwriter::DocumentManager|"
+#| msgid "The document has been modified."
 msgctxt "ghostwriter::DocumentManager|"
-msgid "The document has been modified."
+msgid "The document in memory has been modified."
 msgstr "दस्तावेज़ को संशोधित कर दिया गया है।"
 
 #: src/documentmanager.cpp:431
 msgctxt "ghostwriter::DocumentManager|"
-msgid "Discard changes?"
-msgstr "परिवर्तनों को निरस्त करें?"
+msgid "Load from disk anyway?"
+msgstr ""
 
-#: src/documentmanager.cpp:462
+#: src/documentmanager.cpp:464
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Rename File"
 msgstr "फ़ाइल का नाम बदलें"
 
-#: src/documentmanager.cpp:475 src/documentmanager.cpp:483
+#: src/documentmanager.cpp:477 src/documentmanager.cpp:485
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Failed to rename %1"
 msgstr "%1 का नाम बदलने में विफल"
 
-#: src/documentmanager.cpp:535
+#: src/documentmanager.cpp:537
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Save File"
 msgstr "फाइल सुरक्षित करें"
 
-#: src/documentmanager.cpp:667
+#: src/documentmanager.cpp:669
 msgctxt "ghostwriter::DocumentManager|"
 msgid "The document has been modified by another program."
 msgstr "दस्तावेज़ को किसी अन्य प्रोग्राम द्वारा संशोधित किया गया है।"
 
-#: src/documentmanager.cpp:668
+#: src/documentmanager.cpp:670
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Would you like to reload the document?"
 msgstr "क्या आप दस्तावेज़ पुनः लोड करना चाहेंगे?"
 
-#: src/documentmanager.cpp:711
+#: src/documentmanager.cpp:713
 msgctxt "ghostwriter::DocumentManager|"
 msgid "No file path specified"
 msgstr "कोई फ़ाइल पथ निर्दिष्ट नहीं है"
 
-#: src/documentmanager.cpp:725 src/documentmanager.cpp:758
+#: src/documentmanager.cpp:727 src/documentmanager.cpp:760
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Could not read %1"
 msgstr "%1पढ़नहींसका"
 
-#: src/documentmanager.cpp:745
+#: src/documentmanager.cpp:747
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "opening %1"
 msgstr "उद्घाटन%1"
 
-#: src/documentmanager.cpp:833
+#: src/documentmanager.cpp:835
 msgctxt "ghostwriter::DocumentManager|"
 msgid "File has been modified."
 msgstr "फ़ाइल को संशोधित कर दिया गया है."
 
-#: src/documentmanager.cpp:835
+#: src/documentmanager.cpp:837
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "%1 has been modified."
 msgstr "%1 को संशोधित किया गया है."
 
-#: src/documentmanager.cpp:844
+#: src/documentmanager.cpp:846
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Would you like to save your changes?"
 msgstr "क्या आप अपने परिवर्तन सहेजना चाहेंगे?"
 
-#: src/documentmanager.cpp:875
+#: src/documentmanager.cpp:877
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "%1 is read only."
 msgstr "%1 केवल पढ़ने के लिए है."
 
-#: src/documentmanager.cpp:876
+#: src/documentmanager.cpp:878
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Overwrite protected file?"
 msgstr "संरक्षित फ़ाइल को अधिलेखित करें?"
 
-#: src/documentmanager.cpp:895
+#: src/documentmanager.cpp:897
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Overwrite failed."
 msgstr "अधिलेखन विफल."
 
-#: src/documentmanager.cpp:896
+#: src/documentmanager.cpp:898
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Please save file to another location."
 msgstr "कृपया फ़ाइल को किसी अन्य स्थान पर सहेजें."
 
-#: src/documentmanager.cpp:924
+#: src/documentmanager.cpp:926
 msgctxt "ghostwriter::DocumentManager|"
 msgid "File backup failed"
 msgstr "फ़ाइल बैकअप विफल"
 
-#: src/documentmanager.cpp:925
+#: src/documentmanager.cpp:927
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Error creating backup location: %d"
 msgstr "बैकअप स्थान बनाते समय त्रुटि: %d"
 
-#: src/documentmanager.cpp:934
+#: src/documentmanager.cpp:936
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "File backup failed: Could not replace %1"
 msgstr "फ़ाइल बैकअप विफल: %1 को प्रतिस्थापित नहीं किया जा सका"
 
-#: src/documentmanager.cpp:944
+#: src/documentmanager.cpp:946
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "File backup failed: Could not copy %1 to %2"
@@ -712,17 +770,17 @@ msgctxt "ghostwriter::MarkdownDocument|"
 msgid "untitled"
 msgstr "शीर्षकहीन"
 
-#: src/editor/markdowneditor.cpp:916
+#: src/editor/markdowneditor.cpp:932
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Save Image"
 msgstr "चित्र को सेव करें"
 
-#: src/editor/markdowneditor.cpp:1535
+#: src/editor/markdowneditor.cpp:1612
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Insert Image"
 msgstr "चित्र डालें"
 
-#: src/editor/markdowneditor.cpp:2456
+#: src/editor/markdowneditor.cpp:2533
 #, qt-format
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Images (%1)"
@@ -894,7 +952,7 @@ msgctxt "ghostwriter::FindReplace|"
 msgid "%1 matches"
 msgstr "%1 मिलान"
 
-#: src/mainwindow.cpp:101
+#: src/mainwindow.cpp:111
 #, fuzzy, qt-format
 #| msgctxt "ghostwriter::DocumentManager|"
 #| msgid "Could not read %1"
@@ -902,157 +960,165 @@ msgctxt "ghostwriter::MainWindow|"
 msgid "Could not create file: %1"
 msgstr "%1पढ़नहींसका"
 
-#: src/mainwindow.cpp:1016
+#: src/mainwindow.cpp:1093
 msgctxt "ghostwriter::MainWindow|"
 msgid "&File"
 msgstr "&फ़ाइल"
 
-#: src/mainwindow.cpp:1046
+#: src/mainwindow.cpp:1123
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Edit"
 msgstr "&संपादन करना"
 
-#: src/mainwindow.cpp:1095
+#: src/mainwindow.cpp:1146
+#, fuzzy
+#| msgctxt "ghostwriter::ExportDialog|"
+#| msgid "File Format"
+msgctxt "ghostwriter::MainWindow|"
+msgid "&Format"
+msgstr "फ़ाइल फ़ारमैट"
+
+#: src/mainwindow.cpp:1174
 msgctxt "ghostwriter::MainWindow|"
 msgid "&View"
 msgstr "&देखना"
 
-#: src/mainwindow.cpp:1113
+#: src/mainwindow.cpp:1195
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Settings"
 msgstr "&सेटिंग्स"
 
-#: src/mainwindow.cpp:1122
+#: src/mainwindow.cpp:1204
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Help"
 msgstr "&मदद"
 
-#: src/mainwindow.cpp:1272
+#: src/mainwindow.cpp:1378
 msgctxt "ghostwriter::MainWindow|"
 msgid "# Heading 1"
 msgstr "# शीर्षक 1"
 
-#: src/mainwindow.cpp:1273
+#: src/mainwindow.cpp:1379
 msgctxt "ghostwriter::MainWindow|"
 msgid "## Heading 2"
 msgstr "## शीर्षक 2"
 
-#: src/mainwindow.cpp:1274
+#: src/mainwindow.cpp:1380
 msgctxt "ghostwriter::MainWindow|"
 msgid "### Heading 3"
 msgstr "### शीर्षक 3"
 
-#: src/mainwindow.cpp:1275
+#: src/mainwindow.cpp:1381
 msgctxt "ghostwriter::MainWindow|"
 msgid "#### Heading 4"
 msgstr "#### शीर्षक 4"
 
-#: src/mainwindow.cpp:1276
+#: src/mainwindow.cpp:1382
 msgctxt "ghostwriter::MainWindow|"
 msgid "##### Heading 5"
 msgstr "##### शीर्षक 5"
 
-#: src/mainwindow.cpp:1277
+#: src/mainwindow.cpp:1383
 msgctxt "ghostwriter::MainWindow|"
 msgid "###### Heading 6"
 msgstr "###### शीर्षक 6"
 
-#: src/mainwindow.cpp:1278
+#: src/mainwindow.cpp:1384
 msgctxt "ghostwriter::MainWindow|"
 msgid "*Emphasis* _Emphasis_"
 msgstr "*जोर* _जोर_"
 
-#: src/mainwindow.cpp:1279
+#: src/mainwindow.cpp:1385
 msgctxt "ghostwriter::MainWindow|"
 msgid "**Strong** __Strong__"
 msgstr "**मजबूत** __मजबूत__"
 
-#: src/mainwindow.cpp:1280
+#: src/mainwindow.cpp:1386
 msgctxt "ghostwriter::MainWindow|"
 msgid "1. Numbered List"
 msgstr "1. क्रमांकित सूची"
 
-#: src/mainwindow.cpp:1281
+#: src/mainwindow.cpp:1387
 msgctxt "ghostwriter::MainWindow|"
 msgid "* Bullet List"
 msgstr "* बुलेट सूची"
 
-#: src/mainwindow.cpp:1282
+#: src/mainwindow.cpp:1388
 msgctxt "ghostwriter::MainWindow|"
 msgid "+ Bullet List"
 msgstr "+ बुलेट सूची"
 
-#: src/mainwindow.cpp:1283
+#: src/mainwindow.cpp:1389
 msgctxt "ghostwriter::MainWindow|"
 msgid "- Bullet List"
 msgstr "- बुलेट सूची"
 
-#: src/mainwindow.cpp:1284
+#: src/mainwindow.cpp:1390
 msgctxt "ghostwriter::MainWindow|"
 msgid "> Block Quote"
 msgstr "> ब्लॉक उद्धरण"
 
-#: src/mainwindow.cpp:1285
+#: src/mainwindow.cpp:1391
 msgctxt "ghostwriter::MainWindow|"
 msgid "`Code Span`"
 msgstr "`कोड स्पैन`"
 
-#: src/mainwindow.cpp:1286
+#: src/mainwindow.cpp:1392
 msgctxt "ghostwriter::MainWindow|"
 msgid "``` Code Block"
 msgstr "``` कोड ब्लॉक"
 
-#: src/mainwindow.cpp:1287
+#: src/mainwindow.cpp:1393
 msgctxt "ghostwriter::MainWindow|"
 msgid "[Link](http://url.com \"Title\")"
 msgstr "[लिंक](http://url.com \"शीर्षक\")"
 
-#: src/mainwindow.cpp:1288
+#: src/mainwindow.cpp:1394
 msgctxt "ghostwriter::MainWindow|"
 msgid "[Reference Link][ID]"
 msgstr "[संदर्भ लिंक][आईडी]"
 
-#: src/mainwindow.cpp:1289
+#: src/mainwindow.cpp:1395
 msgctxt "ghostwriter::MainWindow|"
 msgid "[ID]: http://url.com \"Reference Definition\""
 msgstr "[आईडी]: http://url.com \"संदर्भ परिभाषा\""
 
-#: src/mainwindow.cpp:1290
+#: src/mainwindow.cpp:1396
 msgctxt "ghostwriter::MainWindow|"
 msgid "![Image](./image.jpg \"Title\")"
 msgstr "![छवि](./image.jpg \"शीर्षक\")"
 
-#: src/mainwindow.cpp:1291
+#: src/mainwindow.cpp:1397
 msgctxt "ghostwriter::MainWindow|"
 msgid "--- *** ___ Horizontal Rule"
 msgstr "--- *** ___ क्षैतिज नियम"
 
-#: src/mainwindow.cpp:1342
+#: src/mainwindow.cpp:1448
 msgctxt "ghostwriter::MainWindow|"
 msgid "Folder View"
 msgstr ""
 
-#: src/mainwindow.cpp:1343
+#: src/mainwindow.cpp:1449
 msgctxt "ghostwriter::MainWindow|"
 msgid "Outline"
 msgstr "रूपरेखा"
 
-#: src/mainwindow.cpp:1344
+#: src/mainwindow.cpp:1450
 msgctxt "ghostwriter::MainWindow|"
 msgid "Session Statistics"
 msgstr "सत्र सांख्यिकी"
 
-#: src/mainwindow.cpp:1345
+#: src/mainwindow.cpp:1451
 msgctxt "ghostwriter::MainWindow|"
 msgid "Document Statistics"
 msgstr "दस्तावेज़ सांख्यिकी"
 
-#: src/mainwindow.cpp:1346
+#: src/mainwindow.cpp:1452
 msgctxt "ghostwriter::MainWindow|"
 msgid "Cheat Sheet"
 msgstr "प्रवंचक पत्रक"
 
-#: src/mainwindow.cpp:1356
+#: src/mainwindow.cpp:1462
 msgctxt "ghostwriter::MainWindow|"
 msgid "Settings"
 msgstr "सेटिंग्स"
@@ -1865,3 +1931,7 @@ msgstr "विषयवस्तु संपादित नहीं की �
 msgctxt "ghostwriter::ThemeSelectionDialog|"
 msgid "Sorry, this is a built-in theme that cannot be edited."
 msgstr "क्षमा करें, यह एक अंतर्निहित थीम है जिसे संपादित नहीं किया जा सकता।"
+
+#~ msgctxt "ghostwriter::DocumentManager|"
+#~ msgid "Discard changes?"
+#~ msgstr "परिवर्तनों को निरस्त करें?"

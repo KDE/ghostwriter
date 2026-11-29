@@ -332,42 +332,92 @@ msgstr ""
 "ראשון<br/></p><p>נא לשים לב שרשימות משימות אינן נתמכות על ידי כל מעבדי ה־"
 "Markdown ואין חלק מ־CommonMark.</p>"
 
-#: src/appactions.cpp:216
+#: src/appactions.cpp:212
+msgctxt "ghostwriter::AppActions|"
+msgid "Toggle Text Direction"
+msgstr ""
+
+#: src/appactions.cpp:212
+#, fuzzy
+#| msgctxt "ghostwriter::AppActions|"
+#| msgid "CTRL+SHIFT+."
+msgctxt "ghostwriter::AppActions|"
+msgid "CTRL+SHIFT+X"
+msgstr "CTRL+SHIFT+."
+
+#: src/appactions.cpp:213
+msgctxt "ghostwriter::AppActions|"
+msgid "Forces the text direction of the current or selected paragraphs."
+msgstr ""
+
+#: src/appactions.cpp:215
+msgctxt "ghostwriter::AppActions|"
+msgid ""
+"Cycles the text direction of the current paragraph or selected paragraphs "
+"between automatic detection, right-to-left and left-to-right. This only "
+"changes how the text is displayed, not the contents of the document."
+msgstr ""
+
+#: src/appactions.cpp:224
 msgctxt "ghostwriter::AppActions|"
 msgid "Distraction-Free Mode"
 msgstr "מצב נטול הסחות דעת"
 
-#: src/appactions.cpp:216
+#: src/appactions.cpp:224
 msgctxt "ghostwriter::AppActions|"
 msgid "SHIFT+F11"
 msgstr "SHIFT+F11"
 
-#: src/appactions.cpp:218
+#: src/appactions.cpp:226
+#, fuzzy
+#| msgctxt "ghostwriter::DocumentManager|"
+#| msgid "Markdown"
 msgctxt "ghostwriter::AppActions|"
-msgid "Live Preview"
+msgid "Markdown Only"
+msgstr "Markdown"
+
+#: src/appactions.cpp:227
+#, fuzzy
+#| msgctxt "ghostwriter::DocumentManager|"
+#| msgid "Markdown"
+msgctxt "ghostwriter::AppActions|"
+msgid "Markdown + HTML"
+msgstr "Markdown"
+
+#: src/appactions.cpp:228
+msgctxt "ghostwriter::AppActions|"
+msgid "HTML Only"
+msgstr ""
+
+#: src/appactions.cpp:229
+#, fuzzy
+#| msgctxt "ghostwriter::AppActions|"
+#| msgid "Live Preview"
+msgctxt "ghostwriter::AppActions|"
+msgid "Cycle Preview Mode"
 msgstr "תצוגה מקדימה חיה"
 
-#: src/appactions.cpp:218
+#: src/appactions.cpp:229
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+P"
 msgstr "CTRL+P"
 
-#: src/appactions.cpp:220
+#: src/appactions.cpp:231
 msgctxt "ghostwriter::AppActions|"
 msgid "Hemingway Mode"
 msgstr "מצב המינגווי"
 
-#: src/appactions.cpp:220
+#: src/appactions.cpp:231
 msgctxt "ghostwriter::AppActions|"
 msgid "SHIFT+Backspace"
 msgstr "SHIFT+Backspace"
 
-#: src/appactions.cpp:221
+#: src/appactions.cpp:232
 msgctxt "ghostwriter::AppActions|"
 msgid "Toggles Hemingway mode."
 msgstr "כניסה או יציאה ממצב המינגווי."
 
-#: src/appactions.cpp:223
+#: src/appactions.cpp:234
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "Hemingway mode disables the backspace and delete keys to help you resist the "
@@ -376,17 +426,17 @@ msgstr ""
 "מצב המינגווי משבית את מקשי המחיקה (Backspace ו־Delete) כדי לסייע לך לסרב "
 "לפיתוי לערוך את המסמך שלך תוך כדי כתיבתו."
 
-#: src/appactions.cpp:226
+#: src/appactions.cpp:237
 msgctxt "ghostwriter::AppActions|"
 msgid "Dark Mode"
 msgstr "מצב כהה"
 
-#: src/appactions.cpp:227
+#: src/appactions.cpp:238
 msgctxt "ghostwriter::AppActions|"
 msgid "Enables/disables the current theme's dark color scheme."
 msgstr "הפעלת/כיבוי הגוון העיצוב הכהה של ערכת העיצוב הנוכחית."
 
-#: src/appactions.cpp:229
+#: src/appactions.cpp:240
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "<p>Enables/disables the current theme's dark color scheme.</p><p>If the "
@@ -396,32 +446,32 @@ msgstr ""
 "<p>הפעלת/כיבוי הגוון העיצוב הכהה של ערכת העיצוב הנוכחית.</p><p>אם ערכת "
 "העיצוב הנוכחית לא תומכת בהגוון צבע כהה, לאפשרות הזאת לא תהיה שום השפעה.</p>"
 
-#: src/appactions.cpp:233
+#: src/appactions.cpp:244
 msgctxt "ghostwriter::AppActions|"
 msgid "Show Sidebar"
 msgstr "הצגת סרגל צד"
 
-#: src/appactions.cpp:233
+#: src/appactions.cpp:244
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+Space"
 msgstr "CTRL+Space"
 
-#: src/appactions.cpp:235
+#: src/appactions.cpp:246
 msgctxt "ghostwriter::AppActions|"
 msgid "Outline"
 msgstr "מתאר"
 
-#: src/appactions.cpp:235
+#: src/appactions.cpp:246
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+J"
 msgstr "CTRL+J"
 
-#: src/appactions.cpp:236
+#: src/appactions.cpp:247
 msgctxt "ghostwriter::AppActions|"
 msgid "Shows the document outline."
 msgstr "הצגת מתאר הקובץ."
 
-#: src/appactions.cpp:238
+#: src/appactions.cpp:249
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "<p>Shows the document outline.</p><p>Use the mouse plus left click on a "
@@ -433,37 +483,37 @@ msgstr ""
 "בחיצים למעלה ולמטה במקלדת ובמקש Enter, כדי לעבור למקומות שונים בתוך המסמך "
 "הנוכחי.</p>"
 
-#: src/appactions.cpp:243
+#: src/appactions.cpp:254
 msgctxt "ghostwriter::AppActions|"
 msgid "Session Statistics"
 msgstr "סטטיסטיקת הפעלה"
 
-#: src/appactions.cpp:245
+#: src/appactions.cpp:256
 msgctxt "ghostwriter::AppActions|"
 msgid "Document Statistics"
 msgstr "סטטיסטיקת מסמך"
 
-#: src/appactions.cpp:247
+#: src/appactions.cpp:258
 msgctxt "ghostwriter::AppActions|"
 msgid "Cheat Sheet"
 msgstr "שליף"
 
-#: src/appactions.cpp:248
+#: src/appactions.cpp:259
 msgctxt "ghostwriter::AppActions|"
 msgid "Shows a quick reference guide for Markdown in the sidebar."
 msgstr "הצגת מדריך זריז לכתיבת Markdown בסרגל הצד."
 
-#: src/appactions.cpp:255
+#: src/appactions.cpp:266
 msgctxt "ghostwriter::AppActions|"
 msgid "Theme..."
 msgstr "ערכת עיצוב…"
 
-#: src/appactions.cpp:256
+#: src/appactions.cpp:267
 msgctxt "ghostwriter::AppActions|"
 msgid "Font..."
 msgstr "גופן…"
 
-#: src/appactions.cpp:258
+#: src/appactions.cpp:269
 msgctxt "ghostwriter::AppActions|"
 msgid "Preview Options..."
 msgstr "אפשרויות תצוגה מקדימה…"
@@ -549,6 +599,11 @@ msgctxt "main|"
 msgid "Disables GPU acceleration."
 msgstr "השבתת האצת מעבד גרפי."
 
+#: src/appmain.cpp:165
+msgctxt "main|"
+msgid "Starts in HTML preview mode."
+msgstr ""
+
 #: src/documentmanager.cpp:56
 msgctxt "ghostwriter::DocumentManager|"
 msgid "untitled"
@@ -569,7 +624,7 @@ msgctxt "ghostwriter::DocumentManager|"
 msgid "All"
 msgstr "הכול"
 
-#: src/documentmanager.cpp:215 src/documentmanager.cpp:710
+#: src/documentmanager.cpp:215 src/documentmanager.cpp:712
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Error saving %1"
@@ -592,112 +647,115 @@ msgid "Permission denied."
 msgstr "ההרשאה נדחתה."
 
 #: src/documentmanager.cpp:430
+#, fuzzy
+#| msgctxt "ghostwriter::DocumentManager|"
+#| msgid "The document has been modified."
 msgctxt "ghostwriter::DocumentManager|"
-msgid "The document has been modified."
+msgid "The document in memory has been modified."
 msgstr "המסמך נערך."
 
 #: src/documentmanager.cpp:431
 msgctxt "ghostwriter::DocumentManager|"
-msgid "Discard changes?"
-msgstr "להתעלם מהשינויים?"
+msgid "Load from disk anyway?"
+msgstr ""
 
-#: src/documentmanager.cpp:462
+#: src/documentmanager.cpp:464
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Rename File"
 msgstr "שינוי שם קובץ"
 
-#: src/documentmanager.cpp:475 src/documentmanager.cpp:483
+#: src/documentmanager.cpp:477 src/documentmanager.cpp:485
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Failed to rename %1"
 msgstr "שינוי השם של %1 נכשל"
 
-#: src/documentmanager.cpp:535
+#: src/documentmanager.cpp:537
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Save File"
 msgstr "שמירת הקובץ"
 
-#: src/documentmanager.cpp:667
+#: src/documentmanager.cpp:669
 msgctxt "ghostwriter::DocumentManager|"
 msgid "The document has been modified by another program."
 msgstr "המסמך נערך על ידי תוכנית אחרת."
 
-#: src/documentmanager.cpp:668
+#: src/documentmanager.cpp:670
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Would you like to reload the document?"
 msgstr "לרענן את המסמך?"
 
-#: src/documentmanager.cpp:711
+#: src/documentmanager.cpp:713
 msgctxt "ghostwriter::DocumentManager|"
 msgid "No file path specified"
 msgstr "לא צוין נתיב לקובץ"
 
-#: src/documentmanager.cpp:725 src/documentmanager.cpp:758
+#: src/documentmanager.cpp:727 src/documentmanager.cpp:760
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Could not read %1"
 msgstr "לא ניתן לקרוא את %1"
 
-#: src/documentmanager.cpp:745
+#: src/documentmanager.cpp:747
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "opening %1"
 msgstr "%1 נפתח"
 
-#: src/documentmanager.cpp:833
+#: src/documentmanager.cpp:835
 msgctxt "ghostwriter::DocumentManager|"
 msgid "File has been modified."
 msgstr "הקובץ נערך."
 
-#: src/documentmanager.cpp:835
+#: src/documentmanager.cpp:837
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "%1 has been modified."
 msgstr "%1 נערך."
 
-#: src/documentmanager.cpp:844
+#: src/documentmanager.cpp:846
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Would you like to save your changes?"
 msgstr "לשמור את השינויים שלך?"
 
-#: src/documentmanager.cpp:875
+#: src/documentmanager.cpp:877
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "%1 is read only."
 msgstr "%1 לקריאה בלבד."
 
-#: src/documentmanager.cpp:876
+#: src/documentmanager.cpp:878
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Overwrite protected file?"
 msgstr "לדרוס קובץ מוגן?"
 
-#: src/documentmanager.cpp:895
+#: src/documentmanager.cpp:897
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Overwrite failed."
 msgstr "הדריסה נכשלה."
 
-#: src/documentmanager.cpp:896
+#: src/documentmanager.cpp:898
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Please save file to another location."
 msgstr "נא לשמור את הקובץ למקום אחר."
 
-#: src/documentmanager.cpp:924
+#: src/documentmanager.cpp:926
 msgctxt "ghostwriter::DocumentManager|"
 msgid "File backup failed"
 msgstr "גיבוי הקובץ נכשל"
 
-#: src/documentmanager.cpp:925
+#: src/documentmanager.cpp:927
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Error creating backup location: %d"
 msgstr "שגיאה ביצירת מקום לגיבוי: %d"
 
-#: src/documentmanager.cpp:934
+#: src/documentmanager.cpp:936
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "File backup failed: Could not replace %1"
 msgstr "גיבוי הקובץ נכשל: לא ניתן להחליף את %1"
 
-#: src/documentmanager.cpp:944
+#: src/documentmanager.cpp:946
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "File backup failed: Could not copy %1 to %2"
@@ -708,17 +766,17 @@ msgctxt "ghostwriter::MarkdownDocument|"
 msgid "untitled"
 msgstr "ללא שם"
 
-#: src/editor/markdowneditor.cpp:916
+#: src/editor/markdowneditor.cpp:932
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Save Image"
 msgstr "שמירת תמונה"
 
-#: src/editor/markdowneditor.cpp:1535
+#: src/editor/markdowneditor.cpp:1612
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Insert Image"
 msgstr "שילוב תמונה"
 
-#: src/editor/markdowneditor.cpp:2456
+#: src/editor/markdowneditor.cpp:2533
 #, qt-format
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Images (%1)"
@@ -892,163 +950,171 @@ msgctxt "ghostwriter::FindReplace|"
 msgid "%1 matches"
 msgstr "%1 תוצאות"
 
-#: src/mainwindow.cpp:101
+#: src/mainwindow.cpp:111
 #, qt-format
 msgctxt "ghostwriter::MainWindow|"
 msgid "Could not create file: %1"
 msgstr "לא ניתן ליצור קובץ: %1"
 
-#: src/mainwindow.cpp:1016
+#: src/mainwindow.cpp:1093
 msgctxt "ghostwriter::MainWindow|"
 msgid "&File"
 msgstr "&קובץ"
 
-#: src/mainwindow.cpp:1046
+#: src/mainwindow.cpp:1123
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Edit"
 msgstr "&עריכה"
 
-#: src/mainwindow.cpp:1095
+#: src/mainwindow.cpp:1146
+#, fuzzy
+#| msgctxt "ghostwriter::ExportDialog|"
+#| msgid "File Format"
+msgctxt "ghostwriter::MainWindow|"
+msgid "&Format"
+msgstr "תבנית קובץ"
+
+#: src/mainwindow.cpp:1174
 msgctxt "ghostwriter::MainWindow|"
 msgid "&View"
 msgstr "ת&צוגה"
 
-#: src/mainwindow.cpp:1113
+#: src/mainwindow.cpp:1195
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Settings"
 msgstr "ה&גדרות"
 
-#: src/mainwindow.cpp:1122
+#: src/mainwindow.cpp:1204
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Help"
 msgstr "ע&זרה"
 
-#: src/mainwindow.cpp:1272
+#: src/mainwindow.cpp:1378
 msgctxt "ghostwriter::MainWindow|"
 msgid "# Heading 1"
 msgstr "# כותרת 1"
 
-#: src/mainwindow.cpp:1273
+#: src/mainwindow.cpp:1379
 msgctxt "ghostwriter::MainWindow|"
 msgid "## Heading 2"
 msgstr "## כותרת 2"
 
-#: src/mainwindow.cpp:1274
+#: src/mainwindow.cpp:1380
 msgctxt "ghostwriter::MainWindow|"
 msgid "### Heading 3"
 msgstr "### כותרת 3"
 
-#: src/mainwindow.cpp:1275
+#: src/mainwindow.cpp:1381
 msgctxt "ghostwriter::MainWindow|"
 msgid "#### Heading 4"
 msgstr "#### כותרת 4"
 
-#: src/mainwindow.cpp:1276
+#: src/mainwindow.cpp:1382
 msgctxt "ghostwriter::MainWindow|"
 msgid "##### Heading 5"
 msgstr "##### כותרת 5"
 
-#: src/mainwindow.cpp:1277
+#: src/mainwindow.cpp:1383
 msgctxt "ghostwriter::MainWindow|"
 msgid "###### Heading 6"
 msgstr "###### כותרת 6"
 
-#: src/mainwindow.cpp:1278
+#: src/mainwindow.cpp:1384
 msgctxt "ghostwriter::MainWindow|"
 msgid "*Emphasis* _Emphasis_"
 msgstr "*הדגשה* _הדגשה_"
 
-#: src/mainwindow.cpp:1279
+#: src/mainwindow.cpp:1385
 msgctxt "ghostwriter::MainWindow|"
 msgid "**Strong** __Strong__"
 msgstr "**עבה** __עבה__"
 
-#: src/mainwindow.cpp:1280
+#: src/mainwindow.cpp:1386
 msgctxt "ghostwriter::MainWindow|"
 msgid "1. Numbered List"
 msgstr "1. רשימה ממוספרת"
 
-#: src/mainwindow.cpp:1281
+#: src/mainwindow.cpp:1387
 msgctxt "ghostwriter::MainWindow|"
 msgid "* Bullet List"
 msgstr "* רשימת תבליטים"
 
-#: src/mainwindow.cpp:1282
+#: src/mainwindow.cpp:1388
 msgctxt "ghostwriter::MainWindow|"
 msgid "+ Bullet List"
 msgstr "+ רשימת תבליטים"
 
-#: src/mainwindow.cpp:1283
+#: src/mainwindow.cpp:1389
 msgctxt "ghostwriter::MainWindow|"
 msgid "- Bullet List"
 msgstr "- רשימת תבליטים"
 
-#: src/mainwindow.cpp:1284
+#: src/mainwindow.cpp:1390
 msgctxt "ghostwriter::MainWindow|"
 msgid "> Block Quote"
 msgstr "> מקטע ציטוט"
 
-#: src/mainwindow.cpp:1285
+#: src/mainwindow.cpp:1391
 msgctxt "ghostwriter::MainWindow|"
 msgid "`Code Span`"
 msgstr "`מחרוזת קוד`"
 
-#: src/mainwindow.cpp:1286
+#: src/mainwindow.cpp:1392
 msgctxt "ghostwriter::MainWindow|"
 msgid "``` Code Block"
 msgstr "``` מקטע קוד"
 
-#: src/mainwindow.cpp:1287
+#: src/mainwindow.cpp:1393
 msgctxt "ghostwriter::MainWindow|"
 msgid "[Link](http://url.com \"Title\")"
 msgstr "[קישור](http://url.com \"כותרת\")"
 
-#: src/mainwindow.cpp:1288
+#: src/mainwindow.cpp:1394
 msgctxt "ghostwriter::MainWindow|"
 msgid "[Reference Link][ID]"
 msgstr "[קישור מפנה][מזהה]"
 
-#: src/mainwindow.cpp:1289
+#: src/mainwindow.cpp:1395
 msgctxt "ghostwriter::MainWindow|"
 msgid "[ID]: http://url.com \"Reference Definition\""
 msgstr "[מזהה]: http://url.com \"הגדרת הפניה\""
 
-#: src/mainwindow.cpp:1290
+#: src/mainwindow.cpp:1396
 msgctxt "ghostwriter::MainWindow|"
 msgid "![Image](./image.jpg \"Title\")"
 msgstr "![תמונה](‎./image.jpg \"כותרת\")"
 
-#: src/mainwindow.cpp:1291
+#: src/mainwindow.cpp:1397
 msgctxt "ghostwriter::MainWindow|"
 msgid "--- *** ___ Horizontal Rule"
 msgstr "--- *** ___ קו הפרדה"
 
-#: src/mainwindow.cpp:1342
+#: src/mainwindow.cpp:1448
 msgctxt "ghostwriter::MainWindow|"
 msgid "Folder View"
 msgstr "תצוגת תיקייה"
 
-#: src/mainwindow.cpp:1343
+#: src/mainwindow.cpp:1449
 msgctxt "ghostwriter::MainWindow|"
 msgid "Outline"
 msgstr "מתאר"
 
-#: src/mainwindow.cpp:1344
+#: src/mainwindow.cpp:1450
 msgctxt "ghostwriter::MainWindow|"
 msgid "Session Statistics"
 msgstr "סטטיסטיקת הפעלה"
 
-#: src/mainwindow.cpp:1345
+#: src/mainwindow.cpp:1451
 msgctxt "ghostwriter::MainWindow|"
 msgid "Document Statistics"
 msgstr "סטטיסטיקת מסמך"
 
-#: src/mainwindow.cpp:1346
+#: src/mainwindow.cpp:1452
 msgctxt "ghostwriter::MainWindow|"
 msgid "Cheat Sheet"
 msgstr "שליף"
 
-#: src/mainwindow.cpp:1356
+#: src/mainwindow.cpp:1462
 msgctxt "ghostwriter::MainWindow|"
 msgid "Settings"
 msgstr "הגדרות"
@@ -1870,3 +1936,7 @@ msgstr "לא ניתן לערוך ערכת עיצוב."
 msgctxt "ghostwriter::ThemeSelectionDialog|"
 msgid "Sorry, this is a built-in theme that cannot be edited."
 msgstr "זאת ערכת עיצוב מובנית ואי אפשר לערוך אותה, עמך הסליחה."
+
+#~ msgctxt "ghostwriter::DocumentManager|"
+#~ msgid "Discard changes?"
+#~ msgstr "להתעלם מהשינויים?"

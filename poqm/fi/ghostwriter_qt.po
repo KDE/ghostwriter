@@ -337,42 +337,92 @@ msgstr ""
 "ensimmäinen kohta<br/></p><p>Huomaa, etteivät kaikki Markdown-ohjelmat tue "
 "tehtäväluetteloa eikä se kuulu ComonMarkiin.</p>"
 
-#: src/appactions.cpp:216
+#: src/appactions.cpp:212
+msgctxt "ghostwriter::AppActions|"
+msgid "Toggle Text Direction"
+msgstr ""
+
+#: src/appactions.cpp:212
+#, fuzzy
+#| msgctxt "ghostwriter::AppActions|"
+#| msgid "CTRL+SHIFT+."
+msgctxt "ghostwriter::AppActions|"
+msgid "CTRL+SHIFT+X"
+msgstr "CTRL+VAIHTO+."
+
+#: src/appactions.cpp:213
+msgctxt "ghostwriter::AppActions|"
+msgid "Forces the text direction of the current or selected paragraphs."
+msgstr ""
+
+#: src/appactions.cpp:215
+msgctxt "ghostwriter::AppActions|"
+msgid ""
+"Cycles the text direction of the current paragraph or selected paragraphs "
+"between automatic detection, right-to-left and left-to-right. This only "
+"changes how the text is displayed, not the contents of the document."
+msgstr ""
+
+#: src/appactions.cpp:224
 msgctxt "ghostwriter::AppActions|"
 msgid "Distraction-Free Mode"
 msgstr "Häiriötön tila"
 
-#: src/appactions.cpp:216
+#: src/appactions.cpp:224
 msgctxt "ghostwriter::AppActions|"
 msgid "SHIFT+F11"
 msgstr "Vaihto+F11"
 
-#: src/appactions.cpp:218
+#: src/appactions.cpp:226
+#, fuzzy
+#| msgctxt "ghostwriter::DocumentManager|"
+#| msgid "Markdown"
 msgctxt "ghostwriter::AppActions|"
-msgid "Live Preview"
+msgid "Markdown Only"
+msgstr "Markdown"
+
+#: src/appactions.cpp:227
+#, fuzzy
+#| msgctxt "ghostwriter::DocumentManager|"
+#| msgid "Markdown"
+msgctxt "ghostwriter::AppActions|"
+msgid "Markdown + HTML"
+msgstr "Markdown"
+
+#: src/appactions.cpp:228
+msgctxt "ghostwriter::AppActions|"
+msgid "HTML Only"
+msgstr ""
+
+#: src/appactions.cpp:229
+#, fuzzy
+#| msgctxt "ghostwriter::AppActions|"
+#| msgid "Live Preview"
+msgctxt "ghostwriter::AppActions|"
+msgid "Cycle Preview Mode"
 msgstr "Päivittyvä esikatselu"
 
-#: src/appactions.cpp:218
+#: src/appactions.cpp:229
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+P"
 msgstr "CTRL+P"
 
-#: src/appactions.cpp:220
+#: src/appactions.cpp:231
 msgctxt "ghostwriter::AppActions|"
 msgid "Hemingway Mode"
 msgstr "Hemingway-tila"
 
-#: src/appactions.cpp:220
+#: src/appactions.cpp:231
 msgctxt "ghostwriter::AppActions|"
 msgid "SHIFT+Backspace"
 msgstr "VAIHTO+Askelpalautin"
 
-#: src/appactions.cpp:221
+#: src/appactions.cpp:232
 msgctxt "ghostwriter::AppActions|"
 msgid "Toggles Hemingway mode."
 msgstr "Vaihtaa tavallisen ja Hemingway-tilan välillä."
 
-#: src/appactions.cpp:223
+#: src/appactions.cpp:234
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "Hemingway mode disables the backspace and delete keys to help you resist the "
@@ -381,17 +431,17 @@ msgstr ""
 "Hemingway-tilassa poistetaan askelpalautin ja Del käytöstä, jotta välttyy "
 "kiusaukselta muokata kirjoittaessaan."
 
-#: src/appactions.cpp:226
+#: src/appactions.cpp:237
 msgctxt "ghostwriter::AppActions|"
 msgid "Dark Mode"
 msgstr "Tumma tila"
 
-#: src/appactions.cpp:227
+#: src/appactions.cpp:238
 msgctxt "ghostwriter::AppActions|"
 msgid "Enables/disables the current theme's dark color scheme."
 msgstr "Ottaa käyttöön nykyisen tumman värimallin tai poistaa sen käytöstä."
 
-#: src/appactions.cpp:229
+#: src/appactions.cpp:240
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "<p>Enables/disables the current theme's dark color scheme.</p><p>If the "
@@ -402,32 +452,32 @@ msgstr ""
 "p><p>Ellei nykyinen teema tue tummaa värimallia, asetuksella ei ole mitään "
 "vaikutusta.</p>"
 
-#: src/appactions.cpp:233
+#: src/appactions.cpp:244
 msgctxt "ghostwriter::AppActions|"
 msgid "Show Sidebar"
 msgstr "Näytä sivupaneeli"
 
-#: src/appactions.cpp:233
+#: src/appactions.cpp:244
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+Space"
 msgstr "CTRL+Välilyönti"
 
-#: src/appactions.cpp:235
+#: src/appactions.cpp:246
 msgctxt "ghostwriter::AppActions|"
 msgid "Outline"
 msgstr "Jäsennys"
 
-#: src/appactions.cpp:235
+#: src/appactions.cpp:246
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+J"
 msgstr "CTRL+J"
 
-#: src/appactions.cpp:236
+#: src/appactions.cpp:247
 msgctxt "ghostwriter::AppActions|"
 msgid "Shows the document outline."
 msgstr "Näyttää asiakirjan jäsennyksen."
 
-#: src/appactions.cpp:238
+#: src/appactions.cpp:249
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "<p>Shows the document outline.</p><p>Use the mouse plus left click on a "
@@ -439,37 +489,37 @@ msgstr ""
 "napsauttamalla otsaketta hiiren vasemmalla painikkeella tai näppäimistöä "
 "käyttäen ylä- ja alanuolin sekä ENTER-painalluksin.</p>"
 
-#: src/appactions.cpp:243
+#: src/appactions.cpp:254
 msgctxt "ghostwriter::AppActions|"
 msgid "Session Statistics"
 msgstr "Istuntotilastot"
 
-#: src/appactions.cpp:245
+#: src/appactions.cpp:256
 msgctxt "ghostwriter::AppActions|"
 msgid "Document Statistics"
 msgstr "Asiakirjan tilastot"
 
-#: src/appactions.cpp:247
+#: src/appactions.cpp:258
 msgctxt "ghostwriter::AppActions|"
 msgid "Cheat Sheet"
 msgstr "Lunttilappu"
 
-#: src/appactions.cpp:248
+#: src/appactions.cpp:259
 msgctxt "ghostwriter::AppActions|"
 msgid "Shows a quick reference guide for Markdown in the sidebar."
 msgstr "Näyttää sivupaneelissa pienen Markdown-pikaoppaan."
 
-#: src/appactions.cpp:255
+#: src/appactions.cpp:266
 msgctxt "ghostwriter::AppActions|"
 msgid "Theme..."
 msgstr "Teema…"
 
-#: src/appactions.cpp:256
+#: src/appactions.cpp:267
 msgctxt "ghostwriter::AppActions|"
 msgid "Font..."
 msgstr "Fontti…"
 
-#: src/appactions.cpp:258
+#: src/appactions.cpp:269
 msgctxt "ghostwriter::AppActions|"
 msgid "Preview Options..."
 msgstr "Esikatseluvalinnat…"
@@ -559,6 +609,11 @@ msgctxt "main|"
 msgid "Disables GPU acceleration."
 msgstr "Poistaa grafiikkakiihdytyksen käytöstä."
 
+#: src/appmain.cpp:165
+msgctxt "main|"
+msgid "Starts in HTML preview mode."
+msgstr ""
+
 #: src/documentmanager.cpp:56
 msgctxt "ghostwriter::DocumentManager|"
 msgid "untitled"
@@ -579,7 +634,7 @@ msgctxt "ghostwriter::DocumentManager|"
 msgid "All"
 msgstr "Kaikki"
 
-#: src/documentmanager.cpp:215 src/documentmanager.cpp:710
+#: src/documentmanager.cpp:215 src/documentmanager.cpp:712
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Error saving %1"
@@ -602,112 +657,115 @@ msgid "Permission denied."
 msgstr "Käyttöoikeus torjuttu."
 
 #: src/documentmanager.cpp:430
+#, fuzzy
+#| msgctxt "ghostwriter::DocumentManager|"
+#| msgid "The document has been modified."
 msgctxt "ghostwriter::DocumentManager|"
-msgid "The document has been modified."
+msgid "The document in memory has been modified."
 msgstr "Tiedosto on muuttunut."
 
 #: src/documentmanager.cpp:431
 msgctxt "ghostwriter::DocumentManager|"
-msgid "Discard changes?"
-msgstr "Hylätäänkö muutokset?"
+msgid "Load from disk anyway?"
+msgstr ""
 
-#: src/documentmanager.cpp:462
+#: src/documentmanager.cpp:464
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Rename File"
 msgstr "Muuta tiedoston nimeä"
 
-#: src/documentmanager.cpp:475 src/documentmanager.cpp:483
+#: src/documentmanager.cpp:477 src/documentmanager.cpp:485
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Failed to rename %1"
 msgstr "Nimeä ei voitu muuttaa: %1"
 
-#: src/documentmanager.cpp:535
+#: src/documentmanager.cpp:537
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Save File"
 msgstr "Tallenna tiedosto"
 
-#: src/documentmanager.cpp:667
+#: src/documentmanager.cpp:669
 msgctxt "ghostwriter::DocumentManager|"
 msgid "The document has been modified by another program."
 msgstr "Toinen ohjelma on muuttanut tiedostoa."
 
-#: src/documentmanager.cpp:668
+#: src/documentmanager.cpp:670
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Would you like to reload the document?"
 msgstr "Haluatko ladata tiedoston uudelleen?"
 
-#: src/documentmanager.cpp:711
+#: src/documentmanager.cpp:713
 msgctxt "ghostwriter::DocumentManager|"
 msgid "No file path specified"
 msgstr "Tiedoston sijaintia ei annettu"
 
-#: src/documentmanager.cpp:725 src/documentmanager.cpp:758
+#: src/documentmanager.cpp:727 src/documentmanager.cpp:760
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Could not read %1"
 msgstr "Ei voitu lukea: %1"
 
-#: src/documentmanager.cpp:745
+#: src/documentmanager.cpp:747
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "opening %1"
 msgstr "avataan %1"
 
-#: src/documentmanager.cpp:833
+#: src/documentmanager.cpp:835
 msgctxt "ghostwriter::DocumentManager|"
 msgid "File has been modified."
 msgstr "Tiedosto on muuttunut."
 
-#: src/documentmanager.cpp:835
+#: src/documentmanager.cpp:837
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "%1 has been modified."
 msgstr "%1 on muuttunut."
 
-#: src/documentmanager.cpp:844
+#: src/documentmanager.cpp:846
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Would you like to save your changes?"
 msgstr "Haluatko tallentaa muutokset?"
 
-#: src/documentmanager.cpp:875
+#: src/documentmanager.cpp:877
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "%1 is read only."
 msgstr "%1 on vain luettavissa."
 
-#: src/documentmanager.cpp:876
+#: src/documentmanager.cpp:878
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Overwrite protected file?"
 msgstr "Korvataanko suojattu tiedosto?"
 
-#: src/documentmanager.cpp:895
+#: src/documentmanager.cpp:897
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Overwrite failed."
 msgstr "Korvaaminen epäonnistui."
 
-#: src/documentmanager.cpp:896
+#: src/documentmanager.cpp:898
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Please save file to another location."
 msgstr "Tallenna tiedosto toisaalle."
 
-#: src/documentmanager.cpp:924
+#: src/documentmanager.cpp:926
 msgctxt "ghostwriter::DocumentManager|"
 msgid "File backup failed"
 msgstr "Tiedoston varmuuskopiointi epäonnistui"
 
-#: src/documentmanager.cpp:925
+#: src/documentmanager.cpp:927
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Error creating backup location: %d"
 msgstr "Virhe luotaessa varmuuskopion sijaintia: %d"
 
-#: src/documentmanager.cpp:934
+#: src/documentmanager.cpp:936
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "File backup failed: Could not replace %1"
 msgstr "Tiedoston varmuuskopiointi epäonnistui: ei voitu korvata tiedostoa %1"
 
-#: src/documentmanager.cpp:944
+#: src/documentmanager.cpp:946
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "File backup failed: Could not copy %1 to %2"
@@ -720,17 +778,17 @@ msgctxt "ghostwriter::MarkdownDocument|"
 msgid "untitled"
 msgstr "nimetön"
 
-#: src/editor/markdowneditor.cpp:916
+#: src/editor/markdowneditor.cpp:932
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Save Image"
 msgstr "Tallenna kuva"
 
-#: src/editor/markdowneditor.cpp:1535
+#: src/editor/markdowneditor.cpp:1612
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Insert Image"
 msgstr "Lisää kuva"
 
-#: src/editor/markdowneditor.cpp:2456
+#: src/editor/markdowneditor.cpp:2533
 #, qt-format
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Images (%1)"
@@ -902,163 +960,171 @@ msgctxt "ghostwriter::FindReplace|"
 msgid "%1 matches"
 msgstr "%1 osumaa"
 
-#: src/mainwindow.cpp:101
+#: src/mainwindow.cpp:111
 #, qt-format
 msgctxt "ghostwriter::MainWindow|"
 msgid "Could not create file: %1"
 msgstr "Tiedostoa ei voitu luoda: %1"
 
-#: src/mainwindow.cpp:1016
+#: src/mainwindow.cpp:1093
 msgctxt "ghostwriter::MainWindow|"
 msgid "&File"
 msgstr "&Tiedosto"
 
-#: src/mainwindow.cpp:1046
+#: src/mainwindow.cpp:1123
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Edit"
 msgstr "&Muokkaa"
 
-#: src/mainwindow.cpp:1095
+#: src/mainwindow.cpp:1146
+#, fuzzy
+#| msgctxt "ghostwriter::ExportDialog|"
+#| msgid "File Format"
+msgctxt "ghostwriter::MainWindow|"
+msgid "&Format"
+msgstr "Tiedostomuoto"
+
+#: src/mainwindow.cpp:1174
 msgctxt "ghostwriter::MainWindow|"
 msgid "&View"
 msgstr "&Näytä"
 
-#: src/mainwindow.cpp:1113
+#: src/mainwindow.cpp:1195
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Settings"
 msgstr "&Asetukset"
 
-#: src/mainwindow.cpp:1122
+#: src/mainwindow.cpp:1204
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Help"
 msgstr "&Ohje"
 
-#: src/mainwindow.cpp:1272
+#: src/mainwindow.cpp:1378
 msgctxt "ghostwriter::MainWindow|"
 msgid "# Heading 1"
 msgstr "# Otsikko 1"
 
-#: src/mainwindow.cpp:1273
+#: src/mainwindow.cpp:1379
 msgctxt "ghostwriter::MainWindow|"
 msgid "## Heading 2"
 msgstr "## Otsikko 2"
 
-#: src/mainwindow.cpp:1274
+#: src/mainwindow.cpp:1380
 msgctxt "ghostwriter::MainWindow|"
 msgid "### Heading 3"
 msgstr "### Otsikko 3"
 
-#: src/mainwindow.cpp:1275
+#: src/mainwindow.cpp:1381
 msgctxt "ghostwriter::MainWindow|"
 msgid "#### Heading 4"
 msgstr "#### Otsikko 4"
 
-#: src/mainwindow.cpp:1276
+#: src/mainwindow.cpp:1382
 msgctxt "ghostwriter::MainWindow|"
 msgid "##### Heading 5"
 msgstr "##### Otsikko 5"
 
-#: src/mainwindow.cpp:1277
+#: src/mainwindow.cpp:1383
 msgctxt "ghostwriter::MainWindow|"
 msgid "###### Heading 6"
 msgstr "###### Otsikko 6"
 
-#: src/mainwindow.cpp:1278
+#: src/mainwindow.cpp:1384
 msgctxt "ghostwriter::MainWindow|"
 msgid "*Emphasis* _Emphasis_"
 msgstr "*Korostus* _Korostus_"
 
-#: src/mainwindow.cpp:1279
+#: src/mainwindow.cpp:1385
 msgctxt "ghostwriter::MainWindow|"
 msgid "**Strong** __Strong__"
 msgstr "**Vahvennus** __Vahvennus__"
 
-#: src/mainwindow.cpp:1280
+#: src/mainwindow.cpp:1386
 msgctxt "ghostwriter::MainWindow|"
 msgid "1. Numbered List"
 msgstr "1. Numeroitu luettelo"
 
-#: src/mainwindow.cpp:1281
+#: src/mainwindow.cpp:1387
 msgctxt "ghostwriter::MainWindow|"
 msgid "* Bullet List"
 msgstr "* Luetelma"
 
-#: src/mainwindow.cpp:1282
+#: src/mainwindow.cpp:1388
 msgctxt "ghostwriter::MainWindow|"
 msgid "+ Bullet List"
 msgstr "+ Luetelma"
 
-#: src/mainwindow.cpp:1283
+#: src/mainwindow.cpp:1389
 msgctxt "ghostwriter::MainWindow|"
 msgid "- Bullet List"
 msgstr "- Luetelma"
 
-#: src/mainwindow.cpp:1284
+#: src/mainwindow.cpp:1390
 msgctxt "ghostwriter::MainWindow|"
 msgid "> Block Quote"
 msgstr "> Lainauslohko"
 
-#: src/mainwindow.cpp:1285
+#: src/mainwindow.cpp:1391
 msgctxt "ghostwriter::MainWindow|"
 msgid "`Code Span`"
 msgstr "`Kooditeksti`"
 
-#: src/mainwindow.cpp:1286
+#: src/mainwindow.cpp:1392
 msgctxt "ghostwriter::MainWindow|"
 msgid "``` Code Block"
 msgstr "``` Koodilohko"
 
-#: src/mainwindow.cpp:1287
+#: src/mainwindow.cpp:1393
 msgctxt "ghostwriter::MainWindow|"
 msgid "[Link](http://url.com \"Title\")"
 msgstr "[Linkki] (http://url.fi \"Otsikko\")"
 
-#: src/mainwindow.cpp:1288
+#: src/mainwindow.cpp:1394
 msgctxt "ghostwriter::MainWindow|"
 msgid "[Reference Link][ID]"
 msgstr "[Viitelinkki][ID]"
 
-#: src/mainwindow.cpp:1289
+#: src/mainwindow.cpp:1395
 msgctxt "ghostwriter::MainWindow|"
 msgid "[ID]: http://url.com \"Reference Definition\""
 msgstr "[ID]: http://url.com \"Viitemääritelmä\""
 
-#: src/mainwindow.cpp:1290
+#: src/mainwindow.cpp:1396
 msgctxt "ghostwriter::MainWindow|"
 msgid "![Image](./image.jpg \"Title\")"
 msgstr "![Kuva](./image.jpg \"Otsikko\")"
 
-#: src/mainwindow.cpp:1291
+#: src/mainwindow.cpp:1397
 msgctxt "ghostwriter::MainWindow|"
 msgid "--- *** ___ Horizontal Rule"
 msgstr "--- *** ___ Vaakaviiva"
 
-#: src/mainwindow.cpp:1342
+#: src/mainwindow.cpp:1448
 msgctxt "ghostwriter::MainWindow|"
 msgid "Folder View"
 msgstr "Kansionäkymä"
 
-#: src/mainwindow.cpp:1343
+#: src/mainwindow.cpp:1449
 msgctxt "ghostwriter::MainWindow|"
 msgid "Outline"
 msgstr "Jäsennys"
 
-#: src/mainwindow.cpp:1344
+#: src/mainwindow.cpp:1450
 msgctxt "ghostwriter::MainWindow|"
 msgid "Session Statistics"
 msgstr "Istuntotilastot"
 
-#: src/mainwindow.cpp:1345
+#: src/mainwindow.cpp:1451
 msgctxt "ghostwriter::MainWindow|"
 msgid "Document Statistics"
 msgstr "Tiedostotilastot"
 
-#: src/mainwindow.cpp:1346
+#: src/mainwindow.cpp:1452
 msgctxt "ghostwriter::MainWindow|"
 msgid "Cheat Sheet"
 msgstr "Lunttilappu"
 
-#: src/mainwindow.cpp:1356
+#: src/mainwindow.cpp:1462
 msgctxt "ghostwriter::MainWindow|"
 msgid "Settings"
 msgstr "Asetukset"
@@ -1866,6 +1932,10 @@ msgstr "Teemaa ei voi muokata."
 msgctxt "ghostwriter::ThemeSelectionDialog|"
 msgid "Sorry, this is a built-in theme that cannot be edited."
 msgstr "Tätä sisään rakennettua teemaa ei valitettavasti voi muokata."
+
+#~ msgctxt "ghostwriter::DocumentManager|"
+#~ msgid "Discard changes?"
+#~ msgstr "Hylätäänkö muutokset?"
 
 #~ msgctxt "main|"
 #~ msgid "Font Awesome support for Qt applications"

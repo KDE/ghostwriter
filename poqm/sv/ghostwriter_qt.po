@@ -346,42 +346,92 @@ msgstr ""
 "ett<br/></p><p>Observera att uppgiftslistor inte stöds av alla Markdown-"
 "processorer och inte är en del av CommonMark.</p>"
 
-#: src/appactions.cpp:216
+#: src/appactions.cpp:212
+msgctxt "ghostwriter::AppActions|"
+msgid "Toggle Text Direction"
+msgstr ""
+
+#: src/appactions.cpp:212
+#, fuzzy
+#| msgctxt "ghostwriter::AppActions|"
+#| msgid "CTRL+SHIFT+."
+msgctxt "ghostwriter::AppActions|"
+msgid "CTRL+SHIFT+X"
+msgstr "Ctrl+Skift+."
+
+#: src/appactions.cpp:213
+msgctxt "ghostwriter::AppActions|"
+msgid "Forces the text direction of the current or selected paragraphs."
+msgstr ""
+
+#: src/appactions.cpp:215
+msgctxt "ghostwriter::AppActions|"
+msgid ""
+"Cycles the text direction of the current paragraph or selected paragraphs "
+"between automatic detection, right-to-left and left-to-right. This only "
+"changes how the text is displayed, not the contents of the document."
+msgstr ""
+
+#: src/appactions.cpp:224
 msgctxt "ghostwriter::AppActions|"
 msgid "Distraction-Free Mode"
 msgstr "Störningsfritt läge"
 
-#: src/appactions.cpp:216
+#: src/appactions.cpp:224
 msgctxt "ghostwriter::AppActions|"
 msgid "SHIFT+F11"
 msgstr "Skift+F11"
 
-#: src/appactions.cpp:218
+#: src/appactions.cpp:226
+#, fuzzy
+#| msgctxt "ghostwriter::DocumentManager|"
+#| msgid "Markdown"
 msgctxt "ghostwriter::AppActions|"
-msgid "Live Preview"
+msgid "Markdown Only"
+msgstr "Markdown"
+
+#: src/appactions.cpp:227
+#, fuzzy
+#| msgctxt "ghostwriter::DocumentManager|"
+#| msgid "Markdown"
+msgctxt "ghostwriter::AppActions|"
+msgid "Markdown + HTML"
+msgstr "Markdown"
+
+#: src/appactions.cpp:228
+msgctxt "ghostwriter::AppActions|"
+msgid "HTML Only"
+msgstr ""
+
+#: src/appactions.cpp:229
+#, fuzzy
+#| msgctxt "ghostwriter::AppActions|"
+#| msgid "Live Preview"
+msgctxt "ghostwriter::AppActions|"
+msgid "Cycle Preview Mode"
 msgstr "Omedelbar förhandsvisning"
 
-#: src/appactions.cpp:218
+#: src/appactions.cpp:229
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+P"
 msgstr "Ctrl+P"
 
-#: src/appactions.cpp:220
+#: src/appactions.cpp:231
 msgctxt "ghostwriter::AppActions|"
 msgid "Hemingway Mode"
 msgstr "Hemingway-läge"
 
-#: src/appactions.cpp:220
+#: src/appactions.cpp:231
 msgctxt "ghostwriter::AppActions|"
 msgid "SHIFT+Backspace"
 msgstr "Skift+Baksteg"
 
-#: src/appactions.cpp:221
+#: src/appactions.cpp:232
 msgctxt "ghostwriter::AppActions|"
 msgid "Toggles Hemingway mode."
 msgstr "Växlar Hemingway-läge."
 
-#: src/appactions.cpp:223
+#: src/appactions.cpp:234
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "Hemingway mode disables the backspace and delete keys to help you resist the "
@@ -390,17 +440,17 @@ msgstr ""
 "Hemingway-läget inaktiverar backstegs- och raderingstangenterna för att "
 "hjälpa dig motstå frestelsen att redigera dokumentet medan du skriver."
 
-#: src/appactions.cpp:226
+#: src/appactions.cpp:237
 msgctxt "ghostwriter::AppActions|"
 msgid "Dark Mode"
 msgstr "Mörkt läge"
 
-#: src/appactions.cpp:227
+#: src/appactions.cpp:238
 msgctxt "ghostwriter::AppActions|"
 msgid "Enables/disables the current theme's dark color scheme."
 msgstr "Aktiverar eller inaktiverar det nuvarande temats mörka färgschema."
 
-#: src/appactions.cpp:229
+#: src/appactions.cpp:240
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "<p>Enables/disables the current theme's dark color scheme.</p><p>If the "
@@ -411,32 +461,32 @@ msgstr ""
 "p><p>Om det nuvarande temat inte stöder ett mörkt färgschema har "
 "alternativet inte någon effekt.</p>"
 
-#: src/appactions.cpp:233
+#: src/appactions.cpp:244
 msgctxt "ghostwriter::AppActions|"
 msgid "Show Sidebar"
 msgstr "Visa sidorad"
 
-#: src/appactions.cpp:233
+#: src/appactions.cpp:244
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+Space"
 msgstr "Ctrl+Mellanslag"
 
-#: src/appactions.cpp:235
+#: src/appactions.cpp:246
 msgctxt "ghostwriter::AppActions|"
 msgid "Outline"
 msgstr "Översikt"
 
-#: src/appactions.cpp:235
+#: src/appactions.cpp:246
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+J"
 msgstr "Ctrl+J"
 
-#: src/appactions.cpp:236
+#: src/appactions.cpp:247
 msgctxt "ghostwriter::AppActions|"
 msgid "Shows the document outline."
 msgstr "Visar en översikt av dokumentet."
 
-#: src/appactions.cpp:238
+#: src/appactions.cpp:249
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "<p>Shows the document outline.</p><p>Use the mouse plus left click on a "
@@ -449,37 +499,37 @@ msgstr ""
 "tangentbordet plus returtangenten för att gå till olika platser i det "
 "aktuella dokumentet.</p>"
 
-#: src/appactions.cpp:243
+#: src/appactions.cpp:254
 msgctxt "ghostwriter::AppActions|"
 msgid "Session Statistics"
 msgstr "Sessionsstatistik"
 
-#: src/appactions.cpp:245
+#: src/appactions.cpp:256
 msgctxt "ghostwriter::AppActions|"
 msgid "Document Statistics"
 msgstr "Dokumentstatistik"
 
-#: src/appactions.cpp:247
+#: src/appactions.cpp:258
 msgctxt "ghostwriter::AppActions|"
 msgid "Cheat Sheet"
 msgstr "Fuskblad"
 
-#: src/appactions.cpp:248
+#: src/appactions.cpp:259
 msgctxt "ghostwriter::AppActions|"
 msgid "Shows a quick reference guide for Markdown in the sidebar."
 msgstr "Visar en snabbreferensguide om Markdown i sidoraden."
 
-#: src/appactions.cpp:255
+#: src/appactions.cpp:266
 msgctxt "ghostwriter::AppActions|"
 msgid "Theme..."
 msgstr "Tema..."
 
-#: src/appactions.cpp:256
+#: src/appactions.cpp:267
 msgctxt "ghostwriter::AppActions|"
 msgid "Font..."
 msgstr "Teckensnitt..."
 
-#: src/appactions.cpp:258
+#: src/appactions.cpp:269
 msgctxt "ghostwriter::AppActions|"
 msgid "Preview Options..."
 msgstr "Granskningsalternativ..."
@@ -569,6 +619,11 @@ msgctxt "main|"
 msgid "Disables GPU acceleration."
 msgstr "Inaktiverar grafikprocessoracceleration."
 
+#: src/appmain.cpp:165
+msgctxt "main|"
+msgid "Starts in HTML preview mode."
+msgstr ""
+
 #: src/documentmanager.cpp:56
 msgctxt "ghostwriter::DocumentManager|"
 msgid "untitled"
@@ -589,7 +644,7 @@ msgctxt "ghostwriter::DocumentManager|"
 msgid "All"
 msgstr "Alla"
 
-#: src/documentmanager.cpp:215 src/documentmanager.cpp:710
+#: src/documentmanager.cpp:215 src/documentmanager.cpp:712
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Error saving %1"
@@ -612,112 +667,115 @@ msgid "Permission denied."
 msgstr "Rättigheter saknas."
 
 #: src/documentmanager.cpp:430
+#, fuzzy
+#| msgctxt "ghostwriter::DocumentManager|"
+#| msgid "The document has been modified."
 msgctxt "ghostwriter::DocumentManager|"
-msgid "The document has been modified."
+msgid "The document in memory has been modified."
 msgstr "Dokumentet har ändrats."
 
 #: src/documentmanager.cpp:431
 msgctxt "ghostwriter::DocumentManager|"
-msgid "Discard changes?"
-msgstr "Kasta ändringar?"
+msgid "Load from disk anyway?"
+msgstr ""
 
-#: src/documentmanager.cpp:462
+#: src/documentmanager.cpp:464
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Rename File"
 msgstr "Byt namn på fil"
 
-#: src/documentmanager.cpp:475 src/documentmanager.cpp:483
+#: src/documentmanager.cpp:477 src/documentmanager.cpp:485
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Failed to rename %1"
 msgstr "Misslyckades byta namn på %1"
 
-#: src/documentmanager.cpp:535
+#: src/documentmanager.cpp:537
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Save File"
 msgstr "Spara fil"
 
-#: src/documentmanager.cpp:667
+#: src/documentmanager.cpp:669
 msgctxt "ghostwriter::DocumentManager|"
 msgid "The document has been modified by another program."
 msgstr "Dokumentet har ändrats av ett annat program."
 
-#: src/documentmanager.cpp:668
+#: src/documentmanager.cpp:670
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Would you like to reload the document?"
 msgstr "Skulle du vilja läsa in dokumentet igen?"
 
-#: src/documentmanager.cpp:711
+#: src/documentmanager.cpp:713
 msgctxt "ghostwriter::DocumentManager|"
 msgid "No file path specified"
 msgstr "Ingen filsökväg angiven"
 
-#: src/documentmanager.cpp:725 src/documentmanager.cpp:758
+#: src/documentmanager.cpp:727 src/documentmanager.cpp:760
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Could not read %1"
 msgstr "Kunde inte läsa %1"
 
-#: src/documentmanager.cpp:745
+#: src/documentmanager.cpp:747
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "opening %1"
 msgstr "öppnar %1"
 
-#: src/documentmanager.cpp:833
+#: src/documentmanager.cpp:835
 msgctxt "ghostwriter::DocumentManager|"
 msgid "File has been modified."
 msgstr "Filen har ändrats."
 
-#: src/documentmanager.cpp:835
+#: src/documentmanager.cpp:837
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "%1 has been modified."
 msgstr "%1 har ändrats."
 
-#: src/documentmanager.cpp:844
+#: src/documentmanager.cpp:846
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Would you like to save your changes?"
 msgstr "Vill du spara dina ändringar?"
 
-#: src/documentmanager.cpp:875
+#: src/documentmanager.cpp:877
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "%1 is read only."
 msgstr "%1 är skrivskyddad."
 
-#: src/documentmanager.cpp:876
+#: src/documentmanager.cpp:878
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Overwrite protected file?"
 msgstr "Skriv över skyddad fil?"
 
-#: src/documentmanager.cpp:895
+#: src/documentmanager.cpp:897
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Overwrite failed."
 msgstr "Överskrivning misslyckades."
 
-#: src/documentmanager.cpp:896
+#: src/documentmanager.cpp:898
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Please save file to another location."
 msgstr "Spara filen på en annan plats."
 
-#: src/documentmanager.cpp:924
+#: src/documentmanager.cpp:926
 msgctxt "ghostwriter::DocumentManager|"
 msgid "File backup failed"
 msgstr "Säkerhetskopiering av fil misslyckades"
 
-#: src/documentmanager.cpp:925
+#: src/documentmanager.cpp:927
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Error creating backup location: %d"
 msgstr "Fel när säkerhetskopieringsplats skulle skapas: %d"
 
-#: src/documentmanager.cpp:934
+#: src/documentmanager.cpp:936
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "File backup failed: Could not replace %1"
 msgstr "Säkerhetskopiering av fil misslyckades: Kunde inte ersätta %1"
 
-#: src/documentmanager.cpp:944
+#: src/documentmanager.cpp:946
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "File backup failed: Could not copy %1 to %2"
@@ -728,17 +786,17 @@ msgctxt "ghostwriter::MarkdownDocument|"
 msgid "untitled"
 msgstr "namnlös"
 
-#: src/editor/markdowneditor.cpp:916
+#: src/editor/markdowneditor.cpp:932
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Save Image"
 msgstr "Spara bild"
 
-#: src/editor/markdowneditor.cpp:1535
+#: src/editor/markdowneditor.cpp:1612
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Insert Image"
 msgstr "Infoga bild"
 
-#: src/editor/markdowneditor.cpp:2456
+#: src/editor/markdowneditor.cpp:2533
 #, qt-format
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Images (%1)"
@@ -910,163 +968,171 @@ msgctxt "ghostwriter::FindReplace|"
 msgid "%1 matches"
 msgstr "%1 träffar"
 
-#: src/mainwindow.cpp:101
+#: src/mainwindow.cpp:111
 #, qt-format
 msgctxt "ghostwriter::MainWindow|"
 msgid "Could not create file: %1"
 msgstr "Kunde inte skapa fil: %1"
 
-#: src/mainwindow.cpp:1016
+#: src/mainwindow.cpp:1093
 msgctxt "ghostwriter::MainWindow|"
 msgid "&File"
 msgstr "&Arkiv"
 
-#: src/mainwindow.cpp:1046
+#: src/mainwindow.cpp:1123
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Edit"
 msgstr "&Redigera"
 
-#: src/mainwindow.cpp:1095
+#: src/mainwindow.cpp:1146
+#, fuzzy
+#| msgctxt "ghostwriter::ExportDialog|"
+#| msgid "File Format"
+msgctxt "ghostwriter::MainWindow|"
+msgid "&Format"
+msgstr "Filformat"
+
+#: src/mainwindow.cpp:1174
 msgctxt "ghostwriter::MainWindow|"
 msgid "&View"
 msgstr "&Visa"
 
-#: src/mainwindow.cpp:1113
+#: src/mainwindow.cpp:1195
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Settings"
 msgstr "In&ställningar"
 
-#: src/mainwindow.cpp:1122
+#: src/mainwindow.cpp:1204
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Help"
 msgstr "&Hjälp"
 
-#: src/mainwindow.cpp:1272
+#: src/mainwindow.cpp:1378
 msgctxt "ghostwriter::MainWindow|"
 msgid "# Heading 1"
 msgstr "# Rubrik 1"
 
-#: src/mainwindow.cpp:1273
+#: src/mainwindow.cpp:1379
 msgctxt "ghostwriter::MainWindow|"
 msgid "## Heading 2"
 msgstr "## Rubrik 2"
 
-#: src/mainwindow.cpp:1274
+#: src/mainwindow.cpp:1380
 msgctxt "ghostwriter::MainWindow|"
 msgid "### Heading 3"
 msgstr "### Rubrik 3"
 
-#: src/mainwindow.cpp:1275
+#: src/mainwindow.cpp:1381
 msgctxt "ghostwriter::MainWindow|"
 msgid "#### Heading 4"
 msgstr "#### Rubrik 4"
 
-#: src/mainwindow.cpp:1276
+#: src/mainwindow.cpp:1382
 msgctxt "ghostwriter::MainWindow|"
 msgid "##### Heading 5"
 msgstr "##### Rubrik 5"
 
-#: src/mainwindow.cpp:1277
+#: src/mainwindow.cpp:1383
 msgctxt "ghostwriter::MainWindow|"
 msgid "###### Heading 6"
 msgstr "###### Rubrik 6"
 
-#: src/mainwindow.cpp:1278
+#: src/mainwindow.cpp:1384
 msgctxt "ghostwriter::MainWindow|"
 msgid "*Emphasis* _Emphasis_"
 msgstr "*Betoning* _Betoning_"
 
-#: src/mainwindow.cpp:1279
+#: src/mainwindow.cpp:1385
 msgctxt "ghostwriter::MainWindow|"
 msgid "**Strong** __Strong__"
 msgstr "**Stark** __Stark__"
 
-#: src/mainwindow.cpp:1280
+#: src/mainwindow.cpp:1386
 msgctxt "ghostwriter::MainWindow|"
 msgid "1. Numbered List"
 msgstr "1. Numrerad lista"
 
-#: src/mainwindow.cpp:1281
+#: src/mainwindow.cpp:1387
 msgctxt "ghostwriter::MainWindow|"
 msgid "* Bullet List"
 msgstr "* Punktlista"
 
-#: src/mainwindow.cpp:1282
+#: src/mainwindow.cpp:1388
 msgctxt "ghostwriter::MainWindow|"
 msgid "+ Bullet List"
 msgstr "+ Punktlista"
 
-#: src/mainwindow.cpp:1283
+#: src/mainwindow.cpp:1389
 msgctxt "ghostwriter::MainWindow|"
 msgid "- Bullet List"
 msgstr "- Punktlista"
 
-#: src/mainwindow.cpp:1284
+#: src/mainwindow.cpp:1390
 msgctxt "ghostwriter::MainWindow|"
 msgid "> Block Quote"
 msgstr "> Blockcitat"
 
-#: src/mainwindow.cpp:1285
+#: src/mainwindow.cpp:1391
 msgctxt "ghostwriter::MainWindow|"
 msgid "`Code Span`"
 msgstr "`Kod`"
 
-#: src/mainwindow.cpp:1286
+#: src/mainwindow.cpp:1392
 msgctxt "ghostwriter::MainWindow|"
 msgid "``` Code Block"
 msgstr "``` Kodblock"
 
-#: src/mainwindow.cpp:1287
+#: src/mainwindow.cpp:1393
 msgctxt "ghostwriter::MainWindow|"
 msgid "[Link](http://url.com \"Title\")"
 msgstr "[Länk](http://webbadress.com \"Titel\")"
 
-#: src/mainwindow.cpp:1288
+#: src/mainwindow.cpp:1394
 msgctxt "ghostwriter::MainWindow|"
 msgid "[Reference Link][ID]"
 msgstr "[Referenslänk][ID]"
 
-#: src/mainwindow.cpp:1289
+#: src/mainwindow.cpp:1395
 msgctxt "ghostwriter::MainWindow|"
 msgid "[ID]: http://url.com \"Reference Definition\""
 msgstr "[ID]: http://webbadress.com \"Referensdefinition\""
 
-#: src/mainwindow.cpp:1290
+#: src/mainwindow.cpp:1396
 msgctxt "ghostwriter::MainWindow|"
 msgid "![Image](./image.jpg \"Title\")"
 msgstr "![bild](./bild.jpg \"Titel\")"
 
-#: src/mainwindow.cpp:1291
+#: src/mainwindow.cpp:1397
 msgctxt "ghostwriter::MainWindow|"
 msgid "--- *** ___ Horizontal Rule"
 msgstr "--- *** ___ Horisontell linje"
 
-#: src/mainwindow.cpp:1342
+#: src/mainwindow.cpp:1448
 msgctxt "ghostwriter::MainWindow|"
 msgid "Folder View"
 msgstr "Katalogvy"
 
-#: src/mainwindow.cpp:1343
+#: src/mainwindow.cpp:1449
 msgctxt "ghostwriter::MainWindow|"
 msgid "Outline"
 msgstr "Översikt"
 
-#: src/mainwindow.cpp:1344
+#: src/mainwindow.cpp:1450
 msgctxt "ghostwriter::MainWindow|"
 msgid "Session Statistics"
 msgstr "Sessionsstatistik"
 
-#: src/mainwindow.cpp:1345
+#: src/mainwindow.cpp:1451
 msgctxt "ghostwriter::MainWindow|"
 msgid "Document Statistics"
 msgstr "Dokumentstatistik"
 
-#: src/mainwindow.cpp:1346
+#: src/mainwindow.cpp:1452
 msgctxt "ghostwriter::MainWindow|"
 msgid "Cheat Sheet"
 msgstr "Fuskblad"
 
-#: src/mainwindow.cpp:1356
+#: src/mainwindow.cpp:1462
 msgctxt "ghostwriter::MainWindow|"
 msgid "Settings"
 msgstr "Inställningar"
@@ -1876,6 +1942,10 @@ msgstr "Kan inte redigera tema."
 msgctxt "ghostwriter::ThemeSelectionDialog|"
 msgid "Sorry, this is a built-in theme that cannot be edited."
 msgstr "Tyvärr är det här ett inbyggt tema som inte kan redigeras."
+
+#~ msgctxt "ghostwriter::DocumentManager|"
+#~ msgid "Discard changes?"
+#~ msgstr "Kasta ändringar?"
 
 #~ msgctxt "main|"
 #~ msgid "Font Awesome support for Qt applications"
