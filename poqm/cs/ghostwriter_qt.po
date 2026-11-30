@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2026-09-17 23:31+0200\n"
+"PO-Revision-Date: 2026-11-29 12:30+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Lokalize 26.08.3\n"
 "X-Qt-Contexts: true\n"
 
 #: src/appactions.cpp:74
@@ -346,20 +346,17 @@ msgstr ""
 #: src/appactions.cpp:212
 msgctxt "ghostwriter::AppActions|"
 msgid "Toggle Text Direction"
-msgstr ""
+msgstr "Přepnout směr textu"
 
 #: src/appactions.cpp:212
-#, fuzzy
-#| msgctxt "ghostwriter::AppActions|"
-#| msgid "CTRL+SHIFT+."
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+SHIFT+X"
-msgstr "CTRL+SHIFT+."
+msgstr "CTRL+SHIFT+X"
 
 #: src/appactions.cpp:213
 msgctxt "ghostwriter::AppActions|"
 msgid "Forces the text direction of the current or selected paragraphs."
-msgstr ""
+msgstr "Vynutí směr psaní v aktuálních nebo vybraných odstavcích."
 
 #: src/appactions.cpp:215
 msgctxt "ghostwriter::AppActions|"
@@ -368,6 +365,9 @@ msgid ""
 "between automatic detection, right-to-left and left-to-right. This only "
 "changes how the text is displayed, not the contents of the document."
 msgstr ""
+"Střídá směr psaní aktuálního odstavce nebo vybraných odstavců mezi "
+"automatickým rozpoznáním, směrem zprava doleva a směrem zleva doprava. Tím "
+"se mění pouze způsob zobrazení textu, nikoli obsah dokumentu."
 
 #: src/appactions.cpp:224
 msgctxt "ghostwriter::AppActions|"
@@ -380,33 +380,24 @@ msgid "SHIFT+F11"
 msgstr "SHIFT+F11"
 
 #: src/appactions.cpp:226
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "Markdown"
 msgctxt "ghostwriter::AppActions|"
 msgid "Markdown Only"
-msgstr "Markdown"
+msgstr "Pouze Markdown"
 
 #: src/appactions.cpp:227
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "Markdown"
 msgctxt "ghostwriter::AppActions|"
 msgid "Markdown + HTML"
-msgstr "Markdown"
+msgstr "Markdown + HTML"
 
 #: src/appactions.cpp:228
 msgctxt "ghostwriter::AppActions|"
 msgid "HTML Only"
-msgstr ""
+msgstr "Pouze HTML"
 
 #: src/appactions.cpp:229
-#, fuzzy
-#| msgctxt "ghostwriter::AppActions|"
-#| msgid "Live Preview"
 msgctxt "ghostwriter::AppActions|"
 msgid "Cycle Preview Mode"
-msgstr "Živý náhled"
+msgstr "Cyklovat náhledový režim"
 
 #: src/appactions.cpp:229
 msgctxt "ghostwriter::AppActions|"
@@ -621,7 +612,7 @@ msgstr "Vypne akceleraci pomocí GPU."
 #: src/appmain.cpp:165
 msgctxt "main|"
 msgid "Starts in HTML preview mode."
-msgstr ""
+msgstr "Spustí se v režimu náhledu HTML."
 
 #: src/documentmanager.cpp:56
 msgctxt "ghostwriter::DocumentManager|"
@@ -666,17 +657,14 @@ msgid "Permission denied."
 msgstr "Odepřen přístup."
 
 #: src/documentmanager.cpp:430
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "The document has been modified."
 msgctxt "ghostwriter::DocumentManager|"
 msgid "The document in memory has been modified."
-msgstr "Dokument byl upraven."
+msgstr "Dokument v paměti byl změněn."
 
 #: src/documentmanager.cpp:431
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Load from disk anyway?"
-msgstr ""
+msgstr "Načíst to přesto z disku?"
 
 #: src/documentmanager.cpp:464
 msgctxt "ghostwriter::DocumentManager|"
@@ -985,12 +973,9 @@ msgid "&Edit"
 msgstr "&Upravit"
 
 #: src/mainwindow.cpp:1146
-#, fuzzy
-#| msgctxt "ghostwriter::ExportDialog|"
-#| msgid "File Format"
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Format"
-msgstr "Formát souboru"
+msgstr "&Formát"
 
 #: src/mainwindow.cpp:1174
 msgctxt "ghostwriter::MainWindow|"

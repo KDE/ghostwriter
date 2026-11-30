@@ -3,8 +3,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2026-11-12 10:50+0300\n"
-"Last-Translator: Olesya Gerasimenko <goa@altlinux.org>\n"
+"PO-Revision-Date: 2026-11-29 07:49+0200\n"
+"Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Basealt Translation Team\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -346,20 +346,18 @@ msgstr ""
 #: src/appactions.cpp:212
 msgctxt "ghostwriter::AppActions|"
 msgid "Toggle Text Direction"
-msgstr ""
+msgstr "Сменить направление текста"
 
 #: src/appactions.cpp:212
-#, fuzzy
-#| msgctxt "ghostwriter::AppActions|"
-#| msgid "CTRL+SHIFT+."
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+SHIFT+X"
-msgstr "CTRL+SHIFT+."
+msgstr "CTRL+SHIFT+X"
 
 #: src/appactions.cpp:213
 msgctxt "ghostwriter::AppActions|"
 msgid "Forces the text direction of the current or selected paragraphs."
 msgstr ""
+"Принудительно задаёт направление текста текущего или выделенных абзацев."
 
 #: src/appactions.cpp:215
 msgctxt "ghostwriter::AppActions|"
@@ -368,6 +366,9 @@ msgid ""
 "between automatic detection, right-to-left and left-to-right. This only "
 "changes how the text is displayed, not the contents of the document."
 msgstr ""
+"Переключает по кругу направление текста текущего или выделенных абзацев: "
+"автоматическое определение, справа налево и слева направо. Меняется только "
+"показ текста, а не содержимое документа."
 
 #: src/appactions.cpp:224
 msgctxt "ghostwriter::AppActions|"
@@ -380,33 +381,24 @@ msgid "SHIFT+F11"
 msgstr "SHIFT+F11"
 
 #: src/appactions.cpp:226
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "Markdown"
 msgctxt "ghostwriter::AppActions|"
 msgid "Markdown Only"
-msgstr "Markdown"
+msgstr "Только Markdown"
 
 #: src/appactions.cpp:227
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "Markdown"
 msgctxt "ghostwriter::AppActions|"
 msgid "Markdown + HTML"
-msgstr "Markdown"
+msgstr "Markdown + HTML"
 
 #: src/appactions.cpp:228
 msgctxt "ghostwriter::AppActions|"
 msgid "HTML Only"
-msgstr ""
+msgstr "Только HTML"
 
 #: src/appactions.cpp:229
-#, fuzzy
-#| msgctxt "ghostwriter::AppActions|"
-#| msgid "Live Preview"
 msgctxt "ghostwriter::AppActions|"
 msgid "Cycle Preview Mode"
-msgstr "Предпросмотр в реальном времени"
+msgstr "Переключить режим предпросмотра"
 
 #: src/appactions.cpp:229
 msgctxt "ghostwriter::AppActions|"
@@ -618,7 +610,7 @@ msgstr "Отключает аппаратное ускорение графич�
 #: src/appmain.cpp:165
 msgctxt "main|"
 msgid "Starts in HTML preview mode."
-msgstr ""
+msgstr "Запускает в режиме предпросмотра HTML."
 
 #: src/documentmanager.cpp:56
 msgctxt "ghostwriter::DocumentManager|"
@@ -663,17 +655,14 @@ msgid "Permission denied."
 msgstr "Доступ запрещён."
 
 #: src/documentmanager.cpp:430
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "The document has been modified."
 msgctxt "ghostwriter::DocumentManager|"
 msgid "The document in memory has been modified."
-msgstr "Документ был изменён."
+msgstr "Документ в памяти был изменён."
 
 #: src/documentmanager.cpp:431
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Load from disk anyway?"
-msgstr ""
+msgstr "Всё равно загрузить с диска?"
 
 #: src/documentmanager.cpp:464
 msgctxt "ghostwriter::DocumentManager|"
@@ -982,12 +971,9 @@ msgid "&Edit"
 msgstr "&Правка"
 
 #: src/mainwindow.cpp:1146
-#, fuzzy
-#| msgctxt "ghostwriter::ExportDialog|"
-#| msgid "File Format"
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Format"
-msgstr "Формат файла"
+msgstr "Ф&ормат"
 
 #: src/mainwindow.cpp:1174
 msgctxt "ghostwriter::MainWindow|"

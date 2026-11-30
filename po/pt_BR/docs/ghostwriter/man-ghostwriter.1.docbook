@@ -85,6 +85,16 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 >Desativa a aceleração por GPU.</para>
   </listitem>
   </varlistentry>
+  <varlistentry>
+  <term
+><option
+>--reading-mode</option
+></term>
+  <listitem>
+<para
+>Inicia no modo de visualização HTML.</para>
+  </listitem>
+  </varlistentry>
 </variablelist>
 </refsect1>
 

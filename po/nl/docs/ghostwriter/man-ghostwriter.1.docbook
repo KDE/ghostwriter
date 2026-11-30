@@ -85,6 +85,16 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 >GPU-versnelling uitschakelen.</para>
   </listitem>
   </varlistentry>
+  <varlistentry>
+  <term
+><option
+>--reading-mode</option
+></term>
+  <listitem>
+<para
+>Begin in modus HTML-voorbeeld.</para>
+  </listitem>
+  </varlistentry>
 </variablelist>
 </refsect1>
 

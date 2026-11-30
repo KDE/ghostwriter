@@ -85,6 +85,16 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 >Вимкнути прискорення за допомогою графічного процесора.</para>
   </listitem>
   </varlistentry>
+  <varlistentry>
+  <term
+><option
+>--reading-mode</option
+></term>
+  <listitem>
+<para
+>Запустити у режимі попереднього перегляду HTML.</para>
+  </listitem>
+  </varlistentry>
 </variablelist>
 </refsect1>
 
