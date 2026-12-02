@@ -2,12 +2,12 @@
 # Copyright (C) 2022-2026 This file is copyright:
 # This file is distributed under the same license as the ghostwriter package.
 #
-# SPDX-FileCopyrightText: 2022, 2023, 2024, 2025, 2026 Eloy Cuadra <ecuadra@eloihr.net>
+# SPDX-FileCopyrightText: 2022-2026 Eloy Cuadra <ecuadra@eloihr.net>
 msgid ""
 msgstr ""
 "Project-Id-Version: ghostwriter_qt\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"PO-Revision-Date: 2026-03-02 17:22+0100\n"
+"PO-Revision-Date: 2026-12-01 21:52+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Qt-Contexts: true\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 25.12.2\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: src/appactions.cpp:74
 msgctxt "ghostwriter::AppActions|"
@@ -26,7 +26,7 @@ msgstr "Volver a abrir el último archivo cerrado"
 #: src/appactions.cpp:74
 msgctxt "ghostwriter::AppActions|"
 msgid "Ctrl+Shift+T"
-msgstr "Ctrl+Mayúsculas+T"
+msgstr "Ctrl+Mayús+T"
 
 #: src/appactions.cpp:87
 msgctxt "ghostwriter::AppActions|"
@@ -56,7 +56,7 @@ msgstr "Copiar &HTML"
 #: src/appactions.cpp:102
 msgctxt "ghostwriter::AppActions|"
 msgid "SHIFT+CTRL+C"
-msgstr "Mayúsculas+Ctrl+C"
+msgstr "Mayús+Ctrl+C"
 
 #: src/appactions.cpp:105
 msgctxt "ghostwriter::AppActions|"
@@ -111,7 +111,7 @@ msgstr "Desangrar"
 #: src/appactions.cpp:119
 msgctxt "ghostwriter::AppActions|"
 msgid "SHIFT+Tab"
-msgstr "Mayúsculas+Tab"
+msgstr "Mayús+Tab"
 
 #: src/appactions.cpp:120
 msgctxt "ghostwriter::AppActions|"
@@ -131,7 +131,7 @@ msgstr "Cita en bloque"
 #: src/appactions.cpp:122
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+SHIFT+."
-msgstr "Ctrl+Mayúsculas+."
+msgstr "Ctrl+Mayús+."
 
 #: src/appactions.cpp:123
 msgctxt "ghostwriter::AppActions|"
@@ -156,7 +156,7 @@ msgstr "Quitar cita en bloque"
 #: src/appactions.cpp:128
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+SHIFT+,"
-msgstr "Ctrl+Mayúsculas+,"
+msgstr "Ctrl+Mayús+,"
 
 #: src/appactions.cpp:129
 msgctxt "ghostwriter::AppActions|"
@@ -361,7 +361,7 @@ msgstr "Modo sin distracciones"
 #: src/appactions.cpp:216
 msgctxt "ghostwriter::AppActions|"
 msgid "SHIFT+F11"
-msgstr "Mayúsculas+F11"
+msgstr "Mayús+F11"
 
 #: src/appactions.cpp:218
 msgctxt "ghostwriter::AppActions|"
@@ -381,7 +381,7 @@ msgstr "Modo Hemingway"
 #: src/appactions.cpp:220
 msgctxt "ghostwriter::AppActions|"
 msgid "SHIFT+Backspace"
-msgstr "Mayúsculas+Retroceso"
+msgstr "Mayús+Retroceso"
 
 #: src/appactions.cpp:221
 msgctxt "ghostwriter::AppActions|"
