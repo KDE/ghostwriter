@@ -331,12 +331,9 @@ msgid "Toggle Text Direction"
 msgstr ""
 
 #: src/appactions.cpp:212
-#, fuzzy
-#| msgctxt "ghostwriter::AppActions|"
-#| msgid "CTRL+SHIFT+."
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+SHIFT+X"
-msgstr "CTRL+SHIFT+."
+msgstr ""
 
 #: src/appactions.cpp:213
 msgctxt "ghostwriter::AppActions|"
@@ -362,20 +359,14 @@ msgid "SHIFT+F11"
 msgstr "SHIFT+F11"
 
 #: src/appactions.cpp:226
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "Markdown"
 msgctxt "ghostwriter::AppActions|"
 msgid "Markdown Only"
-msgstr "Markdown"
+msgstr ""
 
 #: src/appactions.cpp:227
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "Markdown"
 msgctxt "ghostwriter::AppActions|"
 msgid "Markdown + HTML"
-msgstr "Markdown"
+msgstr ""
 
 #: src/appactions.cpp:228
 msgctxt "ghostwriter::AppActions|"
@@ -383,12 +374,9 @@ msgid "HTML Only"
 msgstr ""
 
 #: src/appactions.cpp:229
-#, fuzzy
-#| msgctxt "ghostwriter::AppActions|"
-#| msgid "Live Preview"
 msgctxt "ghostwriter::AppActions|"
 msgid "Cycle Preview Mode"
-msgstr "实时预览"
+msgstr ""
 
 #: src/appactions.cpp:229
 msgctxt "ghostwriter::AppActions|"
@@ -637,12 +625,9 @@ msgid "Permission denied."
 msgstr "权限被拒绝。"
 
 #: src/documentmanager.cpp:430
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "The document has been modified."
 msgctxt "ghostwriter::DocumentManager|"
 msgid "The document in memory has been modified."
-msgstr "该文档已被修改。"
+msgstr ""
 
 #: src/documentmanager.cpp:431
 msgctxt "ghostwriter::DocumentManager|"
@@ -954,12 +939,9 @@ msgid "&Edit"
 msgstr "编辑(&E)"
 
 #: src/mainwindow.cpp:1146
-#, fuzzy
-#| msgctxt "ghostwriter::ExportDialog|"
-#| msgid "File Format"
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Format"
-msgstr "文件格式"
+msgstr ""
 
 #: src/mainwindow.cpp:1174
 msgctxt "ghostwriter::MainWindow|"
@@ -1900,7 +1882,3 @@ msgstr "无法编辑主题"
 msgctxt "ghostwriter::ThemeSelectionDialog|"
 msgid "Sorry, this is a built-in theme that cannot be edited."
 msgstr "对不起，这是一个内置的主题，无法编辑。"
-
-#~ msgctxt "ghostwriter::DocumentManager|"
-#~ msgid "Discard changes?"
-#~ msgstr "丢弃修改？"

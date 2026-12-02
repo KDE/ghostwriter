@@ -2,12 +2,12 @@
 # Copyright (C) 2022-2026 This file is copyright:
 # This file is distributed under the same license as the ghostwriter package.
 #
-# SPDX-FileCopyrightText: 2022, 2023, 2024, 2025, 2026 Eloy Cuadra <ecuadra@eloihr.net>
+# SPDX-FileCopyrightText: 2022-2026 Eloy Cuadra <ecuadra@eloihr.net>
 msgid ""
 msgstr ""
 "Project-Id-Version: ghostwriter_qt\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"PO-Revision-Date: 2026-03-02 17:22+0100\n"
+"PO-Revision-Date: 2026-12-01 21:52+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Qt-Contexts: true\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 25.12.2\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: src/appactions.cpp:74
 msgctxt "ghostwriter::AppActions|"
@@ -26,7 +26,7 @@ msgstr "Volver a abrir el último archivo cerrado"
 #: src/appactions.cpp:74
 msgctxt "ghostwriter::AppActions|"
 msgid "Ctrl+Shift+T"
-msgstr "Ctrl+Mayúsculas+T"
+msgstr "Ctrl+Mayús+T"
 
 #: src/appactions.cpp:87
 msgctxt "ghostwriter::AppActions|"
@@ -56,7 +56,7 @@ msgstr "Copiar &HTML"
 #: src/appactions.cpp:102
 msgctxt "ghostwriter::AppActions|"
 msgid "SHIFT+CTRL+C"
-msgstr "Mayúsculas+Ctrl+C"
+msgstr "Mayús+Ctrl+C"
 
 #: src/appactions.cpp:105
 msgctxt "ghostwriter::AppActions|"
@@ -111,7 +111,7 @@ msgstr "Desangrar"
 #: src/appactions.cpp:119
 msgctxt "ghostwriter::AppActions|"
 msgid "SHIFT+Tab"
-msgstr "Mayúsculas+Tab"
+msgstr "Mayús+Tab"
 
 #: src/appactions.cpp:120
 msgctxt "ghostwriter::AppActions|"
@@ -131,7 +131,7 @@ msgstr "Cita en bloque"
 #: src/appactions.cpp:122
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+SHIFT+."
-msgstr "Ctrl+Mayúsculas+."
+msgstr "Ctrl+Mayús+."
 
 #: src/appactions.cpp:123
 msgctxt "ghostwriter::AppActions|"
@@ -156,7 +156,7 @@ msgstr "Quitar cita en bloque"
 #: src/appactions.cpp:128
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+SHIFT+,"
-msgstr "Ctrl+Mayúsculas+,"
+msgstr "Ctrl+Mayús+,"
 
 #: src/appactions.cpp:129
 msgctxt "ghostwriter::AppActions|"
@@ -356,20 +356,18 @@ msgstr ""
 #: src/appactions.cpp:212
 msgctxt "ghostwriter::AppActions|"
 msgid "Toggle Text Direction"
-msgstr ""
+msgstr "Conmutar dirección del texto"
 
 #: src/appactions.cpp:212
-#, fuzzy
-#| msgctxt "ghostwriter::AppActions|"
-#| msgid "CTRL+SHIFT+."
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+SHIFT+X"
-msgstr "Ctrl+Mayúsculas+."
+msgstr "Ctrl+Mayús+X"
 
 #: src/appactions.cpp:213
 msgctxt "ghostwriter::AppActions|"
 msgid "Forces the text direction of the current or selected paragraphs."
 msgstr ""
+"Fuerza la dirección del texto del párrafo actual o de los seleccionados."
 
 #: src/appactions.cpp:215
 msgctxt "ghostwriter::AppActions|"
@@ -378,6 +376,10 @@ msgid ""
 "between automatic detection, right-to-left and left-to-right. This only "
 "changes how the text is displayed, not the contents of the document."
 msgstr ""
+"Alterna la dirección del texto del párrafo actual o de los párrafos "
+"seleccionados entre detección automática, de derecha a izquierda y de "
+"izquierda a derecha. Esto solo modifica la forma en que se muestra el texto, "
+"no el contenido del documento."
 
 #: src/appactions.cpp:224
 msgctxt "ghostwriter::AppActions|"
@@ -387,36 +389,27 @@ msgstr "Modo sin distracciones"
 #: src/appactions.cpp:224
 msgctxt "ghostwriter::AppActions|"
 msgid "SHIFT+F11"
-msgstr "Mayúsculas+F11"
+msgstr "Mayús+F11"
 
 #: src/appactions.cpp:226
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "Markdown"
 msgctxt "ghostwriter::AppActions|"
 msgid "Markdown Only"
-msgstr "Markdown"
+msgstr "Solo Markdown"
 
 #: src/appactions.cpp:227
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "Markdown"
 msgctxt "ghostwriter::AppActions|"
 msgid "Markdown + HTML"
-msgstr "Markdown"
+msgstr "Markdown + HTML"
 
 #: src/appactions.cpp:228
 msgctxt "ghostwriter::AppActions|"
 msgid "HTML Only"
-msgstr ""
+msgstr "Solo HTML"
 
 #: src/appactions.cpp:229
-#, fuzzy
-#| msgctxt "ghostwriter::AppActions|"
-#| msgid "Live Preview"
 msgctxt "ghostwriter::AppActions|"
 msgid "Cycle Preview Mode"
-msgstr "Vista previa en vivo"
+msgstr "Recorrer el modo de vista previa"
 
 #: src/appactions.cpp:229
 msgctxt "ghostwriter::AppActions|"
@@ -431,7 +424,7 @@ msgstr "Modo Hemingway"
 #: src/appactions.cpp:231
 msgctxt "ghostwriter::AppActions|"
 msgid "SHIFT+Backspace"
-msgstr "Mayúsculas+Retroceso"
+msgstr "Mayús+Retroceso"
 
 #: src/appactions.cpp:232
 msgctxt "ghostwriter::AppActions|"
@@ -631,7 +624,7 @@ msgstr "Desactiva la aceleración de la GPU."
 #: src/appmain.cpp:165
 msgctxt "main|"
 msgid "Starts in HTML preview mode."
-msgstr ""
+msgstr "Empieza en modo de vista previa de HTML."
 
 #: src/documentmanager.cpp:56
 msgctxt "ghostwriter::DocumentManager|"
@@ -676,17 +669,14 @@ msgid "Permission denied."
 msgstr "Permiso denegado."
 
 #: src/documentmanager.cpp:430
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "The document has been modified."
 msgctxt "ghostwriter::DocumentManager|"
 msgid "The document in memory has been modified."
-msgstr "El documento ha sido modificado."
+msgstr "El documento que hay en memoria ha sido modificado."
 
 #: src/documentmanager.cpp:431
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Load from disk anyway?"
-msgstr ""
+msgstr "¿Cargar del disco de todos modos?"
 
 #: src/documentmanager.cpp:464
 msgctxt "ghostwriter::DocumentManager|"
@@ -997,12 +987,9 @@ msgid "&Edit"
 msgstr "&Editar"
 
 #: src/mainwindow.cpp:1146
-#, fuzzy
-#| msgctxt "ghostwriter::ExportDialog|"
-#| msgid "File Format"
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Format"
-msgstr "Formato de archivo"
+msgstr "&Formato"
 
 #: src/mainwindow.cpp:1174
 msgctxt "ghostwriter::MainWindow|"
@@ -1955,7 +1942,3 @@ msgstr "No se puede editar el tema."
 msgctxt "ghostwriter::ThemeSelectionDialog|"
 msgid "Sorry, this is a built-in theme that cannot be edited."
 msgstr "Lo sentimos: este tema está integrado y no se puede editar."
-
-#~ msgctxt "ghostwriter::DocumentManager|"
-#~ msgid "Discard changes?"
-#~ msgstr "¿Descartar cambios?"
