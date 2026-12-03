@@ -1,8 +1,8 @@
-# SPDX-FileCopyrightText: 2022, 2023, 2024, 2026 Vincenzo Reale <smart2128vr@gmail.com>
+# SPDX-FileCopyrightText: 2022-2024, 2026 Vincenzo Reale <smart2128vr@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2026-03-03 09:15+0100\n"
+"PO-Revision-Date: 2026-11-30 10:49+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
 "Language: it\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 25.12.2\n"
+"X-Generator: Lokalize 26.08.3\n"
 "X-Qt-Contexts: true\n"
 
 #: src/appactions.cpp:74
@@ -352,20 +352,17 @@ msgstr ""
 #: src/appactions.cpp:212
 msgctxt "ghostwriter::AppActions|"
 msgid "Toggle Text Direction"
-msgstr ""
+msgstr "Commuta la direzione del testo"
 
 #: src/appactions.cpp:212
-#, fuzzy
-#| msgctxt "ghostwriter::AppActions|"
-#| msgid "CTRL+SHIFT+."
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+SHIFT+X"
-msgstr "Ctrl+Maiusc+."
+msgstr "CTRL+MAIUSC+X"
 
 #: src/appactions.cpp:213
 msgctxt "ghostwriter::AppActions|"
 msgid "Forces the text direction of the current or selected paragraphs."
-msgstr ""
+msgstr "Forza la direzione del testo dei paragrafi attuali o selezionati."
 
 #: src/appactions.cpp:215
 msgctxt "ghostwriter::AppActions|"
@@ -374,6 +371,10 @@ msgid ""
 "between automatic detection, right-to-left and left-to-right. This only "
 "changes how the text is displayed, not the contents of the document."
 msgstr ""
+"Alterna la direzione del testo del paragrafo corrente o dei paragrafi "
+"selezionati tra rilevamento automatico, da destra a sinistra e da sinistra a "
+"destra. Questa operazione modifica solo la modalità di visualizzazione del "
+"testo, non il contenuto del documento."
 
 #: src/appactions.cpp:224
 msgctxt "ghostwriter::AppActions|"
@@ -386,33 +387,24 @@ msgid "SHIFT+F11"
 msgstr "Maiusc+F11"
 
 #: src/appactions.cpp:226
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "Markdown"
 msgctxt "ghostwriter::AppActions|"
 msgid "Markdown Only"
-msgstr "Markdown"
+msgstr "Solo Markdown"
 
 #: src/appactions.cpp:227
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "Markdown"
 msgctxt "ghostwriter::AppActions|"
 msgid "Markdown + HTML"
-msgstr "Markdown"
+msgstr "Markdown + HTML"
 
 #: src/appactions.cpp:228
 msgctxt "ghostwriter::AppActions|"
 msgid "HTML Only"
-msgstr ""
+msgstr "Solo HTML"
 
 #: src/appactions.cpp:229
-#, fuzzy
-#| msgctxt "ghostwriter::AppActions|"
-#| msgid "Live Preview"
 msgctxt "ghostwriter::AppActions|"
 msgid "Cycle Preview Mode"
-msgstr "Anteprima in diretta"
+msgstr "Alterna la modalità di anteprima"
 
 #: src/appactions.cpp:229
 msgctxt "ghostwriter::AppActions|"
@@ -626,7 +618,7 @@ msgstr "Disabilita l'accelerazione della GPU."
 #: src/appmain.cpp:165
 msgctxt "main|"
 msgid "Starts in HTML preview mode."
-msgstr ""
+msgstr "Si avvia in modalità anteprima HTML."
 
 #: src/documentmanager.cpp:56
 msgctxt "ghostwriter::DocumentManager|"
@@ -671,17 +663,14 @@ msgid "Permission denied."
 msgstr "Permesso negato."
 
 #: src/documentmanager.cpp:430
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "The document has been modified."
 msgctxt "ghostwriter::DocumentManager|"
 msgid "The document in memory has been modified."
-msgstr "Il documento è stato modificato."
+msgstr "Il documento in memoria è stato modificato."
 
 #: src/documentmanager.cpp:431
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Load from disk anyway?"
-msgstr ""
+msgstr "Vuoi caricare comunque dal disco?"
 
 #: src/documentmanager.cpp:464
 msgctxt "ghostwriter::DocumentManager|"
@@ -989,12 +978,9 @@ msgid "&Edit"
 msgstr "&Modifica"
 
 #: src/mainwindow.cpp:1146
-#, fuzzy
-#| msgctxt "ghostwriter::ExportDialog|"
-#| msgid "File Format"
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Format"
-msgstr "Formato dei file"
+msgstr "&Formato"
 
 #: src/mainwindow.cpp:1174
 msgctxt "ghostwriter::MainWindow|"
