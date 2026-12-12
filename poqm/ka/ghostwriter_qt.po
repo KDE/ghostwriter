@@ -11,7 +11,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Qt-Contexts: true\n"
-"X-Generator: Poedit 3.8\n"
+"X-Generator: Poedit 3.10\n"
 
 #: src/appactions.cpp:74
 msgctxt "ghostwriter::AppActions|"
@@ -346,20 +346,18 @@ msgstr ""
 #: src/appactions.cpp:212
 msgctxt "ghostwriter::AppActions|"
 msgid "Toggle Text Direction"
-msgstr ""
+msgstr "ტექსტის მიმართულების გადართვა"
 
 #: src/appactions.cpp:212
-#, fuzzy
-#| msgctxt "ghostwriter::AppActions|"
-#| msgid "CTRL+SHIFT+."
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+SHIFT+X"
-msgstr "CTRL+SHIFT+."
+msgstr "CTRL+SHIFT+X"
 
 #: src/appactions.cpp:213
 msgctxt "ghostwriter::AppActions|"
 msgid "Forces the text direction of the current or selected paragraphs."
 msgstr ""
+"ნაძალადევად აყენებს მიმდინარე ან მონიშნული აბზაცების ტექსტის მიმართულებას."
 
 #: src/appactions.cpp:215
 msgctxt "ghostwriter::AppActions|"
@@ -368,6 +366,10 @@ msgid ""
 "between automatic detection, right-to-left and left-to-right. This only "
 "changes how the text is displayed, not the contents of the document."
 msgstr ""
+"გადართავს მიმდინარე აბზაცის ან მონიშნული აბზაცების ტექსტის მიმართულებას "
+"ავტომატურად დადგენას, მარჯვნიდან მარცხნივსა და მარცხნიდან მარჯვნივს შორის. "
+"ეს, მხოლოდ, იმას ცვლის როგორ ხდება ტექსტის ჩვენება და არა დოკუმენტის "
+"შემცველობას."
 
 #: src/appactions.cpp:224
 msgctxt "ghostwriter::AppActions|"
@@ -380,33 +382,24 @@ msgid "SHIFT+F11"
 msgstr "SHIFT+F11"
 
 #: src/appactions.cpp:226
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "Markdown"
 msgctxt "ghostwriter::AppActions|"
 msgid "Markdown Only"
-msgstr "მარკდაუნი"
+msgstr "მხოლოდ Markdown"
 
 #: src/appactions.cpp:227
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "Markdown"
 msgctxt "ghostwriter::AppActions|"
 msgid "Markdown + HTML"
-msgstr "მარკდაუნი"
+msgstr "Markdown + HTML"
 
 #: src/appactions.cpp:228
 msgctxt "ghostwriter::AppActions|"
 msgid "HTML Only"
-msgstr ""
+msgstr "მხოლოდ, HTML"
 
 #: src/appactions.cpp:229
-#, fuzzy
-#| msgctxt "ghostwriter::AppActions|"
-#| msgid "Live Preview"
 msgctxt "ghostwriter::AppActions|"
 msgid "Cycle Preview Mode"
-msgstr "ცოცხალი მინიატურა"
+msgstr "მინიატურის რეჟიმის ციკლი"
 
 #: src/appactions.cpp:229
 msgctxt "ghostwriter::AppActions|"
@@ -617,7 +610,7 @@ msgstr "GPU აჩქარების გამორთვა."
 #: src/appmain.cpp:165
 msgctxt "main|"
 msgid "Starts in HTML preview mode."
-msgstr ""
+msgstr "ეშვება HTML მინიატურის რეჟიმში."
 
 #: src/documentmanager.cpp:56
 msgctxt "ghostwriter::DocumentManager|"
@@ -627,7 +620,7 @@ msgstr "უსახელო"
 #: src/documentmanager.cpp:168
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Markdown"
-msgstr "მარკდაუნი"
+msgstr "Markdown"
 
 #: src/documentmanager.cpp:169
 msgctxt "ghostwriter::DocumentManager|"
@@ -662,17 +655,14 @@ msgid "Permission denied."
 msgstr "წვდომა აკრძალულია."
 
 #: src/documentmanager.cpp:430
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "The document has been modified."
 msgctxt "ghostwriter::DocumentManager|"
 msgid "The document in memory has been modified."
-msgstr "დოკუმენტი შეცვლილია."
+msgstr "მეხსიერებაში არსებული დოკუმენტი შეიცვალა."
 
 #: src/documentmanager.cpp:431
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Load from disk anyway?"
-msgstr ""
+msgstr "მაინც გნებავთ დისკიდან ჩატვირთვა?"
 
 #: src/documentmanager.cpp:464
 msgctxt "ghostwriter::DocumentManager|"
@@ -847,7 +837,7 @@ msgstr "გატანის მორგება"
 #: src/export/exportdialog.cpp:94
 msgctxt "ghostwriter::ExportDialog|"
 msgid "Markdown Converter"
-msgstr "მარკდაუნის გადამყვანი"
+msgstr "Markdown-ის გადამყვანი"
 
 #: src/export/exportdialog.cpp:95
 msgctxt "ghostwriter::ExportDialog|"
@@ -980,12 +970,9 @@ msgid "&Edit"
 msgstr "&ჩასწორება"
 
 #: src/mainwindow.cpp:1146
-#, fuzzy
-#| msgctxt "ghostwriter::ExportDialog|"
-#| msgid "File Format"
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Format"
-msgstr "ფაილის ფორმატი"
+msgstr "&ფორმატი"
 
 #: src/mainwindow.cpp:1174
 msgctxt "ghostwriter::MainWindow|"
