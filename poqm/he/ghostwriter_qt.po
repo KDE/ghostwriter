@@ -335,20 +335,17 @@ msgstr ""
 #: src/appactions.cpp:212
 msgctxt "ghostwriter::AppActions|"
 msgid "Toggle Text Direction"
-msgstr ""
+msgstr "החלפת כיוון טקסט"
 
 #: src/appactions.cpp:212
-#, fuzzy
-#| msgctxt "ghostwriter::AppActions|"
-#| msgid "CTRL+SHIFT+."
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+SHIFT+X"
-msgstr "CTRL+SHIFT+."
+msgstr "CTRL+SHIFT+X"
 
 #: src/appactions.cpp:213
 msgctxt "ghostwriter::AppActions|"
 msgid "Forces the text direction of the current or selected paragraphs."
-msgstr ""
+msgstr "אילוץ כיווניות טקסט בפסקאות הנבחרות."
 
 #: src/appactions.cpp:215
 msgctxt "ghostwriter::AppActions|"
@@ -357,6 +354,9 @@ msgid ""
 "between automatic detection, right-to-left and left-to-right. This only "
 "changes how the text is displayed, not the contents of the document."
 msgstr ""
+"החלפת מצב כיוון הטקסט של הפסקה הנוכחי או הפסקאות הנבחרות בין זיהוי אוטומטי, "
+"ימין לשמאל (כמו בעברית) ושמאל לימין (כמו באנגלית). משנה רק את איך שהטקסט "
+"מוצג, לא את תוכן המסמך."
 
 #: src/appactions.cpp:224
 msgctxt "ghostwriter::AppActions|"
@@ -369,33 +369,24 @@ msgid "SHIFT+F11"
 msgstr "SHIFT+F11"
 
 #: src/appactions.cpp:226
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "Markdown"
 msgctxt "ghostwriter::AppActions|"
 msgid "Markdown Only"
-msgstr "Markdown"
+msgstr "Markdown בלבד"
 
 #: src/appactions.cpp:227
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "Markdown"
 msgctxt "ghostwriter::AppActions|"
 msgid "Markdown + HTML"
-msgstr "Markdown"
+msgstr "Markdown + HTML"
 
 #: src/appactions.cpp:228
 msgctxt "ghostwriter::AppActions|"
 msgid "HTML Only"
-msgstr ""
+msgstr "HTML בלבד"
 
 #: src/appactions.cpp:229
-#, fuzzy
-#| msgctxt "ghostwriter::AppActions|"
-#| msgid "Live Preview"
 msgctxt "ghostwriter::AppActions|"
 msgid "Cycle Preview Mode"
-msgstr "תצוגה מקדימה חיה"
+msgstr "מעבר בלולאה בין מצבי תצוגה מקדימה"
 
 #: src/appactions.cpp:229
 msgctxt "ghostwriter::AppActions|"
@@ -602,7 +593,7 @@ msgstr "השבתת האצת מעבד גרפי."
 #: src/appmain.cpp:165
 msgctxt "main|"
 msgid "Starts in HTML preview mode."
-msgstr ""
+msgstr "התחלה במצב תצוגה מקדימה של HTML."
 
 #: src/documentmanager.cpp:56
 msgctxt "ghostwriter::DocumentManager|"
@@ -647,17 +638,14 @@ msgid "Permission denied."
 msgstr "ההרשאה נדחתה."
 
 #: src/documentmanager.cpp:430
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "The document has been modified."
 msgctxt "ghostwriter::DocumentManager|"
 msgid "The document in memory has been modified."
-msgstr "המסמך נערך."
+msgstr "המסמך שבזיכרון נערך."
 
 #: src/documentmanager.cpp:431
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Load from disk anyway?"
-msgstr ""
+msgstr "לטעון מהכונן בכל זאת?"
 
 #: src/documentmanager.cpp:464
 msgctxt "ghostwriter::DocumentManager|"
@@ -967,12 +955,9 @@ msgid "&Edit"
 msgstr "&עריכה"
 
 #: src/mainwindow.cpp:1146
-#, fuzzy
-#| msgctxt "ghostwriter::ExportDialog|"
-#| msgid "File Format"
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Format"
-msgstr "תבנית קובץ"
+msgstr "&תבנית"
 
 #: src/mainwindow.cpp:1174
 msgctxt "ghostwriter::MainWindow|"
