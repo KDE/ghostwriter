@@ -1,5 +1,6 @@
 /*
  * SPDX-FileCopyrightText: 2014-2023 Megan Conkle <megan.conkle@kdemail.net>
+ * SPDX-FileCopyrightText: 2026 Chris Bryan <chrismbryan@gmail.com>
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -90,8 +91,20 @@ public:
      * use in the Live HTML Preview.  By default, this method will set the
      * html parameter to have HTML-formatted error text indicating that HTML
      * is not supported by the export processor.
+     *
+     * Pass in true for sourcePositionsEnabled to have the HTML carry source
+     * positions (e.g., data-sourcepos attributes) linking rendered blocks
+     * back to source lines.  Only the live preview does so, when scroll
+     * sync is on.  Exporters that cannot emit source positions ignore it.
+     * The flag is per call so that a preview render on a worker thread
+     * never affects a concurrent file export or Copy HTML.
      */
-    virtual void exportToHtml(const QString &text, QString &html);
+    virtual void exportToHtml(const QString &text, QString &html, bool sourcePositionsEnabled);
+
+    /**
+     * Transforms the given text into HTML without source positions.
+     */
+    void exportToHtml(const QString &text, QString &html);
 
     /**
      * Implement this method to export the given text to a file of the

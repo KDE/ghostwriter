@@ -14,6 +14,8 @@
 
 #include <iostream>
 
+Q_DECLARE_LOGGING_CATEGORY(lcScrollSync)
+
 namespace ghostwriter
 {
 /**

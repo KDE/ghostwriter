@@ -3,6 +3,7 @@
  * SPDX-FileCopyrightText: 2014 Aurélien Gâteau <agateau@kde.org>
  * SPDX-FileCopyrightText: 2015 Alex Merry <alex.merry@kde.org>
  * SPDX-FileCopyrightText: 2026 Nate Peterson
+ * SPDX-FileCopyrightText: 2026 Chris Bryan <chrismbryan@gmail.com>
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  * SPDX-License-Identifier: BSD-3-Clause
@@ -59,6 +60,7 @@ constexpr auto GW_LAST_USED_EXPORTER_KEY{"Preview/lastUsedExporter"};
 constexpr auto GW_LAST_USED_EXPORTER_PARAMS_KEY{"Preview/lastUsedExporterParams"};
 constexpr auto GW_PREVIEW_TEXT_FONT_KEY{"Preview/textFont"};
 constexpr auto GW_PREVIEW_CODE_FONT_KEY{"Preview/codeFont"};
+constexpr auto GW_SCROLL_SYNC_KEY{"Preview/scrollSyncEnabled"};
 constexpr auto GW_BACKUP_LOCATION_KEY{"Backup/location"};
 }
 
@@ -95,6 +97,7 @@ public:
     bool hideMenuBarInFullScreenEnabled;
     bool htmlPreviewVisible;
     bool editorPreviewVisible;
+    bool scrollSyncEnabled;
     bool sidebarVisible;
     bool insertSpacesForTabsEnabled;
     bool largeHeadingSizesEnabled;
@@ -158,6 +161,7 @@ void AppSettings::store()
     appSettings.setValue(constants::GW_SIDEBAR_OPEN_KEY, QVariant(d->sidebarVisible));
     appSettings.setValue(constants::GW_HTML_PREVIEW_OPEN_KEY, QVariant(d->htmlPreviewVisible));
     appSettings.setValue(constants::GW_EDITOR_PREVIEW_OPEN_KEY, QVariant(d->editorPreviewVisible));
+    appSettings.setValue(constants::GW_SCROLL_SYNC_KEY, QVariant(d->scrollSyncEnabled));
     appSettings.setValue(constants::GW_LAST_USED_EXPORTER_KEY, QVariant(d->currentHtmlExporter->name()));
     appSettings.setValue(constants::GW_LAST_USED_EXPORTER_PARAMS_KEY, QVariant(d->currentHtmlExporter->options()));
     appSettings.setValue(constants::GW_LIVE_SPELL_CHECK_KEY, QVariant(d->liveSpellCheckEnabled));
@@ -700,6 +704,25 @@ void AppSettings::setCurrentHtmlExporter(Exporter *exporter)
     emit currentHtmlExporterChanged(exporter);
 }
 
+bool AppSettings::scrollSyncEnabled() const
+{
+    Q_D(const AppSettings);
+
+    return d->scrollSyncEnabled;
+}
+
+void AppSettings::setScrollSyncEnabled(bool enabled)
+{
+    Q_D(AppSettings);
+
+    if (d->scrollSyncEnabled == enabled) {
+        return;
+    }
+
+    d->scrollSyncEnabled = enabled;
+    emit scrollSyncEnabledChanged(enabled);
+}
+
 bool AppSettings::showUnbreakableSpaceEnabled()
 {
     const Q_D(AppSettings);
@@ -880,6 +903,7 @@ AppSettings::AppSettings()
     d->sidebarVisible = appSettings.value(constants::GW_SIDEBAR_OPEN_KEY, QVariant(true)).toBool();
     d->editorPreviewVisible = appSettings.value(constants::GW_EDITOR_PREVIEW_OPEN_KEY, QVariant(true)).toBool();
     d->htmlPreviewVisible = appSettings.value(constants::GW_HTML_PREVIEW_OPEN_KEY, QVariant(true)).toBool();
+    d->scrollSyncEnabled = appSettings.value(constants::GW_SCROLL_SYNC_KEY, QVariant(true)).toBool();
 
     QString exporterName = appSettings.value(constants::GW_LAST_USED_EXPORTER_KEY).toString();
 

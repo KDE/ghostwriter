@@ -87,7 +87,7 @@ MarkdownAST *CmarkGfmAPI::parse(const QString &text, const bool smartTypographyE
     return ast;
 }
 
-QString CmarkGfmAPI::renderToHtml(const QString &text, const bool smartTypographyEnabled)
+QString CmarkGfmAPI::renderToHtml(const QString &text, const bool smartTypographyEnabled, const bool sourcePositionsEnabled)
 {
     Q_D(CmarkGfmAPI);
     
@@ -95,6 +95,10 @@ QString CmarkGfmAPI::renderToHtml(const QString &text, const bool smartTypograph
 
     if (smartTypographyEnabled) {
         opts |= CMARK_OPT_SMART;
+    }
+
+    if (sourcePositionsEnabled) {
+        opts |= CMARK_OPT_SOURCEPOS;
     }
 
     d->apiMutex.lock();

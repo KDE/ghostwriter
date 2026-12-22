@@ -1,16 +1,18 @@
 /*
  * SPDX-FileCopyrightText: 2017-2023 Megan Conkle <megan.conkle@kdemail.net>
+ * SPDX-FileCopyrightText: 2026 Chris Bryan <chrismbryan@gmail.com>
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-#include <QDialogButtonBox>
-#include <QVBoxLayout>
-#include <QFormLayout>
+#include <QCheckBox>
 #include <QComboBox>
-#include <QPushButton>
+#include <QDialogButtonBox>
 #include <QFileInfo>
+#include <QFormLayout>
 #include <QLineEdit>
+#include <QPushButton>
+#include <QVBoxLayout>
 
 #include "../export/exporterfactory.h"
 
@@ -88,7 +90,18 @@ PreviewOptionsDialog::PreviewOptionsDialog(QWidget *parent)
         }
     );
 
-    optionsLayout->addRow(tr("Markdown Flavor"), d->previewerComboBox);
+    QCheckBox *scrollSyncCheckBox = new QCheckBox(tr("Scroll sync"), this);
+    scrollSyncCheckBox->setToolTip(tr("Keep the editor and preview scrolled to the same place"));
+    scrollSyncCheckBox->setChecked(d->appSettings->scrollSyncEnabled());
+
+    connect(scrollSyncCheckBox, &QCheckBox::toggled, d->appSettings, &AppSettings::setScrollSyncEnabled);
+    connect(d->appSettings, &AppSettings::scrollSyncEnabledChanged, scrollSyncCheckBox, &QCheckBox::setChecked);
+
+    QHBoxLayout *flavorLayout = new QHBoxLayout();
+    flavorLayout->addWidget(d->previewerComboBox, 1);
+    flavorLayout->addWidget(scrollSyncCheckBox);
+
+    optionsLayout->addRow(tr("Markdown Flavor"), flavorLayout);
 
     QHBoxLayout *fontLayout = new QHBoxLayout();
 

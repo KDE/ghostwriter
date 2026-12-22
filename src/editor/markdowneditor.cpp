@@ -2,6 +2,7 @@
  * SPDX-FileCopyrightText: 2014-2024 Megan Conkle <megan.conkle@kdemail.net>
  * SPDX-FileCopyrightText: 2009-2014 Graeme Gott <graeme@gottcode.org>
  * SPDX-FileCopyrightText: 2012 Dmitry Shachnev
+ * SPDX-FileCopyrightText: 2026 Chris Bryan <chrismbryan@gmail.com>
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -9,6 +10,7 @@
 #include <algorithm>
 #include <math.h>
 
+#include <QAbstractTextDocumentLayout>
 #include <QApplication>
 #include <QChar>
 #include <QColor>
@@ -31,12 +33,15 @@
 #include <QPixmap>
 #include <QPlainTextEdit>
 #include <QRegularExpression>
+#include <QScrollBar>
 #include <QSize>
 #include <QStandardPaths>
 #include <QString>
 #include <QStringLiteral>
+#include <QTextBlock>
 #include <QTextBoundaryFinder>
 #include <QTextCursor>
+#include <QTextLayout>
 #include <QTimer>
 #include <QUrl>
 
@@ -817,6 +822,109 @@ QRect MarkdownEditor::cursorRect() const
 int MarkdownEditor::cursorWidth() const
 {
     return MarkdownEditorPrivate::CursorWidth;
+}
+
+qreal MarkdownEditor::sourceLineAt(int viewportY) const
+{
+    // Each text block is one source line.  Walk from the first visible
+    // block, so the cost is bounded by the number of visible lines.
+    QTextBlock block = firstVisibleBlock();
+    const QPointF offset = contentOffset();
+
+    while (block.isValid()) {
+        const QRectF rect = blockBoundingGeometry(block).translated(offset);
+
+        if ((viewportY < rect.bottom()) || !block.next().isValid()) {
+            qreal fraction = 0.0;
+
+            if (rect.height() > 0.0) {
+                fraction = qBound(0.0, (viewportY - rect.top()) / rect.height(), 1.0);
+            }
+
+            return block.blockNumber() + 1 + fraction;
+        }
+
+        block = block.next();
+    }
+
+    return 1.0;
+}
+
+void MarkdownEditor::scrollToSourceLine(qreal sourceLine, int viewportY)
+{
+    QTextDocument *doc = document();
+    QAbstractTextDocumentLayout *layout = doc->documentLayout();
+    const int lineCount = doc->blockCount();
+
+    // Locate the target: block (source line) and y offset within it.
+    qreal clamped = qBound(1.0, sourceLine, lineCount + 1.0);
+    int blockNumber = qMin(int(clamped), lineCount) - 1;
+    qreal fraction = (clamped >= (lineCount + 1.0)) ? 1.0 : (clamped - int(clamped));
+    QTextBlock block = doc->findBlockByNumber(blockNumber);
+
+    if (!block.isValid()) {
+        return;
+    }
+
+    // blockBoundingRect() also makes sure the block is laid out.
+    qreal yInBlock = fraction * layout->blockBoundingRect(block).height();
+
+    // Find the visual line holding the target and the distance from that
+    // line's top to the target.
+    QTextLayout *textLayout = block.layout();
+    int lineInBlock = 0;
+    qreal remaining = viewportY;
+
+    if (textLayout && (textLayout->lineCount() > 0)) {
+        lineInBlock = textLayout->lineCount() - 1;
+
+        for (int i = 0; i < textLayout->lineCount(); i++) {
+            const QTextLine line = textLayout->lineAt(i);
+
+            if (yInBlock < (line.y() + line.height())) {
+                lineInBlock = i;
+                break;
+            }
+        }
+
+        remaining -= qMax(0.0, yInBlock - textLayout->lineAt(lineInBlock).y());
+    }
+
+    // Walk up visual lines until the target is viewportY below the top
+    // line; stop at the nearest whole line.
+    while (remaining > 0.0) {
+        QTextBlock previousBlock = block;
+        int previousLine = lineInBlock - 1;
+
+        if (previousLine < 0) {
+            previousBlock = block.previous();
+
+            while (previousBlock.isValid() && !previousBlock.isVisible()) {
+                previousBlock = previousBlock.previous();
+            }
+
+            if (!previousBlock.isValid()) {
+                break;
+            }
+
+            layout->blockBoundingRect(previousBlock);
+            previousLine = qMax(0, previousBlock.layout()->lineCount() - 1);
+        }
+
+        QTextLayout *previousLayout = previousBlock.layout();
+        qreal height = (previousLayout && (previousLayout->lineCount() > 0)) ? previousLayout->lineAt(previousLine).height() : fontMetrics().lineSpacing();
+
+        if ((remaining - (height / 2.0)) < 0.0) {
+            break;
+        }
+
+        remaining -= height;
+        block = previousBlock;
+        lineInBlock = previousLine;
+    }
+
+    // The vertical scroll bar counts visual lines.
+    verticalScrollBar()->setValue(block.firstLineNumber() + lineInBlock);
 }
 
 bool MarkdownEditor::canInsertFromMimeData(const QMimeData *source) const

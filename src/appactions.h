@@ -100,6 +100,7 @@ public:
         MarkdownAndHtmlPreview,
         HtmlOnlyPreview,
         CyclePreviewMode,
+        ScrollSync,
         HemingwayMode,
         DarkMode,
         ShowMenubar,

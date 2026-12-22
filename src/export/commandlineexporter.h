@@ -1,5 +1,6 @@
 /*
  * SPDX-FileCopyrightText: 2014-2022 Megan Conkle <megan.conkle@kdemail.net>
+ * SPDX-FileCopyrightText: 2026 Chris Bryan <chrismbryan@gmail.com>
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -79,6 +80,21 @@ public:
     void setSmartTypographyOffArgument(const QString &argument);
 
     /**
+     * Gets the command line argument appended to the HTML render command
+     * when source positions are enabled (see
+     * Exporter::exportToHtml()).  Empty by default, meaning
+     * the processor does not support source positions.
+     */
+    QString sourcePositionsArgument() const;
+
+    /**
+     * Sets the command line argument appended to the HTML render command
+     * when source positions are enabled, e.g. "--sourcepos".  Only the
+     * Live HTML Preview render is affected; file exports never get it.
+     */
+    void setSourcePositionsArgument(const QString &argument);
+
+    /**
      * Sets whether the command supports tex-based math.
      */
     void setMathSupported(bool supported);
@@ -87,7 +103,8 @@ public:
      * Exports the given text to html, returning the HTML in the html
      * parameter for use in the Live HTML Preview.
      */
-    void exportToHtml(const QString &text, QString &html) override;
+    using Exporter::exportToHtml;
+    void exportToHtml(const QString &text, QString &html, bool sourcePositionsEnabled) override;
 
     /**
      * Exports the given text to the given format and output file path.

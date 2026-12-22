@@ -41,9 +41,10 @@ public:
 
     /**
      * Returns HTML text for the Markdown text.  Pass in true for
-     * smartTypographyEnabled to enable smart typography.
+     * smartTypographyEnabled to enable smart typography.  Pass in true for
+     * sourcePositionsEnabled to add data-sourcepos attributes to blocks.
      */
-    QString renderToHtml(const QString &text, const bool smartTypographyEnabled);
+    QString renderToHtml(const QString &text, const bool smartTypographyEnabled, const bool sourcePositionsEnabled = false);
 
 protected:
     /**

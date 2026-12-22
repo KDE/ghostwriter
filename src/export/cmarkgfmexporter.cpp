@@ -28,9 +28,9 @@ CmarkGfmExporter::~CmarkGfmExporter()
 
 }
 
-void CmarkGfmExporter::exportToHtml(const QString &text, QString &html)
+void CmarkGfmExporter::exportToHtml(const QString &text, QString &html, bool sourcePositionsEnabled)
 {
-    html = CmarkGfmAPI::instance()->renderToHtml(text, this->m_smartTypographyEnabled);
+    html = CmarkGfmAPI::instance()->renderToHtml(text, this->m_smartTypographyEnabled, sourcePositionsEnabled);
 }
 
 void CmarkGfmExporter::exportToFile

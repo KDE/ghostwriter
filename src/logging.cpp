@@ -9,6 +9,10 @@
 #include <QDir>
 #include <QtLogging>
 
+// Scroll sync timing and diagnostics.  Enable with
+// QT_LOGGING_RULES="ghostwriter.scrollsync.debug=true".
+Q_LOGGING_CATEGORY(lcScrollSync, "ghostwriter.scrollsync", QtWarningMsg)
+
 namespace ghostwriter
 {
 void logMessage(QtMsgType type, const QMessageLogContext &context, const QString &message)

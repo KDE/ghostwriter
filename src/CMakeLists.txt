@@ -40,6 +40,10 @@ target_sources(ghostwriter PRIVATE
     preview/htmlpreview.cpp
     preview/previewproxy.cpp
     preview/sandboxedwebpage.cpp
+    scrollsync/drivingpane.cpp
+    scrollsync/scrollsynccontroller.cpp
+    scrollsync/sourceheadings.cpp
+    scrollsync/syncmap.cpp
     settings/appsettings.cpp
     settings/localedialog.cpp
     settings/preferencesdialog.cpp

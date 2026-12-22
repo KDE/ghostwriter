@@ -1,6 +1,7 @@
 <!doctype html>
 <!--
 SPDX-FileCopyrightText: 2021-2022 Megan Conkle <megan.conkle@kdemail.net>
+SPDX-FileCopyrightText: 2026 Chris Bryan <chrismbryan@gmail.com>
 
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
@@ -15,12 +16,307 @@ SPDX-License-Identifier: GPL-3.0-or-later
             };
 
             function scrollToHeading(headingNumber) {
-                var headers = document.querySelectorAll("div > h1, div > h2, div > h3, div > h4, div > h5, div > h6");
+                var headers = rootHeadings();
 
                 if ((headingNumber > 0) && (headingNumber <= headers.length)) {
                     headers[headingNumber - 1].scrollIntoView();
                 }
             }
+
+            // ---- Scroll sync (measurement only; mapping is done in Qt) ----
+
+            // The preview scrolls inside the placeholder (see preview.css:
+            // fixed position, overflow scroll; body overflow hidden), not the
+            // window.  All sync geometry is in this element's content
+            // coordinates ("document px"): 0 is the top of its content.
+            function syncScroller() {
+                return document.getElementById("livepreviewplaceholder");
+            }
+
+            // Offset to add to a viewport y (getBoundingClientRect) to get
+            // the scroller's content position.
+            function syncContentOffset(scroller) {
+                return scroller.scrollTop - scroller.getBoundingClientRect().top
+                    - scroller.clientTop;
+            }
+
+            // Content position at the scroller's sync point (viewport centre).
+            function syncPoint(scroller) {
+                return scroller.scrollTop + (scroller.clientHeight / 2);
+            }
+
+            // Raw sync geometry of every element carrying a source position,
+            // in document order, as a flat list: source position, depth
+            // (number of source-position ancestors), top, bottom (document px).
+            function measureSyncGeometry() {
+                var elements = document.querySelectorAll("[data-sourcepos]");
+                var depths = new Map();
+                var blocks = [];
+                var scrollY = syncContentOffset(syncScroller());
+
+                for (var i = 0; i < elements.length; i++) {
+                    var element = elements[i];
+                    var ancestor = element.parentElement
+                        ? element.parentElement.closest("[data-sourcepos]")
+                        : null;
+                    var depth = ancestor ? depths.get(ancestor) + 1 : 0;
+                    var rect = element.getBoundingClientRect();
+
+                    depths.set(element, depth);
+                    blocks.push(element.getAttribute("data-sourcepos"), depth,
+                        rect.top + scrollY, rect.bottom + scrollY);
+                }
+
+                return blocks;
+            }
+
+            // Headings that are direct children of the preview root
+            // container (the element React renders the HTML into), in
+            // document order.
+            function rootHeadings() {
+                var root = "#livepreviewplaceholder > div > ";
+
+                return document.querySelectorAll([1, 2, 3, 4, 5, 6]
+                    .map(function (level) { return root + "h" + level; })
+                    .join(", "));
+            }
+
+            // Raw geometry of the root-child headings, in document order,
+            // as a flat list: level, text content, top, bottom (document px).
+            function measureHeadingGeometry() {
+                var elements = rootHeadings();
+                var headings = [];
+                var scrollY = syncContentOffset(syncScroller());
+
+                for (var i = 0; i < elements.length; i++) {
+                    var element = elements[i];
+                    var rect = element.getBoundingClientRect();
+
+                    headings.push(parseInt(element.tagName.substring(1), 10),
+                        element.textContent, rect.top + scrollY, rect.bottom + scrollY);
+                }
+
+                return headings;
+            }
+
+            // Sends the geometry for one render to Qt.  Mode is chosen from
+            // the DOM: source positions if any element carries one, else
+            // root-child headings (heading-anchor fallback).
+            function sendSyncGeometry(proxy) {
+                var contentHeight = syncScroller().scrollHeight;
+
+                if (document.querySelector("[data-sourcepos]")) {
+                    proxy.reportSyncGeometry(measureSyncGeometry(), contentHeight);
+                }
+                else {
+                    proxy.reportHeadingGeometry(measureHeadingGeometry(), contentHeight);
+                }
+            }
+
+            // Scrolls so that the viewport centre (sync point) is at the
+            // given document position.  Called from Qt.
+            function scrollSyncTo(centreY) {
+                var scroller = syncScroller();
+
+                scroller.scrollTop = centreY - (scroller.clientHeight / 2);
+            }
+
+            // Reports preview user scroll input and scroll positions to Qt,
+            // which decides the driving pane.  Input is reported as it
+            // happens: "wheel", "key", "touch" (momentary), "press" and
+            // "release" (scrollbar drag, autoscroll, selection drag).
+            // Scrolls are reported as the sync point (viewport centre),
+            // at most one call in flight, latest wins.
+            var scrollSyncReporter = {
+                proxy: null,
+                enabled: false,
+                pressed: false,
+                scrollInFlight: false,
+                scrollPending: false
+            };
+
+            var scrollSyncKeys = new Set([
+                "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End",
+                " ", "Spacebar"
+            ]);
+
+            function reportPreviewInput(kind) {
+                var reporter = scrollSyncReporter;
+
+                if (reporter.enabled && reporter.proxy) {
+                    reporter.proxy.reportPreviewInput(kind);
+                }
+            }
+
+            function reportPreviewScroll() {
+                var reporter = scrollSyncReporter;
+
+                if (!reporter.enabled || !reporter.proxy) {
+                    return;
+                }
+
+                if (reporter.scrollInFlight) {
+                    reporter.scrollPending = true;
+                    return;
+                }
+
+                reporter.scrollInFlight = true;
+                reporter.proxy.reportPreviewScroll(
+                    syncPoint(syncScroller()),
+                    function () {
+                        reporter.scrollInFlight = false;
+
+                        if (reporter.scrollPending) {
+                            reporter.scrollPending = false;
+                            reportPreviewScroll();
+                        }
+                    });
+            }
+
+            function endPreviewPress() {
+                if (scrollSyncReporter.pressed) {
+                    scrollSyncReporter.pressed = false;
+                    reportPreviewInput("release");
+                }
+            }
+
+            function installScrollSyncReporting(proxy) {
+                var passive = { passive: true, capture: true };
+
+                scrollSyncReporter.proxy = proxy;
+
+                window.addEventListener("wheel", function () {
+                    reportPreviewInput("wheel");
+                }, passive);
+                window.addEventListener("touchstart", function () {
+                    reportPreviewInput("touch");
+                }, passive);
+                window.addEventListener("touchmove", function () {
+                    reportPreviewInput("touch");
+                }, passive);
+                window.addEventListener("keydown", function (event) {
+                    if (scrollSyncKeys.has(event.key)) {
+                        reportPreviewInput("key");
+                    }
+                }, true);
+                window.addEventListener("mousedown", function (event) {
+                    // Primary: scrollbar drag, selection autoscroll.
+                    // Middle: autoscroll.
+                    if ((0 === event.button) || (1 === event.button)) {
+                        scrollSyncReporter.pressed = true;
+                        reportPreviewInput("press");
+                    }
+                }, true);
+                window.addEventListener("mouseup", endPreviewPress, true);
+                window.addEventListener("dragend", endPreviewPress, true);
+                window.addEventListener("blur", endPreviewPress);
+                syncScroller().addEventListener("scroll", reportPreviewScroll,
+                    { passive: true });
+                // Resizing moves the sync point (viewport centre) without
+                // necessarily scrolling; report it fresh.
+                window.addEventListener("resize", reportPreviewScroll, passive);
+            }
+
+            function setScrollSyncReportingEnabled(enabled) {
+                if (!enabled) {
+                    endPreviewPress();
+                }
+
+                scrollSyncReporter.enabled = enabled;
+            }
+
+            // ---- End scroll sync ----
+
+            // ---- Scroll sync: late layout observers ----
+
+            // Calls onChange whenever preview layout may have changed on its
+            // own after a render: window resized, content root resized
+            // (image loads, stylesheet/theme change), content root mutated
+            // (MathJax typesetting) or stylesheet replaced.  onChange is
+            // expected to
+            // coalesce (re-measure at most once per frame).  Only active
+            // while scroll sync is on.
+            var syncLayoutObservers = {
+                resize: null,
+                mutation: null,
+                onChange: null
+            };
+
+            function onSyncLayoutWindowResized() {
+                if (syncLayoutObservers.onChange) {
+                    syncLayoutObservers.onChange();
+                }
+            }
+
+            function onSyncLayoutFontsLoaded() {
+                if (syncLayoutObservers.onChange) {
+                    syncLayoutObservers.onChange();
+                }
+            }
+
+            function stopSyncLayoutObservers() {
+                var observers = syncLayoutObservers;
+
+                if (observers.resize) {
+                    observers.resize.disconnect();
+                    observers.resize = null;
+                }
+
+                if (observers.mutation) {
+                    observers.mutation.disconnect();
+                    observers.mutation = null;
+                }
+
+                window.removeEventListener("resize", onSyncLayoutWindowResized);
+
+                if (document.fonts) {
+                    document.fonts.removeEventListener("loadingdone",
+                        onSyncLayoutFontsLoaded);
+                }
+
+                observers.onChange = null;
+            }
+
+            function startSyncLayoutObservers(contentRoot, onChange) {
+                var observers = syncLayoutObservers;
+
+                stopSyncLayoutObservers();
+                observers.onChange = onChange;
+
+                observers.resize = new ResizeObserver(function () {
+                    onChange();
+                });
+                observers.resize.observe(contentRoot);
+
+                // Content root (MathJax typesetting) and head (stylesheet
+                // text); nothing else in the document affects layout.
+                observers.mutation = new MutationObserver(function () {
+                    onChange();
+                });
+                observers.mutation.observe(contentRoot, {
+                    attributes: true,
+                    characterData: true,
+                    childList: true,
+                    subtree: true
+                });
+                observers.mutation.observe(document.head, {
+                    characterData: true,
+                    childList: true,
+                    subtree: true
+                });
+
+                // Window resize: the preview re-measures even when the
+                // content root keeps its size (height-only resize), so a
+                // relayout always ends with a content change.
+                window.addEventListener("resize", onSyncLayoutWindowResized);
+
+                if (document.fonts) {
+                    document.fonts.addEventListener("loadingdone",
+                        onSyncLayoutFontsLoaded);
+                }
+            }
+
+            // ---- End scroll sync: late layout observers ----
         </script>
         <script type="text/javascript" id="MathJax-script" src="qrc:3rdparty/MathJax/bin/tex-svg-full.js"></script>
         <script language='Javascript'  type='text/javascript' src="qrc:3rdparty/react/react.production.min.js"></script>
@@ -69,6 +365,11 @@ SPDX-License-Identifier: GPL-3.0-or-later
                     this.updateLivePreview = this.updateLivePreview.bind(this);
                     this.setMathEnabled = this.setMathEnabled.bind(this);
                     this.scrollToChange = this.scrollToChange.bind(this);
+                    this.setScrollSyncEnabled = this.setScrollSyncEnabled.bind(this);
+                    this.reportSyncGeometry = this.reportSyncGeometry.bind(this);
+                    this.proxy = null;
+                    this.syncGeometryRequested = false;
+                    this.scrollSyncEnabled = false;
 
                     this.mutationObserver = new MutationObserver(
                         this.scrollToChange
@@ -100,6 +401,11 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
                 initializeWebChannel(channel) {
                     var proxy = channel.objects.previewProxy;
+                    this.proxy = proxy;
+                    installScrollSyncReporting(proxy);
+
+                    this.setScrollSyncEnabled(proxy.scrollSyncEnabled);
+                    proxy.scrollSyncToggled.connect(this.setScrollSyncEnabled);
 
                     this.loadStyleSheet(proxy.styleSheet);
                     proxy.styleSheetChanged.connect(this.loadStyleSheet);
@@ -136,6 +442,40 @@ SPDX-License-Identifier: GPL-3.0-or-later
                             && (this.state.mathEnabled)) {
                         window.MathJax.typeset();
                     }
+
+                    this.reportSyncGeometry();
+                }
+
+                setScrollSyncEnabled(enabled) {
+                    this.scrollSyncEnabled = enabled;
+                    setScrollSyncReportingEnabled(enabled);
+
+                    // Re-measure on late layout changes.
+                    if (enabled) {
+                        startSyncLayoutObservers(
+                            document.getElementById("livepreviewplaceholder"),
+                            this.reportSyncGeometry);
+                    } else {
+                        stopSyncLayoutObservers();
+                    }
+                }
+
+                // Sends sync geometry to Qt once the new content is laid
+                // out (at most once per frame).
+                reportSyncGeometry() {
+                    if (!this.scrollSyncEnabled || !this.proxy || this.syncGeometryRequested) {
+                        return;
+                    }
+
+                    this.syncGeometryRequested = true;
+
+                    window.requestAnimationFrame(() => {
+                        this.syncGeometryRequested = false;
+
+                        if (this.scrollSyncEnabled) {
+                            sendSyncGeometry(this.proxy);
+                        }
+                    });
                 }
 
                 setMathEnabled(enabled) {
@@ -156,6 +496,11 @@ SPDX-License-Identifier: GPL-3.0-or-later
                 }
 
                 scrollToChange(mutations) {
+                    // With scroll sync on, Qt positions the preview instead.
+                    if (this.scrollSyncEnabled) {
+                        return;
+                    }
+
                     var scrollToNode = null;
 
                     for (var i = 0; i < mutations.length; i++) {

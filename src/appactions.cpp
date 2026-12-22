@@ -228,6 +228,9 @@ AppActions::AppActions(KActionCollection *collection, SvgIconTheme *iconTheme, Q
     d->addCheckAction(HtmlOnlyPreview, "view_html_preview", tr("HTML Only"), "live-preview");
     d->addAction(CyclePreviewMode, "view_cycle_preview_mode", tr("Cycle Preview Mode"), NO_ICON, tr("CTRL+P"));
 
+    action = d->addCheckAction(ScrollSync, "view_scroll_sync", tr("Scroll Sync"));
+    action->setToolTip(tr("Keep the editor and preview scrolled to the same place"));
+
     action = d->addCheckAction(HemingwayMode, "view_hemingway_mode", tr("Hemingway Mode"), "hemingway-mode", tr("SHIFT+Backspace"));
     action->setToolTip(tr("Toggles Hemingway mode."));
     action->setWhatsThis(

@@ -31,7 +31,8 @@ public:
      * Exports the given Markdown text to HTML, setting the html parameter
      * to have the HTML output.
      */
-    void exportToHtml(const QString &text, QString &html) override;
+    using Exporter::exportToHtml;
+    void exportToHtml(const QString &text, QString &html, bool sourcePositionsEnabled) override;
 
     /**
      * Exports the given Markdown text to the given export format and

@@ -2,6 +2,7 @@
  * SPDX-FileCopyrightText: 2014-2026 Megan Conkle <megan.conkle@kdemail.net>
  * SPDX-FileCopyrightText: 2009-2014 Graeme Gott <graeme@gottcode.org>
  * SPDX-FileCopyrightText: 2026 Nate Peterson
+ * SPDX-FileCopyrightText: 2026 Chris Bryan <chrismbryan@gmail.com>
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -886,6 +887,9 @@ void MainWindow::setupActions()
             appAction(AppActions::MarkdownOnlyPreview)->trigger();
         }
     });
+    appAction(AppActions::ScrollSync)->setChecked(appSettings->scrollSyncEnabled());
+    m_actions->connect(AppActions::ScrollSync, appSettings, &AppSettings::setScrollSyncEnabled);
+    connect(appSettings, &AppSettings::scrollSyncEnabledChanged, appAction(AppActions::ScrollSync), &QAction::setChecked);
     m_actions->connect(AppActions::HemingwayMode, this, &MainWindow::toggleHemingwayMode);
     appAction(AppActions::DarkMode)->setChecked(appSettings->darkModeEnabled());
     m_actions->connect(AppActions::DarkMode, this, [this](bool enabled) {
@@ -1020,8 +1024,22 @@ void MainWindow::setupGui()
 
     connect(documentManager, &DocumentManager::documentClosed, htmlPreview, &HtmlPreview::updatePreview);
 
-    connect(outlineWidget, &OutlineWidget::headingNumberNavigated, htmlPreview, &HtmlPreview::navigateToHeading);
+    // With scroll sync on, the outline moves the source pane only (making it
+    // the driving pane); the preview follows via sync.
+    connect(outlineWidget, &OutlineWidget::headingNumberNavigated, htmlPreview, [this](int headingNumber) {
+        if (!appSettings->scrollSyncEnabled()) {
+            htmlPreview->navigateToHeading(headingNumber);
+        } else {
+            // The caret may already sit on the heading, in which case no
+            // cursorPositionChanged fires; make the source drive explicitly.
+            scrollSync->sourceNavigated();
+        }
+    });
     connect(appSettings, &AppSettings::currentHtmlExporterChanged, htmlPreview, &HtmlPreview::setHtmlExporter);
+
+    scrollSync = new ScrollSyncController(editor, htmlPreview, this);
+    scrollSync->setEnabled(appSettings->scrollSyncEnabled());
+    connect(appSettings, &AppSettings::scrollSyncEnabledChanged, scrollSync, &ScrollSyncController::setEnabled);
 
     htmlPreview->setMinimumWidth(0.1 * qApp->primaryScreen()->size().width());
     htmlPreview->setObjectName("htmlpreview");
@@ -1178,6 +1196,7 @@ void MainWindow::setupMenuBar()
     menu->addAction(appAction(AppActions::MarkdownAndHtmlPreview));
     menu->addAction(appAction(AppActions::HtmlOnlyPreview));
     menu->addAction(appAction(AppActions::CyclePreviewMode));
+    menu->addAction(appAction(AppActions::ScrollSync));
     menu->addAction(appAction(AppActions::HemingwayMode));
     menu->addAction(appAction(AppActions::DarkMode));
     menu->addSeparator();

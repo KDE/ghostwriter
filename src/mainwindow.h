@@ -23,6 +23,7 @@
 #include <KStandardAction>
 
 #include "preview/htmlpreview.h"
+#include "scrollsync/scrollsynccontroller.h"
 #include "settings/appsettings.h"
 #include "spelling/spellcheckdecorator.h"
 #include "statistics/documentstatistics.h"
@@ -118,6 +119,7 @@ private:
     QLabel *statusIndicator;
     TimeLabel *timeIndicator;
     HtmlPreview *htmlPreview;
+    ScrollSyncController *scrollSync;
     FolderViewWidget *folderViewWidget = nullptr;
     OutlineWidget *outlineWidget;
     DocumentStatistics *documentStats;

@@ -158,6 +158,14 @@ public:
     Q_SLOT void setCurrentHtmlExporter(Exporter *exporter);
     Q_SIGNAL void currentHtmlExporterChanged(Exporter *exporter);
 
+    /**
+     * Whether scroll sync keeps the source pane and preview pane
+     * scrolled to the same place.
+     */
+    bool scrollSyncEnabled() const;
+    Q_SLOT void setScrollSyncEnabled(bool enabled);
+    Q_SIGNAL void scrollSyncEnabledChanged(bool enabled);
+
     bool showUnbreakableSpaceEnabled();
     Q_SLOT void setShowUnbreakableSpaceEnabled(bool enabled);
     Q_SIGNAL void showUnbreakableSpaceEnabledChanged(bool enabled);

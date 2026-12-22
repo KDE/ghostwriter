@@ -1,5 +1,6 @@
 ﻿/*
  * SPDX-FileCopyrightText: 2014-2024 Megan Conkle <megan.conkle@kdemail.net>
+ * SPDX-FileCopyrightText: 2026 Chris Bryan <chrismbryan@gmail.com>
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -139,6 +140,23 @@ public:
     QRect cursorRect(const QTextCursor &cursor) const;
     QRect cursorRect() const;
     int cursorWidth() const;
+
+    /**
+     * Returns the fractional source line shown at the given viewport y
+     * coordinate: 1-based, where L + f is the fraction f through the
+     * laid-out height of source line L (soft-wrap aware).  Positions above
+     * the first line give 1.0; below the last line give lineCount + 1.
+     * Used to find the source pane's sync point for scroll sync.
+     */
+    qreal sourceLineAt(int viewportY) const;
+
+    /**
+     * Inverse of sourceLineAt(): scrolls so that the given fractional
+     * source line is shown at the given viewport y coordinate, as near as
+     * scrolling by whole laid-out (visual) lines allows.  Soft-wrap aware.
+     * Used to scroll the source pane when the preview pane is driving.
+     */
+    void scrollToSourceLine(qreal sourceLine, int viewportY);
 
 protected:
     bool canInsertFromMimeData(const QMimeData *source) const override;

@@ -248,6 +248,7 @@ ExporterFactory::ExporterFactory()
     if (!cmarkVersion.isNull()) {
         exporter = new CommandLineExporter("cmark");
         exporter->setSmartTypographyOnArgument("--smart");
+        exporter->setSourcePositionsArgument("--sourcepos");
         exporter->setHtmlRenderCommand(QString("cmark -t html --smart %1")
                                        .arg(CommandLineExporter::SMART_TYPOGRAPHY_ARG));
         exporter->addFileExportCommand
@@ -331,6 +332,9 @@ void ExporterFactoryPrivate::addPandocExporter
     exporter->setSmartTypographyOnArgument("+smart");
     exporter->setSmartTypographyOffArgument("-smart");
     exporter->setMathSupported(true);
+
+    // No source positions argument, not even "+sourcepos" for Pandoc
+    // CommonMark: scroll sync uses heading anchors for all pandoc exporters.
 
     exporter->setHtmlRenderCommand
     (

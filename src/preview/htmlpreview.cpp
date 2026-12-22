@@ -1,32 +1,40 @@
 ﻿/*
  * SPDX-FileCopyrightText: 2014-2024 Megan Conkle <megan.conkle@kdemail.net>
+ * SPDX-FileCopyrightText: 2026 Chris Bryan <chrismbryan@gmail.com>
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+#include <QApplication>
+#include <QDesktopServices>
+#include <QDir>
+#include <QElapsedTimer>
+#include <QFile>
+#include <QFuture>
 #include <QFutureWatcher>
 #include <QMenu>
-#include <QVariant>
-#include <QFile>
-#include <QTextStream>
-#include <QString>
-#include <QApplication>
 #include <QStack>
-#include <QDir>
-#include <QDesktopServices>
-#include <QtConcurrentRun>
-#include <QFuture>
+#include <QString>
+#include <QTextStream>
+#include <QVariant>
 #include <QWebChannel>
+#include <QtConcurrentRun>
 
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
 #include <QWebEngineProfile>
 #include <QWebEngineSettings>
 #endif
 
-#include <export/exporter.h>
+#include "export/exporter.h"
 #include "htmlpreview.h"
+#include "logging.h"
 #include "previewproxy.h"
 #include "sandboxedwebpage.h"
+#include "scrollsync/sourceheadings.h"
+#include "scrollsync/syncmap.h"
+
+#include <functional>
+#include <optional>
 
 namespace ghostwriter
 {
@@ -58,7 +66,23 @@ public:
     QString wrapperHtml;
     QFutureWatcher<QString> *futureWatcher;
 
+    // Scroll sync.
+    bool scrollSyncEnabled = false;
+    SyncMap syncMap;
+    int renderingLineCount = 0; // Source lines of the render in progress.
+    int renderedLineCount = 0; // Source lines of the displayed render.
+    QList<SourceHeading> renderingHeadings; // Top-level headings of the render in progress.
+    QList<SourceHeading> renderedHeadings; // Top-level headings of the displayed render.
+    bool syncScrollInFlight = false;
+    std::optional<qreal> pendingSyncScroll;
+    std::optional<qreal> previewSyncPoint; // Last reported centre (px).
+    QElapsedTimer syncScrollTimer;
+
     void onHtmlReady();
+    void onSyncGeometryReported(const QVariantList &blocks, double contentHeight);
+    void onHeadingGeometryReported(const QVariantList &headings, double contentHeight);
+    void rebuildSyncMap(const std::function<SyncMap()> &build);
+    void requestSyncScroll(qreal previewPosition);
     void onLoadFinished(bool ok);
 
     /**
@@ -74,7 +98,7 @@ public:
     */
     void setHtmlContent(const QString &html);
 
-    static QString exportToHtml(const QString &text, Exporter *exporter);
+    static QString exportToHtml(const QString &text, Exporter *exporter, bool sourcePositionsEnabled);
 };
 
 HtmlPreview::HtmlPreview
@@ -152,6 +176,32 @@ HtmlPreview::HtmlPreview
         QGuiApplication::primaryScreen()->logicalDotsPerInchX();
     this->setZoomFactor((horizontalDpi / 96.0));
 
+    this->connect(d->proxy, &PreviewProxy::syncGeometryReported, this, [d](const QVariantList &blocks, double contentHeight) {
+        d->onSyncGeometryReported(blocks, contentHeight);
+    });
+    this->connect(d->proxy, &PreviewProxy::previewInputReported, this, [this, d](const QString &kind) {
+        if (!d->scrollSyncEnabled) {
+            return;
+        }
+
+        if (QStringLiteral("release") == kind) {
+            emit userInputEnded();
+        } else {
+            emit userInput(QStringLiteral("press") == kind);
+        }
+    });
+    this->connect(d->proxy, &PreviewProxy::previewScrollReported, this, [this, d](double centreY) {
+        if (!d->scrollSyncEnabled) {
+            return;
+        }
+
+        d->previewSyncPoint = centreY;
+        emit scrolled();
+    });
+    this->connect(d->proxy, &PreviewProxy::headingGeometryReported, this, [d](const QVariantList &headings, double contentHeight) {
+        d->onHeadingGeometryReported(headings, contentHeight);
+    });
+
     QWebChannel *channel = new QWebChannel(this);
     channel->registerObject(QStringLiteral("previewProxy"), d->proxy);
     this->page()->setWebChannel(channel);
@@ -210,17 +260,73 @@ void HtmlPreview::updatePreview()
 
             if (!text.isNull() && !text.isEmpty()) {
                 d->updateInProgress = true;
-                QFuture<QString> future =
-                    QtConcurrent::run
-                    (
-                        &HtmlPreviewPrivate::exportToHtml,
-                        d->document->toPlainText(),
-                        d->exporter
-                    );
+                d->renderingLineCount = text.count(QLatin1Char('\n')) + 1;
+
+                // Source anchors for exporters without source positions.
+                // The document is re-parsed on every change, so its AST
+                // matches text.
+                d->renderingHeadings = d->scrollSyncEnabled ? SourceHeadings::fromAst(d->document->markdownAST(), text) : QList<SourceHeading>();
+
+                QFuture<QString> future = QtConcurrent::run(&HtmlPreviewPrivate::exportToHtml, text, d->exporter, d->scrollSyncEnabled);
                 d->futureWatcher->setFuture(future);
             }
         }
     }
+}
+
+bool HtmlPreview::hasSyncMap() const
+{
+    Q_D(const HtmlPreview);
+
+    return d->scrollSyncEnabled && d->syncMap.isValid();
+}
+
+void HtmlPreview::setScrollSyncEnabled(bool enabled)
+{
+    Q_D(HtmlPreview);
+
+    if (enabled == d->scrollSyncEnabled) {
+        return;
+    }
+
+    d->scrollSyncEnabled = enabled;
+    d->syncMap = SyncMap();
+    d->pendingSyncScroll.reset();
+    d->previewSyncPoint.reset();
+    d->proxy->setScrollSyncEnabled(enabled);
+    emit syncMapInvalidated();
+
+    // Re-render so that source positions are added or removed.
+    updatePreview();
+}
+
+std::optional<qreal> HtmlPreview::sourceLineAtSyncPoint() const
+{
+    Q_D(const HtmlPreview);
+
+    if (!d->scrollSyncEnabled || !d->syncMap.isValid() || !d->previewSyncPoint) {
+        return std::nullopt;
+    }
+
+    return d->syncMap.sourceLineAt(*d->previewSyncPoint);
+}
+
+void HtmlPreview::cancelPendingSyncScroll()
+{
+    Q_D(HtmlPreview);
+
+    d->pendingSyncScroll.reset();
+}
+
+void HtmlPreview::syncToSourceLine(qreal sourceLine)
+{
+    Q_D(HtmlPreview);
+
+    if (!d->scrollSyncEnabled || !d->syncMap.isValid() || !isVisible()) {
+        return;
+    }
+
+    d->requestSyncScroll(d->syncMap.previewPositionAt(sourceLine));
 }
 
 void HtmlPreview::navigateToHeading(int headingSequenceNumber)
@@ -261,7 +367,9 @@ void HtmlPreview::setMathEnabled(bool enabled)
 void HtmlPreviewPrivate::onHtmlReady()
 {
     Q_Q(HtmlPreview);
-    
+
+    renderedLineCount = renderingLineCount;
+    renderedHeadings = renderingHeadings;
     setHtmlContent(futureWatcher->result());
     updateInProgress = false;
 
@@ -270,6 +378,91 @@ void HtmlPreviewPrivate::onHtmlReady()
         q->updatePreview();
     }
 
+}
+
+namespace
+{
+// The preview page reports geometry as a flat list, four entries per
+// element: two element-specific values, then top and bottom (document
+// pixels).  See PreviewProxy.
+template<typename Geometry, typename Make>
+QList<Geometry> unpackGeometry(const QVariantList &flat, Make make)
+{
+    QList<Geometry> geometry;
+    geometry.reserve(flat.size() / 4);
+
+    for (qsizetype i = 0; (i + 3) < flat.size(); i += 4) {
+        geometry.append(make(flat[i], flat[i + 1], flat[i + 2].toReal(), flat[i + 3].toReal()));
+    }
+
+    return geometry;
+}
+} // namespace
+
+void HtmlPreviewPrivate::onSyncGeometryReported(const QVariantList &blocks, double contentHeight)
+{
+    rebuildSyncMap([&]() {
+        const auto geometry = unpackGeometry<PreviewBlockGeometry>(blocks, [](const QVariant &sourcePosition, const QVariant &depth, qreal top, qreal bottom) {
+            return PreviewBlockGeometry{sourcePosition.toString(), depth.toInt(), top, bottom};
+        });
+
+        return SyncMap::fromSourcePositions(geometry, qMax(1, renderedLineCount), contentHeight);
+    });
+}
+
+void HtmlPreviewPrivate::onHeadingGeometryReported(const QVariantList &headings, double contentHeight)
+{
+    rebuildSyncMap([&]() {
+        const auto geometry = unpackGeometry<PreviewHeadingGeometry>(headings, [](const QVariant &level, const QVariant &text, qreal top, qreal bottom) {
+            return PreviewHeadingGeometry{level.toInt(), text.toString(), top, bottom};
+        });
+
+        return SyncMap::fromHeadings(renderedHeadings, geometry, qMax(1, renderedLineCount), contentHeight);
+    });
+}
+
+void HtmlPreviewPrivate::rebuildSyncMap(const std::function<SyncMap()> &build)
+{
+    Q_Q(HtmlPreview);
+
+    if (!scrollSyncEnabled) {
+        return;
+    }
+
+    QElapsedTimer timer;
+    timer.start();
+
+    syncMap = build();
+
+    qCDebug(lcScrollSync) << "sync map rebuilt:" << syncMap.anchorCount() << "anchors," << renderedLineCount << "lines in" << (timer.nsecsElapsed() / 1000)
+                          << "us";
+
+    emit q->syncMapChanged();
+}
+
+void HtmlPreviewPrivate::requestSyncScroll(qreal previewPosition)
+{
+    Q_Q(HtmlPreview);
+
+    // Latest wins: while a scroll is in flight, only remember the newest.
+    if (syncScrollInFlight) {
+        pendingSyncScroll = previewPosition;
+        return;
+    }
+
+    syncScrollInFlight = true;
+    syncScrollTimer.start();
+
+    q->page()->runJavaScript(QStringLiteral("scrollSyncTo(%1);").arg(previewPosition, 0, 'f', 2), [this](const QVariant &) {
+        syncScrollInFlight = false;
+        qCDebug(lcScrollSync) << "preview scroll round trip" << (syncScrollTimer.nsecsElapsed() / 1000) << "us";
+
+        if (pendingSyncScroll) {
+            qreal next = *pendingSyncScroll;
+            pendingSyncScroll.reset();
+            requestSyncScroll(next);
+        }
+    });
 }
 
 void HtmlPreviewPrivate::onLoadFinished(bool ok)
@@ -298,6 +491,13 @@ void HtmlPreviewPrivate::updateBaseDir()
         this->baseUrl = "";
     }
 
+    // A new page discards the old page's geometry and any scroll in flight.
+    syncMap = SyncMap();
+    syncScrollInFlight = false;
+    pendingSyncScroll.reset();
+    previewSyncPoint.reset();
+    emit q->syncMapInvalidated();
+
     q->setHtml(wrapperHtml, QUrl(baseUrl));
     q->updatePreview();
 }
@@ -315,11 +515,7 @@ void HtmlPreviewPrivate::setHtmlContent(const QString &html)
     this->proxy->setHtmlContent(html);
 }
 
-QString HtmlPreviewPrivate::exportToHtml
-(
-    const QString &text,
-    Exporter *exporter
-)
+QString HtmlPreviewPrivate::exportToHtml(const QString &text, Exporter *exporter, bool sourcePositionsEnabled)
 {
     QString html;
 
@@ -327,8 +523,9 @@ QString HtmlPreviewPrivate::exportToHtml
     bool smartTypographyEnabled = exporter->smartTypographyEnabled();
     exporter->setSmartTypographyEnabled(true);
 
-    // Export to HTML.
-    exporter->exportToHtml(text, html);
+    // Export to HTML.  Source positions are for the preview's sync map
+    // only; passing them per call keeps file export and Copy HTML clean.
+    exporter->exportToHtml(text, html, sourcePositionsEnabled);
 
     // Put smart typography setting back to the way it was before
     // so that the last setting used during document export is remembered.

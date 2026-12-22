@@ -8,6 +8,8 @@ project(unittest VERSION 1.0.0 LANGUAGES CXX)
 
 add_subdirectory(asynctextwriter)
 add_subdirectory(bookmark)
+add_subdirectory(commandlineexporter)
 add_subdirectory(library)
+add_subdirectory(scrollsync)
 
 enable_testing(true)

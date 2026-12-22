@@ -1,5 +1,6 @@
 /*
  * SPDX-FileCopyrightText: 2014-2022 Megan Conkle <megan.conkle@kdemail.net>
+ * SPDX-FileCopyrightText: 2026 Chris Bryan <chrismbryan@gmail.com>
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -30,6 +31,7 @@ public:
     QString smartTypographyOnArgument = "";
     QString smartTypographyOffArgument = "";
     QString htmlRenderCommand = QString();
+    QString sourcePositionsArgument = QString();
 
     bool executeCommand
     (
@@ -107,12 +109,26 @@ void CommandLineExporter::setSmartTypographyOffArgument(const QString &argument)
     d->smartTypographyOffArgument = argument;
 }
 
+QString CommandLineExporter::sourcePositionsArgument() const
+{
+    Q_D(const CommandLineExporter);
+
+    return d->sourcePositionsArgument;
+}
+
+void CommandLineExporter::setSourcePositionsArgument(const QString &argument)
+{
+    Q_D(CommandLineExporter);
+
+    d->sourcePositionsArgument = argument;
+}
+
 void CommandLineExporter::setMathSupported(bool supported)
 {
     m_mathSupported = supported;
 }
 
-void CommandLineExporter::exportToHtml(const QString &text, QString &html)
+void CommandLineExporter::exportToHtml(const QString &text, QString &html, bool sourcePositionsEnabled)
 {
     Q_D(CommandLineExporter);
     
@@ -123,20 +139,13 @@ void CommandLineExporter::exportToHtml(const QString &text, QString &html)
         return;
     }
 
-    if
-    (
-        ! d->executeCommand
-        (
-            d->htmlRenderCommand,
-            QString(),
-            text,
-            QString(),
-            m_options,
-            this->m_smartTypographyEnabled,
-            html,
-            stderrOutput
-        )
-    ) {
+    QString command = d->htmlRenderCommand;
+
+    if (sourcePositionsEnabled && !d->sourcePositionsArgument.isEmpty()) {
+        command += " " + d->sourcePositionsArgument;
+    }
+
+    if (!d->executeCommand(command, QString(), text, QString(), m_options, this->m_smartTypographyEnabled, html, stderrOutput)) {
         QString errorMessage = d->htmlRenderCommand;
 
         if (!stderrOutput.isNull() && !stderrOutput.isEmpty()) {
