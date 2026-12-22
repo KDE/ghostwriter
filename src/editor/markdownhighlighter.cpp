@@ -4,25 +4,31 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+#include <QApplication>
 #include <QBrush>
 #include <QColor>
 #include <QDebug>
 #include <QFont>
+#include <QHash>
 #include <QObject>
 #include <QPainter>
 #include <QRegularExpression>
+#include <QStack>
 #include <QStaticText>
 #include <QString>
-#include <QSyntaxHighlighter>
-#include <QTextCharFormat>
-#include <QTextDocument>
-#include <QTextCursor>
-#include <QTextBlockFormat>
 #include <QStyle>
-#include <QApplication>
-#include <Qt>
+#include <QSyntaxHighlighter>
+#include <QTextBlockFormat>
+#include <QTextCharFormat>
+#include <QTextCursor>
+#include <QTextDocument>
 #include <QTextLayout>
-#include <QStack>
+#include <Qt>
+
+#include <KSyntaxHighlighting/AbstractHighlighter>
+#include <KSyntaxHighlighting/Format>
+#include <KSyntaxHighlighting/Repository>
+#include <KSyntaxHighlighting/State>
 
 #include "markdownhighlighter.h"
 #include "markdownstates.h"
@@ -30,7 +36,7 @@
 
 namespace ghostwriter
 {
-class MarkdownHighlighterPrivate
+class MarkdownHighlighterPrivate : public KSyntaxHighlighting::AbstractHighlighter
 {
     Q_DISABLE_COPY(MarkdownHighlighterPrivate)
     Q_DECLARE_PUBLIC(MarkdownHighlighter)
@@ -68,6 +74,11 @@ public:
     bool lineMatchesNode(const int line, const MarkdownNode *const node) const;
     void applyFormattingForNode(const MarkdownNode *const node);
 
+    void highlightCurrentCodeBlock(const MarkdownNode *const node);
+    void applyFormat(int offset, int length, const KSyntaxHighlighting::Format &format) override;
+
+    QHash<int, KSyntaxHighlighting::State> codeBlockStates;
+
     // NOTE: cmark-gfm returns column numbers and string lengths that are
     // actually byte number positions and number of bytes rather than UTF-8
     // character positions and character counts.  These methods will do the
@@ -95,6 +106,22 @@ MarkdownHighlighter::MarkdownHighlighter
     d->inBlockquote = false;
 
     setDocument(editor->document());
+
+    connect(document(), &QTextDocument::contentsChange, this, [this](int position, int, int) {
+        auto *doc = static_cast<MarkdownDocument *>(document());
+        auto *ast = doc->markdownAST();
+        if (!ast) {
+            return;
+        }
+        auto *node = ast->findBlockAtLine(doc->findBlock(position).blockNumber() + 1);
+
+        if (node && node->type() == MarkdownNode::CodeBlock) {
+            for (int line = node->startLine(); line <= node->endLine(); line++) {
+                rehighlightBlock(doc->findBlockByNumber(line - 1));
+            }
+        }
+    });
+
     d->referenceDefinitionRegex.setPattern("^\\s*\\[(.+?)[^\\\\]\\]:");
     d->inlineHtmlCommentRegex.setPattern("^\\s*<\\!--.*-->\\s*$");
 
@@ -177,8 +204,7 @@ void MarkdownHighlighter::highlightBlock(const QString &text)
         }
     }
 
-    if (d->isSetextHeadingState(oldState) 
-            && !d->isSetextHeadingState(currentBlockState())) {
+    if (d->isSetextHeadingState(oldState) && !d->isSetextHeadingState(currentBlockState())) {
         QTextBlock block = currentBlock();
 
         while (block.previous().isValid()
@@ -189,12 +215,11 @@ void MarkdownHighlighter::highlightBlock(const QString &text)
         if (currentBlock() != block) {
             emit highlightBlockAtPosition(block.position());
         }
-    }
-    else if (currentBlock().previous().isValid()
-            && (((MarkdownStatePipeTableDivider == (oldState & MarkdownStateMask))
+    } else if (currentBlock().previous().isValid()
+               && (((MarkdownStatePipeTableDivider == (oldState & MarkdownStateMask))
                     && (MarkdownStatePipeTableDivider != (currentBlockState() & MarkdownStateMask)))
-                || ((MarkdownStatePipeTableDivider != (oldState & MarkdownStateMask))
-                    && (MarkdownStatePipeTableDivider == (currentBlockState() & MarkdownStateMask))))) {
+                   || ((MarkdownStatePipeTableDivider != (oldState & MarkdownStateMask))
+                       && (MarkdownStatePipeTableDivider == (currentBlockState() & MarkdownStateMask))))) {
         emit highlightBlockAtPosition(currentBlock().previous().position());
     }
 }
@@ -210,7 +235,7 @@ void MarkdownHighlighter::increaseFontSize()
 void MarkdownHighlighter::decreaseFontSize()
 {
     Q_D(MarkdownHighlighter);
-    
+
     d->defaultFormat.setFontPointSize(d->defaultFormat.fontPointSize() - 1.0);
     rehighlight();
 }
@@ -218,7 +243,7 @@ void MarkdownHighlighter::decreaseFontSize()
 void MarkdownHighlighter::setColorScheme(const ColorScheme &colors)
 {
     Q_D(MarkdownHighlighter);
-    
+
     d->colors = colors;
     d->defaultFormat.setForeground(QBrush(colors.foreground));
     rehighlight();
@@ -227,7 +252,7 @@ void MarkdownHighlighter::setColorScheme(const ColorScheme &colors)
 void MarkdownHighlighter::setEnableLargeHeadingSizes(const bool enable)
 {
     Q_D(MarkdownHighlighter);
-    
+
     d->useLargeHeadings = enable;
     rehighlight();
 }
@@ -235,7 +260,7 @@ void MarkdownHighlighter::setEnableLargeHeadingSizes(const bool enable)
 void MarkdownHighlighter::setUseUnderlineForEmphasis(const bool enable)
 {
     Q_D(MarkdownHighlighter);
-    
+
     d->useUnderlineForEmphasis = enable;
     rehighlight();
 }
@@ -243,7 +268,7 @@ void MarkdownHighlighter::setUseUnderlineForEmphasis(const bool enable)
 void MarkdownHighlighter::setItalicizeBlockquotes(const bool enable)
 {
     Q_D(MarkdownHighlighter);
-    
+
     d->italicizeBlockquotes = enable;
     rehighlight();
 }
@@ -251,7 +276,7 @@ void MarkdownHighlighter::setItalicizeBlockquotes(const bool enable)
 void MarkdownHighlighter::setFont(const QString &fontFamily, const double fontSize)
 {
     Q_D(MarkdownHighlighter);
-    
+
     QFont font;
     font.setFamily(fontFamily);
     font.setWeight(QFont::Normal);
@@ -263,7 +288,7 @@ void MarkdownHighlighter::setFont(const QString &fontFamily, const double fontSi
 }
 
 void MarkdownHighlighter::onHighlightBlockAtPosition(int position)
-{    
+{
     QTextBlock block = document()->findBlock(position);
     rehighlightBlock(block);
 }
@@ -271,7 +296,7 @@ void MarkdownHighlighter::onHighlightBlockAtPosition(int position)
 void MarkdownHighlighterPrivate::applyFormattingForNode(const MarkdownNode *const node)
 {
     Q_Q(MarkdownHighlighter);
-    
+
     MarkdownNode::NodeType type = node->type();
 
     int pos = asciiToUtf8Pos(node->position());
@@ -326,7 +351,7 @@ void MarkdownHighlighterPrivate::applyFormattingForNode(const MarkdownNode *cons
     while (!nodes.isEmpty()) {
         const MarkdownNode *current = nodes.pop();
         QTextCharFormat contextFormat;
-        
+
         contextFormat = nodeFormats.pop();
 
         MarkdownNode::NodeType parentType = MarkdownNode::Invalid;
@@ -580,6 +605,10 @@ void MarkdownHighlighterPrivate::applyFormattingForNode(const MarkdownNode *cons
                 format
             );
 
+            if (type == MarkdownNode::CodeBlock && format.foreground() == colors.codeText) {
+                highlightCurrentCodeBlock(current);
+            }
+
             if (MarkdownNode::TaskListItem == type) {
                 format = contextFormat;
                 format.setForeground(colors.link);
@@ -613,6 +642,53 @@ void MarkdownHighlighterPrivate::applyFormattingForNode(const MarkdownNode *cons
 
         q->setCurrentBlockState(state);
     }
+}
+
+void MarkdownHighlighterPrivate::highlightCurrentCodeBlock(const MarkdownNode *const node)
+{
+    Q_Q(const MarkdownHighlighter);
+
+    // TODO: Consider make this Q_GLOBAL_STATIC if add highlight for preview later...
+    static KSyntaxHighlighting::Repository repository;
+
+    const QString language = node->fenceInfo().trimmed();
+    auto definition = repository.definitionForName(language);
+
+    if (!definition.isValid()) {
+        return;
+    }
+
+    const int blockNumber = q->currentBlock().blockNumber();
+
+    setDefinition(definition);
+    auto theme = KSyntaxHighlighting::Repository::LightTheme;
+    if (colors.background.lightness() < 96) {
+        theme = KSyntaxHighlighting::Repository::DarkTheme;
+    }
+    setTheme(repository.defaultTheme(theme));
+
+    auto state = highlightLine(q->currentBlock().text(), codeBlockStates.value(blockNumber - 1));
+    codeBlockStates.insert(blockNumber, state);
+}
+
+void MarkdownHighlighterPrivate::applyFormat(int offset, int length, const KSyntaxHighlighting::Format &format)
+{
+    Q_Q(MarkdownHighlighter);
+
+    const auto theme = this->theme();
+
+    if (format.isDefaultTextStyle(theme)) {
+        return;
+    }
+
+    QTextCharFormat charFormat = defaultFormat;
+    charFormat.setForeground(format.hasTextColor(theme) ? format.textColor(theme) : colors.codeText);
+    charFormat.setFontWeight(format.isBold(theme) ? QFont::Bold : QFont::Normal);
+    charFormat.setFontItalic(format.isItalic(theme));
+    charFormat.setFontUnderline(format.isUnderline(theme));
+    charFormat.setFontStrikeOut(format.isStrikeThrough(theme));
+
+    q->setFormat(offset, length, charFormat);
 }
 
 int MarkdownHighlighterPrivate::asciiToUtf8Pos(int pos) const

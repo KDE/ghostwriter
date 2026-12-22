@@ -74,6 +74,10 @@ void MarkdownNode::setDataFrom(cmark_node *node)
 
         if (fenced) {
             m_fenceChar = ch;
+            const char *info = cmark_node_get_fence_info(node);
+            if (info) {
+                m_fenceInfo = QString::fromUtf8(info);
+            }
         }
     } else if (Heading == m_type) {
         m_headingLevel = cmark_node_get_heading_level(node);
@@ -273,6 +277,11 @@ bool MarkdownNode::isInsideBlockquote() const
 bool MarkdownNode::isFencedCodeBlock() const
 {
     return m_fenceChar != '\0';
+}
+
+QString MarkdownNode::fenceInfo() const
+{
+    return m_fenceInfo;
 }
 
 bool MarkdownNode::isNumberedListItem() const

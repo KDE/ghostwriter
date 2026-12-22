@@ -5,6 +5,7 @@ Dependencies:
 - 'on': ['@all']
   'require':
     'frameworks/extra-cmake-modules': '@latest-kf6'
+    'frameworks/syntax-highlighting': '@latest-kf6'
     'frameworks/sonnet': '@latest-kf6'
     'frameworks/kcoreaddons': '@latest-kf6'
     'frameworks/kxmlgui': '@latest-kf6'

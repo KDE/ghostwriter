@@ -101,6 +101,7 @@ find_package(
     ConfigWidgets
     CoreAddons
     Sonnet
+    SyntaxHighlighting
     WidgetsAddons
     XmlGui
 )
@@ -132,6 +133,7 @@ target_link_libraries(ghostwriter PRIVATE
     KF${KF_MAJOR_VERSION}::CoreAddons
     KF${KF_MAJOR_VERSION}::SonnetCore
     KF${KF_MAJOR_VERSION}::SonnetUi
+    KF${KF_MAJOR_VERSION}::SyntaxHighlighting
     KF${KF_MAJOR_VERSION}::XmlGui
     ${CMARK_LIBS}
 )

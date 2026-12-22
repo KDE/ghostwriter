@@ -207,6 +207,11 @@ public:
     bool isFencedCodeBlock() const;
 
     /**
+     * Returns info string of a fenced code block.
+     */
+    QString fenceInfo() const;
+
+    /**
      * Returns true if the node has a numbered list item type.
      */
     bool isNumberedListItem() const;
@@ -242,6 +247,9 @@ private:
 
     // Fence character used for fenced code blocks, or else null character.
     unsigned char m_fenceChar;
+
+    // Info string of a fenced code block.
+    QString m_fenceInfo;
 
     // Heading level if node is a heading.
     unsigned char m_headingLevel;
