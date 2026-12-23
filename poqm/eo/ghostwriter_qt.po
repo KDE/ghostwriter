@@ -418,20 +418,30 @@ msgstr "CTRL+P"
 
 #: src/appactions.cpp:231
 msgctxt "ghostwriter::AppActions|"
+msgid "Scroll Sync"
+msgstr ""
+
+#: src/appactions.cpp:232
+msgctxt "ghostwriter::AppActions|"
+msgid "Keep the editor and preview scrolled to the same place"
+msgstr ""
+
+#: src/appactions.cpp:234
+msgctxt "ghostwriter::AppActions|"
 msgid "Hemingway Mode"
 msgstr "Hemingway-Reĝimo"
 
-#: src/appactions.cpp:231
+#: src/appactions.cpp:234
 msgctxt "ghostwriter::AppActions|"
 msgid "SHIFT+Backspace"
 msgstr "SHIFT+Retrospaco"
 
-#: src/appactions.cpp:232
+#: src/appactions.cpp:235
 msgctxt "ghostwriter::AppActions|"
 msgid "Toggles Hemingway mode."
 msgstr "Baskuligas Hemingway-reĝimon."
 
-#: src/appactions.cpp:234
+#: src/appactions.cpp:237
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "Hemingway mode disables the backspace and delete keys to help you resist the "
@@ -440,17 +450,17 @@ msgstr ""
 "Hemingway-reĝimo malŝaltas la malantaŭan kaj forigi klavojn por helpi vin "
 "rezisti la tenton redakti vian dokumenton dum vi skribas."
 
-#: src/appactions.cpp:237
+#: src/appactions.cpp:240
 msgctxt "ghostwriter::AppActions|"
 msgid "Dark Mode"
 msgstr "Malhela Reĝimo"
 
-#: src/appactions.cpp:238
+#: src/appactions.cpp:241
 msgctxt "ghostwriter::AppActions|"
 msgid "Enables/disables the current theme's dark color scheme."
 msgstr "Ebligas/malŝaltas la malhelan kolorskemon de la nuna temo."
 
-#: src/appactions.cpp:240
+#: src/appactions.cpp:243
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "<p>Enables/disables the current theme's dark color scheme.</p><p>If the "
@@ -461,32 +471,32 @@ msgstr ""
 "nuna etoso ne subtenas malhelan kolorskemon, tiam ĉi tiu opcio ne havos "
 "efikon.</p>"
 
-#: src/appactions.cpp:244
+#: src/appactions.cpp:247
 msgctxt "ghostwriter::AppActions|"
 msgid "Show Sidebar"
 msgstr "Montri Flankbreton"
 
-#: src/appactions.cpp:244
+#: src/appactions.cpp:247
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+Space"
 msgstr "CTRL+Spaco"
 
-#: src/appactions.cpp:246
+#: src/appactions.cpp:249
 msgctxt "ghostwriter::AppActions|"
 msgid "Outline"
 msgstr "Skemo"
 
-#: src/appactions.cpp:246
+#: src/appactions.cpp:249
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+J"
 msgstr "CTRL+J"
 
-#: src/appactions.cpp:247
+#: src/appactions.cpp:250
 msgctxt "ghostwriter::AppActions|"
 msgid "Shows the document outline."
 msgstr "Montras la dokumentskizon."
 
-#: src/appactions.cpp:249
+#: src/appactions.cpp:252
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "<p>Shows the document outline.</p><p>Use the mouse plus left click on a "
@@ -499,37 +509,37 @@ msgstr ""
 "klavaro plus la ENTER-klavon, por salti al malsamaj lokoj ene de la "
 "dokumento. aktuala dokumento.</p>"
 
-#: src/appactions.cpp:254
+#: src/appactions.cpp:257
 msgctxt "ghostwriter::AppActions|"
 msgid "Session Statistics"
 msgstr "Seanca Statistiko"
 
-#: src/appactions.cpp:256
+#: src/appactions.cpp:259
 msgctxt "ghostwriter::AppActions|"
 msgid "Document Statistics"
 msgstr "Dokumenta Statistiko"
 
-#: src/appactions.cpp:258
+#: src/appactions.cpp:261
 msgctxt "ghostwriter::AppActions|"
 msgid "Cheat Sheet"
 msgstr "Trompfolio"
 
-#: src/appactions.cpp:259
+#: src/appactions.cpp:262
 msgctxt "ghostwriter::AppActions|"
 msgid "Shows a quick reference guide for Markdown in the sidebar."
 msgstr "Montras rapidan referencgvidilon por Markdown en la flanka kolumno."
 
-#: src/appactions.cpp:266
+#: src/appactions.cpp:269
 msgctxt "ghostwriter::AppActions|"
 msgid "Theme..."
 msgstr "Etoso..."
 
-#: src/appactions.cpp:267
+#: src/appactions.cpp:270
 msgctxt "ghostwriter::AppActions|"
 msgid "Font..."
 msgstr "Tiparo..."
 
-#: src/appactions.cpp:269
+#: src/appactions.cpp:272
 msgctxt "ghostwriter::AppActions|"
 msgid "Preview Options..."
 msgstr "Antaŭrigardaj Elektebloj..."
@@ -785,17 +795,17 @@ msgctxt "ghostwriter::MarkdownDocument|"
 msgid "untitled"
 msgstr "sentitola"
 
-#: src/editor/markdowneditor.cpp:932
+#: src/editor/markdowneditor.cpp:1040
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Save Image"
 msgstr "Konservi Bildon"
 
-#: src/editor/markdowneditor.cpp:1612
+#: src/editor/markdowneditor.cpp:1720
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Insert Image"
 msgstr "Enmeti Bildon"
 
-#: src/editor/markdowneditor.cpp:2533
+#: src/editor/markdowneditor.cpp:2641
 #, qt-format
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Images (%1)"
@@ -812,18 +822,18 @@ msgctxt "QObject|"
 msgid "Export failed"
 msgstr "Eksporto malsukcesis"
 
-#: src/export/commandlineexporter.cpp:147
+#: src/export/commandlineexporter.cpp:156
 msgctxt "QObject|"
 msgid "Export failed: "
 msgstr "Eksporto malsukcesis:"
 
-#: src/export/commandlineexporter.cpp:167
+#: src/export/commandlineexporter.cpp:176
 #, qt-format
 msgctxt "QObject|"
 msgid "%1 format is not supported by this processor."
 msgstr "%1 formato ne estas subtenata de ĉi tiu procesoro."
 
-#: src/export/commandlineexporter.cpp:191
+#: src/export/commandlineexporter.cpp:200
 msgctxt "QObject|"
 msgid "Failed to execute command: "
 msgstr "Malsukcesis plenumi komandon:"
@@ -874,7 +884,7 @@ msgctxt "ghostwriter::ExportDialog|"
 msgid "Export failed."
 msgstr "Eksporto malsukcesis."
 
-#: src/export/exporter.cpp:69
+#: src/export/exporter.cpp:78
 msgctxt "QObject|"
 msgid "Export to HTML is not supported with this processor."
 msgstr "Eksporto al HTML ne estas subtenata kun ĉi tiu procesoro."
@@ -967,7 +977,7 @@ msgctxt "ghostwriter::FindReplace|"
 msgid "%1 matches"
 msgstr "%1 kongruoj"
 
-#: src/mainwindow.cpp:111
+#: src/mainwindow.cpp:112
 #, fuzzy, qt-format
 #| msgctxt "ghostwriter::DocumentManager|"
 #| msgid "Could not read %1"
@@ -975,17 +985,17 @@ msgctxt "ghostwriter::MainWindow|"
 msgid "Could not create file: %1"
 msgstr "Ne eblis legi %1"
 
-#: src/mainwindow.cpp:1093
+#: src/mainwindow.cpp:1111
 msgctxt "ghostwriter::MainWindow|"
 msgid "&File"
 msgstr "&Dosiero"
 
-#: src/mainwindow.cpp:1123
+#: src/mainwindow.cpp:1141
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Edit"
 msgstr "R&edakti"
 
-#: src/mainwindow.cpp:1146
+#: src/mainwindow.cpp:1164
 #, fuzzy
 #| msgctxt "ghostwriter::ExportDialog|"
 #| msgid "File Format"
@@ -993,152 +1003,152 @@ msgctxt "ghostwriter::MainWindow|"
 msgid "&Format"
 msgstr "Dosierformato"
 
-#: src/mainwindow.cpp:1174
+#: src/mainwindow.cpp:1192
 msgctxt "ghostwriter::MainWindow|"
 msgid "&View"
 msgstr "&Vido"
 
-#: src/mainwindow.cpp:1195
+#: src/mainwindow.cpp:1214
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Settings"
 msgstr "&Agordoj"
 
-#: src/mainwindow.cpp:1204
+#: src/mainwindow.cpp:1223
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Help"
 msgstr "&Helpo"
 
-#: src/mainwindow.cpp:1378
+#: src/mainwindow.cpp:1397
 msgctxt "ghostwriter::MainWindow|"
 msgid "# Heading 1"
 msgstr "# Titolo 1"
 
-#: src/mainwindow.cpp:1379
+#: src/mainwindow.cpp:1398
 msgctxt "ghostwriter::MainWindow|"
 msgid "## Heading 2"
 msgstr "## Titolo 2"
 
-#: src/mainwindow.cpp:1380
+#: src/mainwindow.cpp:1399
 msgctxt "ghostwriter::MainWindow|"
 msgid "### Heading 3"
 msgstr "### Titolo 3"
 
-#: src/mainwindow.cpp:1381
+#: src/mainwindow.cpp:1400
 msgctxt "ghostwriter::MainWindow|"
 msgid "#### Heading 4"
 msgstr "#### Titolo 4"
 
-#: src/mainwindow.cpp:1382
+#: src/mainwindow.cpp:1401
 msgctxt "ghostwriter::MainWindow|"
 msgid "##### Heading 5"
 msgstr "##### Titolo 5"
 
-#: src/mainwindow.cpp:1383
+#: src/mainwindow.cpp:1402
 msgctxt "ghostwriter::MainWindow|"
 msgid "###### Heading 6"
 msgstr "###### Titolo 6"
 
-#: src/mainwindow.cpp:1384
+#: src/mainwindow.cpp:1403
 msgctxt "ghostwriter::MainWindow|"
 msgid "*Emphasis* _Emphasis_"
 msgstr "*Emfazo* _Emfazo_"
 
-#: src/mainwindow.cpp:1385
+#: src/mainwindow.cpp:1404
 msgctxt "ghostwriter::MainWindow|"
 msgid "**Strong** __Strong__"
 msgstr "**Forta** __Forta__"
 
-#: src/mainwindow.cpp:1386
+#: src/mainwindow.cpp:1405
 msgctxt "ghostwriter::MainWindow|"
 msgid "1. Numbered List"
 msgstr "1. Nombrita Listo"
 
-#: src/mainwindow.cpp:1387
+#: src/mainwindow.cpp:1406
 msgctxt "ghostwriter::MainWindow|"
 msgid "* Bullet List"
 msgstr "* Kuglo-Listo"
 
-#: src/mainwindow.cpp:1388
+#: src/mainwindow.cpp:1407
 msgctxt "ghostwriter::MainWindow|"
 msgid "+ Bullet List"
 msgstr "+ Kuglo-Listo"
 
-#: src/mainwindow.cpp:1389
+#: src/mainwindow.cpp:1408
 msgctxt "ghostwriter::MainWindow|"
 msgid "- Bullet List"
 msgstr "- Kuglo-Listo"
 
-#: src/mainwindow.cpp:1390
+#: src/mainwindow.cpp:1409
 msgctxt "ghostwriter::MainWindow|"
 msgid "> Block Quote"
 msgstr "> Bloka Citaĵo"
 
-#: src/mainwindow.cpp:1391
+#: src/mainwindow.cpp:1410
 msgctxt "ghostwriter::MainWindow|"
 msgid "`Code Span`"
 msgstr "`Koda Intervalo`"
 
-#: src/mainwindow.cpp:1392
+#: src/mainwindow.cpp:1411
 msgctxt "ghostwriter::MainWindow|"
 msgid "``` Code Block"
 msgstr "``` Kodbloko"
 
-#: src/mainwindow.cpp:1393
+#: src/mainwindow.cpp:1412
 msgctxt "ghostwriter::MainWindow|"
 msgid "[Link](http://url.com \"Title\")"
 msgstr "[Ligo](http://url.com \"Titolo\")"
 
-#: src/mainwindow.cpp:1394
+#: src/mainwindow.cpp:1413
 msgctxt "ghostwriter::MainWindow|"
 msgid "[Reference Link][ID]"
 msgstr "[Referenca ligilo][ID]"
 
-#: src/mainwindow.cpp:1395
+#: src/mainwindow.cpp:1414
 msgctxt "ghostwriter::MainWindow|"
 msgid "[ID]: http://url.com \"Reference Definition\""
 msgstr "[ID]: http://url.com \"Referenca Difino\""
 
-#: src/mainwindow.cpp:1396
+#: src/mainwindow.cpp:1415
 msgctxt "ghostwriter::MainWindow|"
 msgid "![Image](./image.jpg \"Title\")"
 msgstr "![Bildo](./image.jpg \"Titolo\")"
 
-#: src/mainwindow.cpp:1397
+#: src/mainwindow.cpp:1416
 msgctxt "ghostwriter::MainWindow|"
 msgid "--- *** ___ Horizontal Rule"
 msgstr "--- *** ___ Horizontala Regulo"
 
-#: src/mainwindow.cpp:1448
+#: src/mainwindow.cpp:1467
 msgctxt "ghostwriter::MainWindow|"
 msgid "Folder View"
 msgstr ""
 
-#: src/mainwindow.cpp:1449
+#: src/mainwindow.cpp:1468
 msgctxt "ghostwriter::MainWindow|"
 msgid "Outline"
 msgstr "Skemo"
 
-#: src/mainwindow.cpp:1450
+#: src/mainwindow.cpp:1469
 msgctxt "ghostwriter::MainWindow|"
 msgid "Session Statistics"
 msgstr "Seanca Statistiko"
 
-#: src/mainwindow.cpp:1451
+#: src/mainwindow.cpp:1470
 msgctxt "ghostwriter::MainWindow|"
 msgid "Document Statistics"
 msgstr "Dokumentaj Statistikoj"
 
-#: src/mainwindow.cpp:1452
+#: src/mainwindow.cpp:1471
 msgctxt "ghostwriter::MainWindow|"
 msgid "Cheat Sheet"
 msgstr "Trompfolio"
 
-#: src/mainwindow.cpp:1462
+#: src/mainwindow.cpp:1481
 msgctxt "ghostwriter::MainWindow|"
 msgid "Settings"
 msgstr "Agordoj"
 
-#: src/preview/htmlpreview.cpp:162
+#: src/preview/htmlpreview.cpp:212
 msgctxt "ghostwriter::HtmlPreview|"
 msgid "Error loading resources/preview.html"
 msgstr "Eraro dum ŝargo de resources/preview.html"
@@ -1422,38 +1432,48 @@ msgctxt "PreferencesDialog|"
 msgid "Customize &matched characters…"
 msgstr "Proprigi &kongruajn signojn…"
 
-#: src/settings/previewoptionsdialog.cpp:51
+#: src/settings/previewoptionsdialog.cpp:53
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Preview Options"
 msgstr "Antaŭrigardaj Opcioj"
 
-#: src/settings/previewoptionsdialog.cpp:91
+#: src/settings/previewoptionsdialog.cpp:93
+msgctxt "ghostwriter::PreviewOptionsDialog|"
+msgid "Scroll sync"
+msgstr ""
+
+#: src/settings/previewoptionsdialog.cpp:94
+msgctxt "ghostwriter::PreviewOptionsDialog|"
+msgid "Keep the editor and preview scrolled to the same place"
+msgstr ""
+
+#: src/settings/previewoptionsdialog.cpp:104
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Markdown Flavor"
 msgstr "Markdown-Gusto"
 
-#: src/settings/previewoptionsdialog.cpp:99
-#: src/settings/previewoptionsdialog.cpp:125
+#: src/settings/previewoptionsdialog.cpp:112
+#: src/settings/previewoptionsdialog.cpp:138
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Choose..."
 msgstr "Elekti..."
 
-#: src/settings/previewoptionsdialog.cpp:117
+#: src/settings/previewoptionsdialog.cpp:130
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Text Font:"
 msgstr "Teksta Tiparo:"
 
-#: src/settings/previewoptionsdialog.cpp:143
+#: src/settings/previewoptionsdialog.cpp:156
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Code Font:"
 msgstr "Koda Tiparo:"
 
-#: src/settings/previewoptionsdialog.cpp:151
+#: src/settings/previewoptionsdialog.cpp:164
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Command line options:"
 msgstr "Opcioj de komandlinio:"
 
-#: src/settings/previewoptionsdialog.cpp:177
+#: src/settings/previewoptionsdialog.cpp:190
 #, qt-format
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "%1 %2pt"

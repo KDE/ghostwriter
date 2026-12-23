@@ -388,20 +388,30 @@ msgstr "CTRL+P"
 
 #: src/appactions.cpp:231
 msgctxt "ghostwriter::AppActions|"
+msgid "Scroll Sync"
+msgstr ""
+
+#: src/appactions.cpp:232
+msgctxt "ghostwriter::AppActions|"
+msgid "Keep the editor and preview scrolled to the same place"
+msgstr ""
+
+#: src/appactions.cpp:234
+msgctxt "ghostwriter::AppActions|"
 msgid "Hemingway Mode"
 msgstr "海明威模式"
 
-#: src/appactions.cpp:231
+#: src/appactions.cpp:234
 msgctxt "ghostwriter::AppActions|"
 msgid "SHIFT+Backspace"
 msgstr "SHIFT+Backspace"
 
-#: src/appactions.cpp:232
+#: src/appactions.cpp:235
 msgctxt "ghostwriter::AppActions|"
 msgid "Toggles Hemingway mode."
 msgstr "切換海明威模式。"
 
-#: src/appactions.cpp:234
+#: src/appactions.cpp:237
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "Hemingway mode disables the backspace and delete keys to help you resist the "
@@ -410,17 +420,17 @@ msgstr ""
 "海明威模式會停用 Backspace 與刪除鍵，來幫助您不分心進行已撰寫部分的編輯，而維"
 "持專注在寫作上。"
 
-#: src/appactions.cpp:237
+#: src/appactions.cpp:240
 msgctxt "ghostwriter::AppActions|"
 msgid "Dark Mode"
 msgstr "暗色模式"
 
-#: src/appactions.cpp:238
+#: src/appactions.cpp:241
 msgctxt "ghostwriter::AppActions|"
 msgid "Enables/disables the current theme's dark color scheme."
 msgstr "啟用或停用目前主題的暗色配色方案。"
 
-#: src/appactions.cpp:240
+#: src/appactions.cpp:243
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "<p>Enables/disables the current theme's dark color scheme.</p><p>If the "
@@ -430,32 +440,32 @@ msgstr ""
 "<p>啟用或停用目前主題的暗色配色方案。</p><p>如果目前的主題不支援暗色配色方"
 "案，則這個選項不會有效果。</p>"
 
-#: src/appactions.cpp:244
+#: src/appactions.cpp:247
 msgctxt "ghostwriter::AppActions|"
 msgid "Show Sidebar"
 msgstr "顯示側邊欄"
 
-#: src/appactions.cpp:244
+#: src/appactions.cpp:247
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+Space"
 msgstr "CTRL+空白鍵"
 
-#: src/appactions.cpp:246
+#: src/appactions.cpp:249
 msgctxt "ghostwriter::AppActions|"
 msgid "Outline"
 msgstr "大綱"
 
-#: src/appactions.cpp:246
+#: src/appactions.cpp:249
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+J"
 msgstr "CTRL+J"
 
-#: src/appactions.cpp:247
+#: src/appactions.cpp:250
 msgctxt "ghostwriter::AppActions|"
 msgid "Shows the document outline."
 msgstr "顯示文件大綱。"
 
-#: src/appactions.cpp:249
+#: src/appactions.cpp:252
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "<p>Shows the document outline.</p><p>Use the mouse plus left click on a "
@@ -466,37 +476,37 @@ msgstr ""
 "<p>顯示文件大綱</p><p>在文件中的標題上移動滑鼠點擊左鍵，或是以上下方向鍵移動"
 "並按下 Enter 鍵，來跳到目前文件中的不同位置。</p>"
 
-#: src/appactions.cpp:254
+#: src/appactions.cpp:257
 msgctxt "ghostwriter::AppActions|"
 msgid "Session Statistics"
 msgstr "工作階段統計資料"
 
-#: src/appactions.cpp:256
+#: src/appactions.cpp:259
 msgctxt "ghostwriter::AppActions|"
 msgid "Document Statistics"
 msgstr "文件統計資料"
 
-#: src/appactions.cpp:258
+#: src/appactions.cpp:261
 msgctxt "ghostwriter::AppActions|"
 msgid "Cheat Sheet"
 msgstr "小抄"
 
-#: src/appactions.cpp:259
+#: src/appactions.cpp:262
 msgctxt "ghostwriter::AppActions|"
 msgid "Shows a quick reference guide for Markdown in the sidebar."
 msgstr "在側邊欄中顯示 Markdown 的快速參考。"
 
-#: src/appactions.cpp:266
+#: src/appactions.cpp:269
 msgctxt "ghostwriter::AppActions|"
 msgid "Theme..."
 msgstr "主題…"
 
-#: src/appactions.cpp:267
+#: src/appactions.cpp:270
 msgctxt "ghostwriter::AppActions|"
 msgid "Font..."
 msgstr "字型…"
 
-#: src/appactions.cpp:269
+#: src/appactions.cpp:272
 msgctxt "ghostwriter::AppActions|"
 msgid "Preview Options..."
 msgstr "預覽選項…"
@@ -745,17 +755,17 @@ msgctxt "ghostwriter::MarkdownDocument|"
 msgid "untitled"
 msgstr "未命名"
 
-#: src/editor/markdowneditor.cpp:932
+#: src/editor/markdowneditor.cpp:1040
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Save Image"
 msgstr "儲存影像"
 
-#: src/editor/markdowneditor.cpp:1612
+#: src/editor/markdowneditor.cpp:1720
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Insert Image"
 msgstr "插入影像"
 
-#: src/editor/markdowneditor.cpp:2533
+#: src/editor/markdowneditor.cpp:2641
 #, qt-format
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Images (%1)"
@@ -772,18 +782,18 @@ msgctxt "QObject|"
 msgid "Export failed"
 msgstr "匯出失敗"
 
-#: src/export/commandlineexporter.cpp:147
+#: src/export/commandlineexporter.cpp:156
 msgctxt "QObject|"
 msgid "Export failed: "
 msgstr "匯出失敗："
 
-#: src/export/commandlineexporter.cpp:167
+#: src/export/commandlineexporter.cpp:176
 #, qt-format
 msgctxt "QObject|"
 msgid "%1 format is not supported by this processor."
 msgstr "%1 格式不受這個處理器支援。"
 
-#: src/export/commandlineexporter.cpp:191
+#: src/export/commandlineexporter.cpp:200
 msgctxt "QObject|"
 msgid "Failed to execute command: "
 msgstr "執行命令失敗："
@@ -834,7 +844,7 @@ msgctxt "ghostwriter::ExportDialog|"
 msgid "Export failed."
 msgstr "匯出失敗。"
 
-#: src/export/exporter.cpp:69
+#: src/export/exporter.cpp:78
 msgctxt "QObject|"
 msgid "Export to HTML is not supported with this processor."
 msgstr "這個處理器不支援匯出到 HTML。"
@@ -926,173 +936,173 @@ msgctxt "ghostwriter::FindReplace|"
 msgid "%1 matches"
 msgstr "%1 個相符項目"
 
-#: src/mainwindow.cpp:111
+#: src/mainwindow.cpp:112
 #, qt-format
 msgctxt "ghostwriter::MainWindow|"
 msgid "Could not create file: %1"
 msgstr "無法建立檔案：%1"
 
-#: src/mainwindow.cpp:1093
+#: src/mainwindow.cpp:1111
 msgctxt "ghostwriter::MainWindow|"
 msgid "&File"
 msgstr "檔案(&F)"
 
-#: src/mainwindow.cpp:1123
+#: src/mainwindow.cpp:1141
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Edit"
 msgstr "編輯(&E)"
 
-#: src/mainwindow.cpp:1146
+#: src/mainwindow.cpp:1164
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Format"
 msgstr "格式(&F)"
 
-#: src/mainwindow.cpp:1174
+#: src/mainwindow.cpp:1192
 msgctxt "ghostwriter::MainWindow|"
 msgid "&View"
 msgstr "檢視(&V)"
 
-#: src/mainwindow.cpp:1195
+#: src/mainwindow.cpp:1214
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Settings"
 msgstr "設定(&S)"
 
-#: src/mainwindow.cpp:1204
+#: src/mainwindow.cpp:1223
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Help"
 msgstr "說明(&H)"
 
-#: src/mainwindow.cpp:1378
+#: src/mainwindow.cpp:1397
 msgctxt "ghostwriter::MainWindow|"
 msgid "# Heading 1"
 msgstr "# 標頭 1"
 
-#: src/mainwindow.cpp:1379
+#: src/mainwindow.cpp:1398
 msgctxt "ghostwriter::MainWindow|"
 msgid "## Heading 2"
 msgstr "## 標頭 2"
 
-#: src/mainwindow.cpp:1380
+#: src/mainwindow.cpp:1399
 msgctxt "ghostwriter::MainWindow|"
 msgid "### Heading 3"
 msgstr "### 標頭 3"
 
-#: src/mainwindow.cpp:1381
+#: src/mainwindow.cpp:1400
 msgctxt "ghostwriter::MainWindow|"
 msgid "#### Heading 4"
 msgstr "#### 標頭 4"
 
-#: src/mainwindow.cpp:1382
+#: src/mainwindow.cpp:1401
 msgctxt "ghostwriter::MainWindow|"
 msgid "##### Heading 5"
 msgstr "##### 標頭 5"
 
-#: src/mainwindow.cpp:1383
+#: src/mainwindow.cpp:1402
 msgctxt "ghostwriter::MainWindow|"
 msgid "###### Heading 6"
 msgstr "###### 標頭 6"
 
-#: src/mainwindow.cpp:1384
+#: src/mainwindow.cpp:1403
 msgctxt "ghostwriter::MainWindow|"
 msgid "*Emphasis* _Emphasis_"
 msgstr "*強調* _強調_"
 
-#: src/mainwindow.cpp:1385
+#: src/mainwindow.cpp:1404
 msgctxt "ghostwriter::MainWindow|"
 msgid "**Strong** __Strong__"
 msgstr "**重要** __重要__"
 
-#: src/mainwindow.cpp:1386
+#: src/mainwindow.cpp:1405
 msgctxt "ghostwriter::MainWindow|"
 msgid "1. Numbered List"
 msgstr "1. 有序清單"
 
-#: src/mainwindow.cpp:1387
+#: src/mainwindow.cpp:1406
 msgctxt "ghostwriter::MainWindow|"
 msgid "* Bullet List"
 msgstr "* 無序清單"
 
-#: src/mainwindow.cpp:1388
+#: src/mainwindow.cpp:1407
 msgctxt "ghostwriter::MainWindow|"
 msgid "+ Bullet List"
 msgstr "+ 無序清單"
 
-#: src/mainwindow.cpp:1389
+#: src/mainwindow.cpp:1408
 msgctxt "ghostwriter::MainWindow|"
 msgid "- Bullet List"
 msgstr "- 無序清單"
 
-#: src/mainwindow.cpp:1390
+#: src/mainwindow.cpp:1409
 msgctxt "ghostwriter::MainWindow|"
 msgid "> Block Quote"
 msgstr "> 區塊引言"
 
-#: src/mainwindow.cpp:1391
+#: src/mainwindow.cpp:1410
 msgctxt "ghostwriter::MainWindow|"
 msgid "`Code Span`"
 msgstr "`程式碼元素`"
 
-#: src/mainwindow.cpp:1392
+#: src/mainwindow.cpp:1411
 msgctxt "ghostwriter::MainWindow|"
 msgid "``` Code Block"
 msgstr "``` 程式碼區塊"
 
-#: src/mainwindow.cpp:1393
+#: src/mainwindow.cpp:1412
 msgctxt "ghostwriter::MainWindow|"
 msgid "[Link](http://url.com \"Title\")"
 msgstr "[連結](http://url.com \"標題\")"
 
-#: src/mainwindow.cpp:1394
+#: src/mainwindow.cpp:1413
 msgctxt "ghostwriter::MainWindow|"
 msgid "[Reference Link][ID]"
 msgstr "[參考形式連結][ID]"
 
-#: src/mainwindow.cpp:1395
+#: src/mainwindow.cpp:1414
 msgctxt "ghostwriter::MainWindow|"
 msgid "[ID]: http://url.com \"Reference Definition\""
 msgstr "[ID]: http://url.com \"參考形式連結的定義\""
 
-#: src/mainwindow.cpp:1396
+#: src/mainwindow.cpp:1415
 msgctxt "ghostwriter::MainWindow|"
 msgid "![Image](./image.jpg \"Title\")"
 msgstr "![影像](./image.jpg \"標題\")"
 
-#: src/mainwindow.cpp:1397
+#: src/mainwindow.cpp:1416
 msgctxt "ghostwriter::MainWindow|"
 msgid "--- *** ___ Horizontal Rule"
 msgstr "--- *** ___ 分隔線"
 
-#: src/mainwindow.cpp:1448
+#: src/mainwindow.cpp:1467
 msgctxt "ghostwriter::MainWindow|"
 msgid "Folder View"
 msgstr "資料夾檢視"
 
-#: src/mainwindow.cpp:1449
+#: src/mainwindow.cpp:1468
 msgctxt "ghostwriter::MainWindow|"
 msgid "Outline"
 msgstr "大綱"
 
-#: src/mainwindow.cpp:1450
+#: src/mainwindow.cpp:1469
 msgctxt "ghostwriter::MainWindow|"
 msgid "Session Statistics"
 msgstr "工作階段統計資料"
 
-#: src/mainwindow.cpp:1451
+#: src/mainwindow.cpp:1470
 msgctxt "ghostwriter::MainWindow|"
 msgid "Document Statistics"
 msgstr "文件統計資料"
 
-#: src/mainwindow.cpp:1452
+#: src/mainwindow.cpp:1471
 msgctxt "ghostwriter::MainWindow|"
 msgid "Cheat Sheet"
 msgstr "小抄"
 
-#: src/mainwindow.cpp:1462
+#: src/mainwindow.cpp:1481
 msgctxt "ghostwriter::MainWindow|"
 msgid "Settings"
 msgstr "設定"
 
-#: src/preview/htmlpreview.cpp:162
+#: src/preview/htmlpreview.cpp:212
 msgctxt "ghostwriter::HtmlPreview|"
 msgid "Error loading resources/preview.html"
 msgstr "載入 resources/preview.html 時發生錯誤"
@@ -1373,38 +1383,48 @@ msgctxt "PreferencesDialog|"
 msgid "Customize &matched characters…"
 msgstr "自訂配對字元(&M)…"
 
-#: src/settings/previewoptionsdialog.cpp:51
+#: src/settings/previewoptionsdialog.cpp:53
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Preview Options"
 msgstr "預覽選項"
 
-#: src/settings/previewoptionsdialog.cpp:91
+#: src/settings/previewoptionsdialog.cpp:93
+msgctxt "ghostwriter::PreviewOptionsDialog|"
+msgid "Scroll sync"
+msgstr ""
+
+#: src/settings/previewoptionsdialog.cpp:94
+msgctxt "ghostwriter::PreviewOptionsDialog|"
+msgid "Keep the editor and preview scrolled to the same place"
+msgstr ""
+
+#: src/settings/previewoptionsdialog.cpp:104
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Markdown Flavor"
 msgstr "Markdown 變種"
 
-#: src/settings/previewoptionsdialog.cpp:99
-#: src/settings/previewoptionsdialog.cpp:125
+#: src/settings/previewoptionsdialog.cpp:112
+#: src/settings/previewoptionsdialog.cpp:138
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Choose..."
 msgstr "選擇…"
 
-#: src/settings/previewoptionsdialog.cpp:117
+#: src/settings/previewoptionsdialog.cpp:130
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Text Font:"
 msgstr "文字字型："
 
-#: src/settings/previewoptionsdialog.cpp:143
+#: src/settings/previewoptionsdialog.cpp:156
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Code Font:"
 msgstr "程式碼字型："
 
-#: src/settings/previewoptionsdialog.cpp:151
+#: src/settings/previewoptionsdialog.cpp:164
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Command line options:"
 msgstr "命令列選項："
 
-#: src/settings/previewoptionsdialog.cpp:177
+#: src/settings/previewoptionsdialog.cpp:190
 #, qt-format
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "%1 %2pt"

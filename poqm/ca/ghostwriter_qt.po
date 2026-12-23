@@ -423,20 +423,30 @@ msgstr "Ctrl+P"
 
 #: src/appactions.cpp:231
 msgctxt "ghostwriter::AppActions|"
+msgid "Scroll Sync"
+msgstr ""
+
+#: src/appactions.cpp:232
+msgctxt "ghostwriter::AppActions|"
+msgid "Keep the editor and preview scrolled to the same place"
+msgstr ""
+
+#: src/appactions.cpp:234
+msgctxt "ghostwriter::AppActions|"
 msgid "Hemingway Mode"
 msgstr "Mode Hemingway"
 
-#: src/appactions.cpp:231
+#: src/appactions.cpp:234
 msgctxt "ghostwriter::AppActions|"
 msgid "SHIFT+Backspace"
 msgstr "Maj+Retrocés"
 
-#: src/appactions.cpp:232
+#: src/appactions.cpp:235
 msgctxt "ghostwriter::AppActions|"
 msgid "Toggles Hemingway mode."
 msgstr "Commuta el mode Hemingway."
 
-#: src/appactions.cpp:234
+#: src/appactions.cpp:237
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "Hemingway mode disables the backspace and delete keys to help you resist the "
@@ -445,17 +455,17 @@ msgstr ""
 "El mode Hemingway desactiva les tecles de retrocés i suprimir per a ajudar-"
 "vos a resistir la temptació d'editar el document mentre l'escriviu."
 
-#: src/appactions.cpp:237
+#: src/appactions.cpp:240
 msgctxt "ghostwriter::AppActions|"
 msgid "Dark Mode"
 msgstr "Mode fosc"
 
-#: src/appactions.cpp:238
+#: src/appactions.cpp:241
 msgctxt "ghostwriter::AppActions|"
 msgid "Enables/disables the current theme's dark color scheme."
 msgstr "Activa/desactiva l'esquema de color fosc del tema actual."
 
-#: src/appactions.cpp:240
+#: src/appactions.cpp:243
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "<p>Enables/disables the current theme's dark color scheme.</p><p>If the "
@@ -466,32 +476,32 @@ msgstr ""
 "tema actual no admet un esquema de color fosc, aquesta opció no tindrà cap "
 "efecte.</p>"
 
-#: src/appactions.cpp:244
+#: src/appactions.cpp:247
 msgctxt "ghostwriter::AppActions|"
 msgid "Show Sidebar"
 msgstr "Mostra la barra lateral"
 
-#: src/appactions.cpp:244
+#: src/appactions.cpp:247
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+Space"
 msgstr "Ctrl+Espai"
 
-#: src/appactions.cpp:246
+#: src/appactions.cpp:249
 msgctxt "ghostwriter::AppActions|"
 msgid "Outline"
 msgstr "Esquema"
 
-#: src/appactions.cpp:246
+#: src/appactions.cpp:249
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+J"
 msgstr "Ctrl+J"
 
-#: src/appactions.cpp:247
+#: src/appactions.cpp:250
 msgctxt "ghostwriter::AppActions|"
 msgid "Shows the document outline."
 msgstr "Mostra l'esquema del document."
 
-#: src/appactions.cpp:249
+#: src/appactions.cpp:252
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "<p>Shows the document outline.</p><p>Use the mouse plus left click on a "
@@ -504,37 +514,37 @@ msgstr ""
 "i avall del teclat i la tecla Retorn, per a saltar a ubicacions diferents "
 "dins del document actual.</p>"
 
-#: src/appactions.cpp:254
+#: src/appactions.cpp:257
 msgctxt "ghostwriter::AppActions|"
 msgid "Session Statistics"
 msgstr "Estadístiques de la sessió"
 
-#: src/appactions.cpp:256
+#: src/appactions.cpp:259
 msgctxt "ghostwriter::AppActions|"
 msgid "Document Statistics"
 msgstr "Estadístiques del document"
 
-#: src/appactions.cpp:258
+#: src/appactions.cpp:261
 msgctxt "ghostwriter::AppActions|"
 msgid "Cheat Sheet"
 msgstr "Full de trucs"
 
-#: src/appactions.cpp:259
+#: src/appactions.cpp:262
 msgctxt "ghostwriter::AppActions|"
 msgid "Shows a quick reference guide for Markdown in the sidebar."
 msgstr "Mostra una guia de referència ràpida del Markdown en la barra lateral."
 
-#: src/appactions.cpp:266
+#: src/appactions.cpp:269
 msgctxt "ghostwriter::AppActions|"
 msgid "Theme..."
 msgstr "Tema..."
 
-#: src/appactions.cpp:267
+#: src/appactions.cpp:270
 msgctxt "ghostwriter::AppActions|"
 msgid "Font..."
 msgstr "Lletra..."
 
-#: src/appactions.cpp:269
+#: src/appactions.cpp:272
 msgctxt "ghostwriter::AppActions|"
 msgid "Preview Options..."
 msgstr "Opcions de la vista prèvia..."
@@ -795,17 +805,17 @@ msgctxt "ghostwriter::MarkdownDocument|"
 msgid "untitled"
 msgstr "sense títol"
 
-#: src/editor/markdowneditor.cpp:932
+#: src/editor/markdowneditor.cpp:1040
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Save Image"
 msgstr "Desa la imatge"
 
-#: src/editor/markdowneditor.cpp:1612
+#: src/editor/markdowneditor.cpp:1720
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Insert Image"
 msgstr "Insereix una imatge"
 
-#: src/editor/markdowneditor.cpp:2533
+#: src/editor/markdowneditor.cpp:2641
 #, qt-format
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Images (%1)"
@@ -822,18 +832,18 @@ msgctxt "QObject|"
 msgid "Export failed"
 msgstr "L'exportació ha fallat"
 
-#: src/export/commandlineexporter.cpp:147
+#: src/export/commandlineexporter.cpp:156
 msgctxt "QObject|"
 msgid "Export failed: "
 msgstr "L'exportació ha fallat: "
 
-#: src/export/commandlineexporter.cpp:167
+#: src/export/commandlineexporter.cpp:176
 #, qt-format
 msgctxt "QObject|"
 msgid "%1 format is not supported by this processor."
 msgstr "El format %1 no està suportat per aquest processador."
 
-#: src/export/commandlineexporter.cpp:191
+#: src/export/commandlineexporter.cpp:200
 msgctxt "QObject|"
 msgid "Failed to execute command: "
 msgstr "Ha fallat en executar l'ordre: "
@@ -884,7 +894,7 @@ msgctxt "ghostwriter::ExportDialog|"
 msgid "Export failed."
 msgstr "L'exportació ha fallat."
 
-#: src/export/exporter.cpp:69
+#: src/export/exporter.cpp:78
 msgctxt "QObject|"
 msgid "Export to HTML is not supported with this processor."
 msgstr "L'exportació a HTML no és compatible amb aquest processador."
@@ -977,175 +987,175 @@ msgctxt "ghostwriter::FindReplace|"
 msgid "%1 matches"
 msgstr "%1 coincidències"
 
-#: src/mainwindow.cpp:111
+#: src/mainwindow.cpp:112
 #, qt-format
 msgctxt "ghostwriter::MainWindow|"
 msgid "Could not create file: %1"
 msgstr "No s'ha pogut crear el fitxer: %1"
 
-#: src/mainwindow.cpp:1093
+#: src/mainwindow.cpp:1111
 msgctxt "ghostwriter::MainWindow|"
 msgid "&File"
 msgstr "&Fitxer"
 
-#: src/mainwindow.cpp:1123
+#: src/mainwindow.cpp:1141
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Edit"
 msgstr "&Edita"
 
-#: src/mainwindow.cpp:1146
+#: src/mainwindow.cpp:1164
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Format"
 msgstr "&Format"
 
-#: src/mainwindow.cpp:1174
+#: src/mainwindow.cpp:1192
 msgctxt "ghostwriter::MainWindow|"
 msgid "&View"
 msgstr "&Visualitza"
 
-#: src/mainwindow.cpp:1195
+#: src/mainwindow.cpp:1214
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Settings"
 msgstr "&Configuració"
 
-#: src/mainwindow.cpp:1204
+#: src/mainwindow.cpp:1223
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Help"
 msgstr "&Ajuda"
 
-#: src/mainwindow.cpp:1378
+#: src/mainwindow.cpp:1397
 msgctxt "ghostwriter::MainWindow|"
 msgid "# Heading 1"
 msgstr "# Encapçalament 1"
 
-#: src/mainwindow.cpp:1379
+#: src/mainwindow.cpp:1398
 msgctxt "ghostwriter::MainWindow|"
 msgid "## Heading 2"
 msgstr "## Encapçalament 2"
 
-#: src/mainwindow.cpp:1380
+#: src/mainwindow.cpp:1399
 msgctxt "ghostwriter::MainWindow|"
 msgid "### Heading 3"
 msgstr "### Encapçalament 3"
 
-#: src/mainwindow.cpp:1381
+#: src/mainwindow.cpp:1400
 msgctxt "ghostwriter::MainWindow|"
 msgid "#### Heading 4"
 msgstr "#### Encapçalament 4"
 
-#: src/mainwindow.cpp:1382
+#: src/mainwindow.cpp:1401
 msgctxt "ghostwriter::MainWindow|"
 msgid "##### Heading 5"
 msgstr "##### Encapçalament 5"
 
-#: src/mainwindow.cpp:1383
+#: src/mainwindow.cpp:1402
 msgctxt "ghostwriter::MainWindow|"
 msgid "###### Heading 6"
 msgstr "###### Encapçalament 6"
 
-#: src/mainwindow.cpp:1384
+#: src/mainwindow.cpp:1403
 msgctxt "ghostwriter::MainWindow|"
 msgid "*Emphasis* _Emphasis_"
 msgstr "*Èmfasi* _Èmfasi_"
 
-#: src/mainwindow.cpp:1385
+#: src/mainwindow.cpp:1404
 msgctxt "ghostwriter::MainWindow|"
 msgid "**Strong** __Strong__"
 msgstr "**Destacat** __Destacat__"
 
-#: src/mainwindow.cpp:1386
+#: src/mainwindow.cpp:1405
 msgctxt "ghostwriter::MainWindow|"
 msgid "1. Numbered List"
 msgstr "1. Llista numerada"
 
-#: src/mainwindow.cpp:1387
+#: src/mainwindow.cpp:1406
 msgctxt "ghostwriter::MainWindow|"
 msgid "* Bullet List"
 msgstr "* Llista de pics"
 
-#: src/mainwindow.cpp:1388
+#: src/mainwindow.cpp:1407
 msgctxt "ghostwriter::MainWindow|"
 msgid "+ Bullet List"
 msgstr "+ Llista de pics"
 
-#: src/mainwindow.cpp:1389
+#: src/mainwindow.cpp:1408
 msgctxt "ghostwriter::MainWindow|"
 msgid "- Bullet List"
 msgstr "- Llista de pics"
 
-#: src/mainwindow.cpp:1390
+#: src/mainwindow.cpp:1409
 msgctxt "ghostwriter::MainWindow|"
 msgid "> Block Quote"
 msgstr "> Cita de bloc"
 
 # skip-rule: t-acc_obe
-#: src/mainwindow.cpp:1391
+#: src/mainwindow.cpp:1410
 msgctxt "ghostwriter::MainWindow|"
 msgid "`Code Span`"
 msgstr "`Secció de codi`"
 
 # skip-rule: t-acc_obe
-#: src/mainwindow.cpp:1392
+#: src/mainwindow.cpp:1411
 msgctxt "ghostwriter::MainWindow|"
 msgid "``` Code Block"
 msgstr "``` Bloc de codi"
 
-#: src/mainwindow.cpp:1393
+#: src/mainwindow.cpp:1412
 msgctxt "ghostwriter::MainWindow|"
 msgid "[Link](http://url.com \"Title\")"
 msgstr "[Enllaç](http://url.com \"Títol\")"
 
-#: src/mainwindow.cpp:1394
+#: src/mainwindow.cpp:1413
 msgctxt "ghostwriter::MainWindow|"
 msgid "[Reference Link][ID]"
 msgstr "[Enllaç de referència][ID]"
 
-#: src/mainwindow.cpp:1395
+#: src/mainwindow.cpp:1414
 msgctxt "ghostwriter::MainWindow|"
 msgid "[ID]: http://url.com \"Reference Definition\""
 msgstr "[ID]: http://url.com \"Definició de la referència\""
 
-#: src/mainwindow.cpp:1396
+#: src/mainwindow.cpp:1415
 msgctxt "ghostwriter::MainWindow|"
 msgid "![Image](./image.jpg \"Title\")"
 msgstr "![Imatge](./image.jpg \"Títol\")"
 
-#: src/mainwindow.cpp:1397
+#: src/mainwindow.cpp:1416
 msgctxt "ghostwriter::MainWindow|"
 msgid "--- *** ___ Horizontal Rule"
 msgstr "--- *** ___ Regle horitzontal"
 
-#: src/mainwindow.cpp:1448
+#: src/mainwindow.cpp:1467
 msgctxt "ghostwriter::MainWindow|"
 msgid "Folder View"
 msgstr "Vista de carpeta"
 
-#: src/mainwindow.cpp:1449
+#: src/mainwindow.cpp:1468
 msgctxt "ghostwriter::MainWindow|"
 msgid "Outline"
 msgstr "Esquema"
 
-#: src/mainwindow.cpp:1450
+#: src/mainwindow.cpp:1469
 msgctxt "ghostwriter::MainWindow|"
 msgid "Session Statistics"
 msgstr "Estadístiques de la sessió"
 
-#: src/mainwindow.cpp:1451
+#: src/mainwindow.cpp:1470
 msgctxt "ghostwriter::MainWindow|"
 msgid "Document Statistics"
 msgstr "Estadístiques del document"
 
-#: src/mainwindow.cpp:1452
+#: src/mainwindow.cpp:1471
 msgctxt "ghostwriter::MainWindow|"
 msgid "Cheat Sheet"
 msgstr "Full de trucs"
 
-#: src/mainwindow.cpp:1462
+#: src/mainwindow.cpp:1481
 msgctxt "ghostwriter::MainWindow|"
 msgid "Settings"
 msgstr "Configuració"
 
-#: src/preview/htmlpreview.cpp:162
+#: src/preview/htmlpreview.cpp:212
 msgctxt "ghostwriter::HtmlPreview|"
 msgid "Error loading resources/preview.html"
 msgstr "Error en carregar «resources/preview.html»"
@@ -1426,38 +1436,48 @@ msgctxt "PreferencesDialog|"
 msgid "Customize &matched characters…"
 msgstr "Personalitza els caràcters &coincidents…"
 
-#: src/settings/previewoptionsdialog.cpp:51
+#: src/settings/previewoptionsdialog.cpp:53
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Preview Options"
 msgstr "Opcions de la vista prèvia"
 
-#: src/settings/previewoptionsdialog.cpp:91
+#: src/settings/previewoptionsdialog.cpp:93
+msgctxt "ghostwriter::PreviewOptionsDialog|"
+msgid "Scroll sync"
+msgstr ""
+
+#: src/settings/previewoptionsdialog.cpp:94
+msgctxt "ghostwriter::PreviewOptionsDialog|"
+msgid "Keep the editor and preview scrolled to the same place"
+msgstr ""
+
+#: src/settings/previewoptionsdialog.cpp:104
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Markdown Flavor"
 msgstr "Variant del Markdown"
 
-#: src/settings/previewoptionsdialog.cpp:99
-#: src/settings/previewoptionsdialog.cpp:125
+#: src/settings/previewoptionsdialog.cpp:112
+#: src/settings/previewoptionsdialog.cpp:138
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Choose..."
 msgstr "Trieu..."
 
-#: src/settings/previewoptionsdialog.cpp:117
+#: src/settings/previewoptionsdialog.cpp:130
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Text Font:"
 msgstr "Lletra del text:"
 
-#: src/settings/previewoptionsdialog.cpp:143
+#: src/settings/previewoptionsdialog.cpp:156
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Code Font:"
 msgstr "Lletra del codi:"
 
-#: src/settings/previewoptionsdialog.cpp:151
+#: src/settings/previewoptionsdialog.cpp:164
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Command line options:"
 msgstr "Opcions de la línia d'ordres:"
 
-#: src/settings/previewoptionsdialog.cpp:177
+#: src/settings/previewoptionsdialog.cpp:190
 #, qt-format
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "%1 %2pt"

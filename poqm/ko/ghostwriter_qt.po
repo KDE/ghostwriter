@@ -407,20 +407,30 @@ msgstr "Ctrl+P"
 
 #: src/appactions.cpp:231
 msgctxt "ghostwriter::AppActions|"
+msgid "Scroll Sync"
+msgstr ""
+
+#: src/appactions.cpp:232
+msgctxt "ghostwriter::AppActions|"
+msgid "Keep the editor and preview scrolled to the same place"
+msgstr ""
+
+#: src/appactions.cpp:234
+msgctxt "ghostwriter::AppActions|"
 msgid "Hemingway Mode"
 msgstr "헤밍웨이 모드"
 
-#: src/appactions.cpp:231
+#: src/appactions.cpp:234
 msgctxt "ghostwriter::AppActions|"
 msgid "SHIFT+Backspace"
 msgstr "Shift+Backspace"
 
-#: src/appactions.cpp:232
+#: src/appactions.cpp:235
 msgctxt "ghostwriter::AppActions|"
 msgid "Toggles Hemingway mode."
 msgstr "헤밍웨이 모드를 전환합니다."
 
-#: src/appactions.cpp:234
+#: src/appactions.cpp:237
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "Hemingway mode disables the backspace and delete keys to help you resist the "
@@ -429,17 +439,17 @@ msgstr ""
 "헤밍웨이 모드에서는 Backspace와 Delete 키를 비활성화하여 문서를 작성할 때 편"
 "집하려는 요구를 억제합니다."
 
-#: src/appactions.cpp:237
+#: src/appactions.cpp:240
 msgctxt "ghostwriter::AppActions|"
 msgid "Dark Mode"
 msgstr "어두운 모드"
 
-#: src/appactions.cpp:238
+#: src/appactions.cpp:241
 msgctxt "ghostwriter::AppActions|"
 msgid "Enables/disables the current theme's dark color scheme."
 msgstr "현재 테마의 어두운 색 구성표를 활성화/비활성화합니다."
 
-#: src/appactions.cpp:240
+#: src/appactions.cpp:243
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "<p>Enables/disables the current theme's dark color scheme.</p><p>If the "
@@ -449,32 +459,32 @@ msgstr ""
 "<p>현재 테마의 어두운 색 구성표를 활성화/비활성화합니다.</p><p>현재 테마에서 "
 "어두운 색 구성표를 지원하지 않으면 이 옵션은 영향을 주지 않습니다.</p>"
 
-#: src/appactions.cpp:244
+#: src/appactions.cpp:247
 msgctxt "ghostwriter::AppActions|"
 msgid "Show Sidebar"
 msgstr "사이드바 표시"
 
-#: src/appactions.cpp:244
+#: src/appactions.cpp:247
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+Space"
 msgstr "Ctrl+Space"
 
-#: src/appactions.cpp:246
+#: src/appactions.cpp:249
 msgctxt "ghostwriter::AppActions|"
 msgid "Outline"
 msgstr "요약"
 
-#: src/appactions.cpp:246
+#: src/appactions.cpp:249
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+J"
 msgstr "Ctrl+J"
 
-#: src/appactions.cpp:247
+#: src/appactions.cpp:250
 msgctxt "ghostwriter::AppActions|"
 msgid "Shows the document outline."
 msgstr "문서 요약을 표시합니다."
 
-#: src/appactions.cpp:249
+#: src/appactions.cpp:252
 msgctxt "ghostwriter::AppActions|"
 msgid ""
 "<p>Shows the document outline.</p><p>Use the mouse plus left click on a "
@@ -486,37 +496,37 @@ msgstr ""
 "이동하며, 키보드의 위쪽/아래쪽 화살표 키와 Enter 키를 누르면 현재 문서의 다"
 "른 위치로 이동합니다.</p>"
 
-#: src/appactions.cpp:254
+#: src/appactions.cpp:257
 msgctxt "ghostwriter::AppActions|"
 msgid "Session Statistics"
 msgstr "세션 통계"
 
-#: src/appactions.cpp:256
+#: src/appactions.cpp:259
 msgctxt "ghostwriter::AppActions|"
 msgid "Document Statistics"
 msgstr "문서 통계"
 
-#: src/appactions.cpp:258
+#: src/appactions.cpp:261
 msgctxt "ghostwriter::AppActions|"
 msgid "Cheat Sheet"
 msgstr "치트 시트"
 
-#: src/appactions.cpp:259
+#: src/appactions.cpp:262
 msgctxt "ghostwriter::AppActions|"
 msgid "Shows a quick reference guide for Markdown in the sidebar."
 msgstr "사이드바에 마크다운 빠른 참조 가이드를 표시합니다."
 
-#: src/appactions.cpp:266
+#: src/appactions.cpp:269
 msgctxt "ghostwriter::AppActions|"
 msgid "Theme..."
 msgstr "테마..."
 
-#: src/appactions.cpp:267
+#: src/appactions.cpp:270
 msgctxt "ghostwriter::AppActions|"
 msgid "Font..."
 msgstr "글꼴..."
 
-#: src/appactions.cpp:269
+#: src/appactions.cpp:272
 msgctxt "ghostwriter::AppActions|"
 msgid "Preview Options..."
 msgstr "미리 보기 옵션..."
@@ -768,17 +778,17 @@ msgctxt "ghostwriter::MarkdownDocument|"
 msgid "untitled"
 msgstr "제목 없음"
 
-#: src/editor/markdowneditor.cpp:932
+#: src/editor/markdowneditor.cpp:1040
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Save Image"
 msgstr "그림 저장"
 
-#: src/editor/markdowneditor.cpp:1612
+#: src/editor/markdowneditor.cpp:1720
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Insert Image"
 msgstr "그림 삽입"
 
-#: src/editor/markdowneditor.cpp:2533
+#: src/editor/markdowneditor.cpp:2641
 #, qt-format
 msgctxt "ghostwriter::MarkdownEditor|"
 msgid "Images (%1)"
@@ -795,18 +805,18 @@ msgctxt "QObject|"
 msgid "Export failed"
 msgstr "내보내기 실패"
 
-#: src/export/commandlineexporter.cpp:147
+#: src/export/commandlineexporter.cpp:156
 msgctxt "QObject|"
 msgid "Export failed: "
 msgstr "내보내기 실패: "
 
-#: src/export/commandlineexporter.cpp:167
+#: src/export/commandlineexporter.cpp:176
 #, qt-format
 msgctxt "QObject|"
 msgid "%1 format is not supported by this processor."
 msgstr "이 프로세서에서 %1 형식을 지원하지 않습니다."
 
-#: src/export/commandlineexporter.cpp:191
+#: src/export/commandlineexporter.cpp:200
 msgctxt "QObject|"
 msgid "Failed to execute command: "
 msgstr "명령을 실행할 수 없음: "
@@ -857,7 +867,7 @@ msgctxt "ghostwriter::ExportDialog|"
 msgid "Export failed."
 msgstr "내보내기에 실패했습니다."
 
-#: src/export/exporter.cpp:69
+#: src/export/exporter.cpp:78
 msgctxt "QObject|"
 msgid "Export to HTML is not supported with this processor."
 msgstr "이 프로세서에서 HTML로 내보내기를 지원하지 않습니다."
@@ -949,23 +959,23 @@ msgctxt "ghostwriter::FindReplace|"
 msgid "%1 matches"
 msgstr "%1개 일치함"
 
-#: src/mainwindow.cpp:111
+#: src/mainwindow.cpp:112
 #, qt-format
 msgctxt "ghostwriter::MainWindow|"
 msgid "Could not create file: %1"
 msgstr "파일을 생성할 수 없음: %1"
 
-#: src/mainwindow.cpp:1093
+#: src/mainwindow.cpp:1111
 msgctxt "ghostwriter::MainWindow|"
 msgid "&File"
 msgstr "파일(&F)"
 
-#: src/mainwindow.cpp:1123
+#: src/mainwindow.cpp:1141
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Edit"
 msgstr "편집(&E)"
 
-#: src/mainwindow.cpp:1146
+#: src/mainwindow.cpp:1164
 #, fuzzy
 #| msgctxt "ghostwriter::ExportDialog|"
 #| msgid "File Format"
@@ -973,152 +983,152 @@ msgctxt "ghostwriter::MainWindow|"
 msgid "&Format"
 msgstr "파일 형식"
 
-#: src/mainwindow.cpp:1174
+#: src/mainwindow.cpp:1192
 msgctxt "ghostwriter::MainWindow|"
 msgid "&View"
 msgstr "보기(&V)"
 
-#: src/mainwindow.cpp:1195
+#: src/mainwindow.cpp:1214
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Settings"
 msgstr "설정(&S)"
 
-#: src/mainwindow.cpp:1204
+#: src/mainwindow.cpp:1223
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Help"
 msgstr "도움말(&H)"
 
-#: src/mainwindow.cpp:1378
+#: src/mainwindow.cpp:1397
 msgctxt "ghostwriter::MainWindow|"
 msgid "# Heading 1"
 msgstr "# 머리글 1"
 
-#: src/mainwindow.cpp:1379
+#: src/mainwindow.cpp:1398
 msgctxt "ghostwriter::MainWindow|"
 msgid "## Heading 2"
 msgstr "## 머리글 2"
 
-#: src/mainwindow.cpp:1380
+#: src/mainwindow.cpp:1399
 msgctxt "ghostwriter::MainWindow|"
 msgid "### Heading 3"
 msgstr "### 머리글 3"
 
-#: src/mainwindow.cpp:1381
+#: src/mainwindow.cpp:1400
 msgctxt "ghostwriter::MainWindow|"
 msgid "#### Heading 4"
 msgstr "#### 머리글 4"
 
-#: src/mainwindow.cpp:1382
+#: src/mainwindow.cpp:1401
 msgctxt "ghostwriter::MainWindow|"
 msgid "##### Heading 5"
 msgstr "##### 머리글 5"
 
-#: src/mainwindow.cpp:1383
+#: src/mainwindow.cpp:1402
 msgctxt "ghostwriter::MainWindow|"
 msgid "###### Heading 6"
 msgstr "###### 머리글 6"
 
-#: src/mainwindow.cpp:1384
+#: src/mainwindow.cpp:1403
 msgctxt "ghostwriter::MainWindow|"
 msgid "*Emphasis* _Emphasis_"
 msgstr "*강조* _강조_"
 
-#: src/mainwindow.cpp:1385
+#: src/mainwindow.cpp:1404
 msgctxt "ghostwriter::MainWindow|"
 msgid "**Strong** __Strong__"
 msgstr "**굵게** __굵게__"
 
-#: src/mainwindow.cpp:1386
+#: src/mainwindow.cpp:1405
 msgctxt "ghostwriter::MainWindow|"
 msgid "1. Numbered List"
 msgstr "1. 번호 매긴 목록"
 
-#: src/mainwindow.cpp:1387
+#: src/mainwindow.cpp:1406
 msgctxt "ghostwriter::MainWindow|"
 msgid "* Bullet List"
 msgstr "* 글머리 기호 목록"
 
-#: src/mainwindow.cpp:1388
+#: src/mainwindow.cpp:1407
 msgctxt "ghostwriter::MainWindow|"
 msgid "+ Bullet List"
 msgstr "+ 글머리 기호 목록"
 
-#: src/mainwindow.cpp:1389
+#: src/mainwindow.cpp:1408
 msgctxt "ghostwriter::MainWindow|"
 msgid "- Bullet List"
 msgstr "- 글머리 기호 목록"
 
-#: src/mainwindow.cpp:1390
+#: src/mainwindow.cpp:1409
 msgctxt "ghostwriter::MainWindow|"
 msgid "> Block Quote"
 msgstr "> 블록 인용문"
 
-#: src/mainwindow.cpp:1391
+#: src/mainwindow.cpp:1410
 msgctxt "ghostwriter::MainWindow|"
 msgid "`Code Span`"
 msgstr "`코드 둘러싸기`"
 
-#: src/mainwindow.cpp:1392
+#: src/mainwindow.cpp:1411
 msgctxt "ghostwriter::MainWindow|"
 msgid "``` Code Block"
 msgstr "``` 코드 블록"
 
-#: src/mainwindow.cpp:1393
+#: src/mainwindow.cpp:1412
 msgctxt "ghostwriter::MainWindow|"
 msgid "[Link](http://url.com \"Title\")"
 msgstr "[링크](http://example.com \"제목\")"
 
-#: src/mainwindow.cpp:1394
+#: src/mainwindow.cpp:1413
 msgctxt "ghostwriter::MainWindow|"
 msgid "[Reference Link][ID]"
 msgstr "[참조 링크][ID]"
 
-#: src/mainwindow.cpp:1395
+#: src/mainwindow.cpp:1414
 msgctxt "ghostwriter::MainWindow|"
 msgid "[ID]: http://url.com \"Reference Definition\""
 msgstr "[ID]: http://example.com \"참조 정의\""
 
-#: src/mainwindow.cpp:1396
+#: src/mainwindow.cpp:1415
 msgctxt "ghostwriter::MainWindow|"
 msgid "![Image](./image.jpg \"Title\")"
 msgstr "![그림](./image.jpg \"제목\")"
 
-#: src/mainwindow.cpp:1397
+#: src/mainwindow.cpp:1416
 msgctxt "ghostwriter::MainWindow|"
 msgid "--- *** ___ Horizontal Rule"
 msgstr "--- *** ___ 수평선"
 
-#: src/mainwindow.cpp:1448
+#: src/mainwindow.cpp:1467
 msgctxt "ghostwriter::MainWindow|"
 msgid "Folder View"
 msgstr "폴더 보기"
 
-#: src/mainwindow.cpp:1449
+#: src/mainwindow.cpp:1468
 msgctxt "ghostwriter::MainWindow|"
 msgid "Outline"
 msgstr "요약"
 
-#: src/mainwindow.cpp:1450
+#: src/mainwindow.cpp:1469
 msgctxt "ghostwriter::MainWindow|"
 msgid "Session Statistics"
 msgstr "세션 통계"
 
-#: src/mainwindow.cpp:1451
+#: src/mainwindow.cpp:1470
 msgctxt "ghostwriter::MainWindow|"
 msgid "Document Statistics"
 msgstr "문서 통계"
 
-#: src/mainwindow.cpp:1452
+#: src/mainwindow.cpp:1471
 msgctxt "ghostwriter::MainWindow|"
 msgid "Cheat Sheet"
 msgstr "치트 시트"
 
-#: src/mainwindow.cpp:1462
+#: src/mainwindow.cpp:1481
 msgctxt "ghostwriter::MainWindow|"
 msgid "Settings"
 msgstr "설정"
 
-#: src/preview/htmlpreview.cpp:162
+#: src/preview/htmlpreview.cpp:212
 msgctxt "ghostwriter::HtmlPreview|"
 msgid "Error loading resources/preview.html"
 msgstr "resources/preview.html을 불러오는 중 오류 발생"
@@ -1399,38 +1409,48 @@ msgctxt "PreferencesDialog|"
 msgid "Customize &matched characters…"
 msgstr "일치하는 글자 사용자 정의(&M)…"
 
-#: src/settings/previewoptionsdialog.cpp:51
+#: src/settings/previewoptionsdialog.cpp:53
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Preview Options"
 msgstr "미리 보기 옵션"
 
-#: src/settings/previewoptionsdialog.cpp:91
+#: src/settings/previewoptionsdialog.cpp:93
+msgctxt "ghostwriter::PreviewOptionsDialog|"
+msgid "Scroll sync"
+msgstr ""
+
+#: src/settings/previewoptionsdialog.cpp:94
+msgctxt "ghostwriter::PreviewOptionsDialog|"
+msgid "Keep the editor and preview scrolled to the same place"
+msgstr ""
+
+#: src/settings/previewoptionsdialog.cpp:104
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Markdown Flavor"
 msgstr "마크다운 파생형"
 
-#: src/settings/previewoptionsdialog.cpp:99
-#: src/settings/previewoptionsdialog.cpp:125
+#: src/settings/previewoptionsdialog.cpp:112
+#: src/settings/previewoptionsdialog.cpp:138
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Choose..."
 msgstr "선택..."
 
-#: src/settings/previewoptionsdialog.cpp:117
+#: src/settings/previewoptionsdialog.cpp:130
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Text Font:"
 msgstr "텍스트 글꼴:"
 
-#: src/settings/previewoptionsdialog.cpp:143
+#: src/settings/previewoptionsdialog.cpp:156
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Code Font:"
 msgstr "코드 글꼴:"
 
-#: src/settings/previewoptionsdialog.cpp:151
+#: src/settings/previewoptionsdialog.cpp:164
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Command line options:"
 msgstr "명령행 옵션:"
 
-#: src/settings/previewoptionsdialog.cpp:177
+#: src/settings/previewoptionsdialog.cpp:190
 #, qt-format
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "%1 %2pt"
