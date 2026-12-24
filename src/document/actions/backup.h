@@ -5,7 +5,7 @@
 #include <QList>
 #include <QString>
 
-#include "../markdowndocument.h"
+#include "../textdocument.h"
 
 namespace ghostwriter
 {
@@ -24,7 +24,7 @@ public:
 class Backup
 {
 public:
-    Backup(MarkdownDocument *document);
+    Backup(TextDocument *document);
     ~Backup();
 
     QString backupDir() const;

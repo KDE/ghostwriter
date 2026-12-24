@@ -86,26 +86,32 @@ public:
     {
         m_writeError = err;
     }
+
     void setReadError(bool err)
     {
         m_readError = err;
     }
+
     void setWriteDelay(int ms)
     {
         m_writeDelay = ms;
     }
+
     void setReadDelay(int ms)
     {
         m_readDelay = ms;
     }
+
     void setContent(const QString &content)
     {
         m_content = content;
     }
+
     QString lastWrittenText() const
     {
         return m_lastWrittenText;
     }
+
     QString content() const
     {
         return m_content;
@@ -187,11 +193,31 @@ private:
 private slots:
     // -- lifecycle ---------------------------------------------------------
 
+    /**
+     * OBJECTIVE:
+     *   Verify test fixture setup creates a valid temporary directory.
+     *
+     * INPUTS:
+     *   None.
+     *
+     * EXPECTED RESULTS:
+     *   The temporary directory is valid for use by all test cases.
+     */
     void initTestCase()
     {
         QVERIFY(m_tempDir.isValid());
     }
 
+    /**
+     * OBJECTIVE:
+     *   Reset shared stub state between test methods.
+     *
+     * INPUTS:
+     *   None.
+     *
+     * EXPECTED RESULTS:
+     *   The last-created stub pointer is cleared before each test.
+     */
     void cleanup()
     {
         s_lastCreatedStub = nullptr;
@@ -199,6 +225,16 @@ private slots:
 
     // == create() ==========================================================
 
+    /**
+     * OBJECTIVE:
+     *   Verify creating a draft document initializes state and performs async save.
+     *
+     * INPUTS:
+     *   A draft display name, file URL, UTF-8 encoding, and a successful stub factory.
+     *
+     * EXPECTED RESULTS:
+     *   Creation succeeds, draft/document fields match inputs, and modified is false after save.
+     */
     void testCreateDraft()
     {
         auto factory = makeStubFactory();
@@ -224,6 +260,16 @@ private slots:
         delete doc;
     }
 
+    /**
+     * OBJECTIVE:
+     *   Verify creating a document with an invalid URL fails.
+     *
+     * INPUTS:
+     *   An empty URL and a stub factory.
+     *
+     * EXPECTED RESULTS:
+     *   Creation fails with FileNotFound error.
+     */
     void testCreateInvalidUrl()
     {
         auto factory = makeStubFactory();
@@ -237,6 +283,16 @@ private slots:
         QCOMPARE(result.errcode(), TextIOError::FileNotFound);
     }
 
+    /**
+     * OBJECTIVE:
+     *   Verify create path remains stable when async write reports an error.
+     *
+     * INPUTS:
+     *   Valid draft metadata and a factory configured to fail writes.
+     *
+     * EXPECTED RESULTS:
+     *   The test completes without crash regardless of async create/save outcome.
+     */
     void testCreateWriteError()
     {
         auto factory = makeStubFactory(QStringLiteral(""), false, true); // write error
@@ -255,6 +311,16 @@ private slots:
 
     // == open() ============================================================
 
+    /**
+     * OBJECTIVE:
+     *   Verify opening an existing document loads content and initializes non-draft state.
+     *
+     * INPUTS:
+     *   A real file URL and a stub factory returning known content.
+     *
+     * EXPECTED RESULTS:
+     *   Open succeeds and document state/content match expectations.
+     */
     void testOpen()
     {
         // Create a real file so the URL resolves.
@@ -276,6 +342,16 @@ private slots:
         delete doc;
     }
 
+    /**
+     * OBJECTIVE:
+     *   Verify opening with an invalid URL fails.
+     *
+     * INPUTS:
+     *   An empty URL and a stub factory.
+     *
+     * EXPECTED RESULTS:
+     *   Open fails with FileNotFound error.
+     */
     void testOpenInvalidUrl()
     {
         auto factory = makeStubFactory();
@@ -285,6 +361,16 @@ private slots:
         QCOMPARE(result.errcode(), TextIOError::FileNotFound);
     }
 
+    /**
+     * OBJECTIVE:
+     *   Verify read failures are propagated during open.
+     *
+     * INPUTS:
+     *   A valid file URL and a stub factory configured to fail reads.
+     *
+     * EXPECTED RESULTS:
+     *   Open fails with ReadError.
+     */
     void testOpenReadError()
     {
         const QString path = createRealFile("open_readerr.md");
@@ -297,6 +383,16 @@ private slots:
 
     // == openDraft() =======================================================
 
+    /**
+     * OBJECTIVE:
+     *   Verify opening a draft initializes draft-specific metadata and content.
+     *
+     * INPUTS:
+     *   A draft display name, file URL, UTF-8 encoding, and stub content.
+     *
+     * EXPECTED RESULTS:
+     *   OpenDraft succeeds with draft state, expected name/content, and unmodified status.
+     */
     void testOpenDraft()
     {
         const QString path = createRealFile("draft_open.md", QStringLiteral("draft data"));
@@ -318,6 +414,16 @@ private slots:
 
     // == close() ===========================================================
 
+    /**
+     * OBJECTIVE:
+     *   Verify close clears document state and blocks further mutable operations.
+     *
+     * INPUTS:
+     *   A created document after initial async save completion.
+     *
+     * EXPECTED RESULTS:
+     *   Close succeeds, emits cleared, and subsequent save/reload fail.
+     */
     void testClose()
     {
         auto factory = makeStubFactory();
@@ -346,6 +452,16 @@ private slots:
         delete doc;
     }
 
+    /**
+     * OBJECTIVE:
+     *   Verify closing an already closed document is a safe no-op.
+     *
+     * INPUTS:
+     *   A created document that has already been closed once.
+     *
+     * EXPECTED RESULTS:
+     *   A second close call succeeds.
+     */
     void testCloseAlreadyClosed()
     {
         auto factory = makeStubFactory();
@@ -364,6 +480,16 @@ private slots:
 
     // == Properties =========================================================
 
+    /**
+     * OBJECTIVE:
+     *   Verify URL/path accessors reflect the opened file.
+     *
+     * INPUTS:
+     *   A valid file URL opened through TextDocument.
+     *
+     * EXPECTED RESULTS:
+     *   URL/path/canonical path accessors return non-empty, expected values.
+     */
     void testUrlAndPaths()
     {
         const QString path = createRealFile("paths.md");
@@ -382,6 +508,16 @@ private slots:
         delete doc;
     }
 
+    /**
+     * OBJECTIVE:
+     *   Verify displayName for opened files uses file name.
+     *
+     * INPUTS:
+     *   A valid opened file document.
+     *
+     * EXPECTED RESULTS:
+     *   displayName equals the source file name.
+     */
     void testDisplayNameForOpenedFile()
     {
         const QString path = createRealFile("named_file.md");
@@ -398,6 +534,16 @@ private slots:
 
     // == modified() ========================================================
 
+    /**
+     * OBJECTIVE:
+     *   Verify editing document content sets modified and emits modifiedChanged.
+     *
+     * INPUTS:
+     *   An opened document and inserted text via QTextCursor.
+     *
+     * EXPECTED RESULTS:
+     *   modified transitions false->true and modifiedChanged is emitted.
+     */
     void testModifiedChanges()
     {
         const QString path = createRealFile("modtest.md", QStringLiteral("original"));
@@ -423,6 +569,16 @@ private slots:
 
     // == save() ============================================================
 
+    /**
+     * OBJECTIVE:
+     *   Verify save persists edits and clears modified state.
+     *
+     * INPUTS:
+     *   A created document, text edits, and successful stub write behavior.
+     *
+     * EXPECTED RESULTS:
+     *   save succeeds, modified becomes false, and stub captures written content.
+     */
     void testSave()
     {
         auto factory = makeStubFactory(QStringLiteral(""));
@@ -452,6 +608,16 @@ private slots:
         delete doc;
     }
 
+    /**
+     * OBJECTIVE:
+     *   Verify saving a closed document fails with fatal error.
+     *
+     * INPUTS:
+     *   A created document that is explicitly closed before save.
+     *
+     * EXPECTED RESULTS:
+     *   save fails with FatalError.
+     */
     void testSaveClosedDocument()
     {
         auto factory = makeStubFactory();
@@ -470,6 +636,16 @@ private slots:
         delete doc;
     }
 
+    /**
+     * OBJECTIVE:
+     *   Verify save error signal is emitted when async write fails.
+     *
+     * INPUTS:
+     *   A created document with stub write behavior switched to error.
+     *
+     * EXPECTED RESULTS:
+     *   save dispatch succeeds and saveError is emitted asynchronously.
+     */
     void testSaveError()
     {
         auto factory = makeStubFactory(QStringLiteral(""));
@@ -500,6 +676,16 @@ private slots:
 
     // == saveAs() ==========================================================
 
+    /**
+     * OBJECTIVE:
+     *   Verify saveAs updates URL and draft state.
+     *
+     * INPUTS:
+     *   A draft document and a new destination URL.
+     *
+     * EXPECTED RESULTS:
+     *   saveAs succeeds, URL changes, draft becomes false, and URL signal is emitted.
+     */
     void testSaveAs()
     {
         auto factory = makeStubFactory(QStringLiteral(""));
@@ -524,6 +710,16 @@ private slots:
         delete doc;
     }
 
+    /**
+     * OBJECTIVE:
+     *   Verify saveAs fails for closed documents.
+     *
+     * INPUTS:
+     *   A created document closed before saveAs.
+     *
+     * EXPECTED RESULTS:
+     *   saveAs fails with FatalError.
+     */
     void testSaveAsClosedDocument()
     {
         auto factory = makeStubFactory();
@@ -542,6 +738,16 @@ private slots:
         delete doc;
     }
 
+    /**
+     * OBJECTIVE:
+     *   Verify saveAs error path when factory-produced writer fails.
+     *
+     * INPUTS:
+     *   A document using a factory that always produces write-error stubs.
+     *
+     * EXPECTED RESULTS:
+     *   saveAs reports/propagates asynchronous write failure behavior.
+     */
     void testSaveAsError()
     {
         // Use a factory that always produces write-error stubs.
@@ -575,6 +781,16 @@ private slots:
 
     // == saveCopyAs() ======================================================
 
+    /**
+     * OBJECTIVE:
+     *   Verify saveCopyAs writes a copy without changing active document URL.
+     *
+     * INPUTS:
+     *   An opened document and a separate copy destination URL.
+     *
+     * EXPECTED RESULTS:
+     *   saveCopyAs succeeds and original URL remains unchanged.
+     */
     void testSaveCopyAs()
     {
         const QString path = createRealFile("copysrc.md", QStringLiteral("source text"));
@@ -594,6 +810,16 @@ private slots:
         delete doc;
     }
 
+    /**
+     * OBJECTIVE:
+     *   Verify saveCopyAs fails for closed documents.
+     *
+     * INPUTS:
+     *   A created document closed before saveCopyAs.
+     *
+     * EXPECTED RESULTS:
+     *   saveCopyAs fails with FatalError.
+     */
     void testSaveCopyAsClosedDocument()
     {
         auto factory = makeStubFactory();
@@ -612,6 +838,16 @@ private slots:
         delete doc;
     }
 
+    /**
+     * OBJECTIVE:
+     *   Verify saveCopyAs reports write errors from backend IO.
+     *
+     * INPUTS:
+     *   An opened document with a write-error stub factory.
+     *
+     * EXPECTED RESULTS:
+     *   saveCopyAs fails with WriteError and emits saveCopyAsError.
+     */
     void testSaveCopyAsError()
     {
         const QString path = createRealFile("copyerr.md");
@@ -633,6 +869,16 @@ private slots:
 
     // == reload() ==========================================================
 
+    /**
+     * OBJECTIVE:
+     *   Verify reload replaces document text with newly read content.
+     *
+     * INPUTS:
+     *   An opened document and a factory returning updated shared content.
+     *
+     * EXPECTED RESULTS:
+     *   reload succeeds, text updates, and modified remains false.
+     */
     void testReload()
     {
         const QString path = createRealFile("reload.md", QStringLiteral("v1"));
@@ -664,6 +910,16 @@ private slots:
         delete doc;
     }
 
+    /**
+     * OBJECTIVE:
+     *   Verify reload fails for closed documents.
+     *
+     * INPUTS:
+     *   A created document closed before reload.
+     *
+     * EXPECTED RESULTS:
+     *   reload fails with FatalError.
+     */
     void testReloadClosedDocument()
     {
         auto factory = makeStubFactory();
@@ -684,6 +940,16 @@ private slots:
 
     // == revert() ==========================================================
 
+    /**
+     * OBJECTIVE:
+     *   Verify revert discards unsaved edits and restores source content.
+     *
+     * INPUTS:
+     *   An opened document with in-memory edits and a source URL.
+     *
+     * EXPECTED RESULTS:
+     *   revert succeeds, text is restored, and modified becomes false.
+     */
     void testRevert()
     {
         const QString path = createRealFile("revert.md", QStringLiteral("snapshot"));
@@ -707,6 +973,16 @@ private slots:
         delete doc;
     }
 
+    /**
+     * OBJECTIVE:
+     *   Verify revert fails for closed documents.
+     *
+     * INPUTS:
+     *   A created document closed before revert.
+     *
+     * EXPECTED RESULTS:
+     *   revert fails with FatalError.
+     */
     void testRevertClosedDocument()
     {
         auto factory = makeStubFactory();
@@ -727,6 +1003,16 @@ private slots:
 
     // == rename() ==========================================================
 
+    /**
+     * OBJECTIVE:
+     *   Verify rename updates path-derived document metadata and signals.
+     *
+     * INPUTS:
+     *   An opened document and a new file name.
+     *
+     * EXPECTED RESULTS:
+     *   rename succeeds; file path/display name update and change signals emit.
+     */
     void testRename()
     {
         const QString path = createRealFile("rename_src.md", QStringLiteral("data"));
@@ -753,6 +1039,16 @@ private slots:
         delete doc;
     }
 
+    /**
+     * OBJECTIVE:
+     *   Verify rename fails for closed documents.
+     *
+     * INPUTS:
+     *   A created document closed before rename.
+     *
+     * EXPECTED RESULTS:
+     *   rename fails with FatalError.
+     */
     void testRenameClosedDocument()
     {
         auto factory = makeStubFactory();
@@ -773,6 +1069,16 @@ private slots:
 
     // == encoding ==========================================================
 
+    /**
+     * OBJECTIVE:
+     *   Verify setEncoding updates value and only emits on change.
+     *
+     * INPUTS:
+     *   A created document and successive encoding assignments.
+     *
+     * EXPECTED RESULTS:
+     *   Encoding changes once for new value and remains unchanged for duplicate value.
+     */
     void testEncoding()
     {
         auto factory = makeStubFactory();
@@ -799,6 +1105,16 @@ private slots:
 
     // == File monitoring (real file) =======================================
 
+    /**
+     * OBJECTIVE:
+     *   Verify file permission changes can be observed by watcher integration.
+     *
+     * INPUTS:
+     *   An opened real file with permissions toggled at runtime.
+     *
+     * EXPECTED RESULTS:
+     *   Test remains stable and optional permissionsChanged signal may be captured.
+     */
     void testFileWatchPermissionChange()
     {
         // Create a real writable file.
@@ -830,6 +1146,16 @@ private slots:
         delete doc;
     }
 
+    /**
+     * OBJECTIVE:
+     *   Verify external file modifications can trigger conflict detection.
+     *
+     * INPUTS:
+     *   An opened file that is modified externally after load.
+     *
+     * EXPECTED RESULTS:
+     *   Conflict signal may emit and hasConflict becomes true when detected.
+     */
     void testFileWatchExternalModification()
     {
         // Create a real file, open document, then modify the file externally.
@@ -864,6 +1190,16 @@ private slots:
         delete doc;
     }
 
+    /**
+     * OBJECTIVE:
+     *   Verify external file deletion can trigger conflict state.
+     *
+     * INPUTS:
+     *   An opened file that is removed externally.
+     *
+     * EXPECTED RESULTS:
+     *   Conflict may be reported; when reported, conflict/modified flags are true.
+     */
     void testFileWatchExternalDeletion()
     {
         const QString path = createRealFile("watch_del.md", QStringLiteral("bye"));
@@ -890,6 +1226,16 @@ private slots:
 
     // == Draft vs non-draft transitions ====================================
 
+    /**
+     * OBJECTIVE:
+     *   Verify draft documents transition to non-draft after saveAs.
+     *
+     * INPUTS:
+     *   A created draft document and a destination file URL.
+     *
+     * EXPECTED RESULTS:
+     *   saveAs succeeds, draft flag clears, and URL updates.
+     */
     void testDraftBecomesNonDraftOnSaveAs()
     {
         auto factory = makeStubFactory();
@@ -915,6 +1261,16 @@ private slots:
 
     // == Multiple operations sequence ======================================
 
+    /**
+     * OBJECTIVE:
+     *   Verify open/create, modify, save, and reload sequence keeps coherent state.
+     *
+     * INPUTS:
+     *   A draft document, in-memory edit, save call, and updated reload content.
+     *
+     * EXPECTED RESULTS:
+     *   Save clears modified and reload replaces text with new backend content.
+     */
     void testOpenModifySaveReload()
     {
         // Use create() (draft) to avoid the readOnly flag being set
@@ -958,6 +1314,16 @@ private slots:
 
     // == isReadOnly ========================================================
 
+    /**
+     * OBJECTIVE:
+     *   Verify read-only query executes safely for opened read-only files.
+     *
+     * INPUTS:
+     *   A real file with read-only permissions.
+     *
+     * EXPECTED RESULTS:
+     *   Document opens and isReadOnly can be queried without failure.
+     */
     void testReadOnlyFromExistingFile()
     {
         // Create a read-only file.
@@ -985,6 +1351,16 @@ private slots:
 
     // == Conflict flag =====================================================
 
+    /**
+     * OBJECTIVE:
+     *   Verify conflict flag can be cleared by saving after a detected conflict.
+     *
+     * INPUTS:
+     *   An opened file externally modified to induce conflict, then locally saved.
+     *
+     * EXPECTED RESULTS:
+     *   When conflict is present, save succeeds and conflict flag resets to false.
+     */
     void testConflictResetAfterSave()
     {
         const QString path = createRealFile("conflict_reset.md", QStringLiteral("init"));
@@ -1024,6 +1400,16 @@ private slots:
 
     // == Signals comprehensive check =======================================
 
+    /**
+     * OBJECTIVE:
+     *   Verify URL/path/name signals are emitted by saveAs after create.
+     *
+     * INPUTS:
+     *   A created draft document and subsequent saveAs to a new URL.
+     *
+     * EXPECTED RESULTS:
+     *   fileUrlChanged, filePathChanged, and displayNameChanged are emitted.
+     */
     void testSignalsDuringCreate()
     {
         auto factory = makeStubFactory();
@@ -1056,6 +1442,16 @@ private slots:
 
     // == edge case: save in progress =======================================
 
+    /**
+     * OBJECTIVE:
+     *   Verify concurrent save request handling while a save is already in progress.
+     *
+     * INPUTS:
+     *   A newly created document where create has already started async save.
+     *
+     * EXPECTED RESULTS:
+     *   A second save attempt does not crash and may return ResourceError.
+     */
     void testSaveWhileAlreadySaving()
     {
         auto factory = makeStubFactory(QStringLiteral(""));

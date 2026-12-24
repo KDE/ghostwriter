@@ -4,7 +4,7 @@
 #include <QObject>
 #include <QScopedPointer>
 
-#include "../markdowndocument.h"
+#include "../textdocument.h"
 
 namespace ghostwriter
 {
@@ -21,10 +21,11 @@ public:
     int saveInterval() const;
     void setSaveInterval(int seconds);
 
-    void addDocument(MarkdownDocument *document);
+    void addDocument(TextDocument *document);
+    void removeDocument(Document *document);
 
 signals:
-    void saveError(const QString &description);
+    void saveError(const QString &description, TextDocument *document);
 
 public slots:
     void saveAll();

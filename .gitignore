@@ -9,6 +9,9 @@ resources_rc.py
 # Claude AI
 CLAUDE.md
 
+# Copilot AI
+AGENTS.md
+
 # general
 build/
 /build*/
