@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2026-11-29 12:30+0100\n"
+"PO-Revision-Date: 2026-12-23 23:10+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 "X-Qt-Contexts: true\n"
 
 #: src/appactions.cpp:74
@@ -407,12 +407,12 @@ msgstr "CTRL+P"
 #: src/appactions.cpp:231
 msgctxt "ghostwriter::AppActions|"
 msgid "Scroll Sync"
-msgstr ""
+msgstr "Synchronizace posunu"
 
 #: src/appactions.cpp:232
 msgctxt "ghostwriter::AppActions|"
 msgid "Keep the editor and preview scrolled to the same place"
-msgstr ""
+msgstr "Udržovat editor a náhled posunuté na stejném místě"
 
 #: src/appactions.cpp:234
 msgctxt "ghostwriter::AppActions|"
@@ -1423,12 +1423,12 @@ msgstr "Možnosti náhledů"
 #: src/settings/previewoptionsdialog.cpp:93
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Scroll sync"
-msgstr ""
+msgstr "Synchronizace posunu"
 
 #: src/settings/previewoptionsdialog.cpp:94
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Keep the editor and preview scrolled to the same place"
-msgstr ""
+msgstr "Udržovat editor a náhled posunuté na stejném místě"
 
 #: src/settings/previewoptionsdialog.cpp:104
 msgctxt "ghostwriter::PreviewOptionsDialog|"

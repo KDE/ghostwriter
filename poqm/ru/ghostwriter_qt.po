@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2026-11-29 07:49+0200\n"
+"PO-Revision-Date: 2026-12-23 07:49+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Basealt Translation Team\n"
 "Language: ru\n"
@@ -408,12 +408,12 @@ msgstr "CTRL+P"
 #: src/appactions.cpp:231
 msgctxt "ghostwriter::AppActions|"
 msgid "Scroll Sync"
-msgstr ""
+msgstr "Синхронная прокрутка"
 
 #: src/appactions.cpp:232
 msgctxt "ghostwriter::AppActions|"
 msgid "Keep the editor and preview scrolled to the same place"
-msgstr ""
+msgstr "Прокручивать редактор и предпросмотр до одного и того же места"
 
 #: src/appactions.cpp:234
 msgctxt "ghostwriter::AppActions|"
@@ -1421,12 +1421,12 @@ msgstr "Параметры предпросмотра"
 #: src/settings/previewoptionsdialog.cpp:93
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Scroll sync"
-msgstr ""
+msgstr "Синхронная прокрутка"
 
 #: src/settings/previewoptionsdialog.cpp:94
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Keep the editor and preview scrolled to the same place"
-msgstr ""
+msgstr "Прокручивать редактор и предпросмотр до одного и того же места"
 
 #: src/settings/previewoptionsdialog.cpp:104
 msgctxt "ghostwriter::PreviewOptionsDialog|"

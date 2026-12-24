@@ -409,12 +409,12 @@ msgstr "CTRL+P"
 #: src/appactions.cpp:231
 msgctxt "ghostwriter::AppActions|"
 msgid "Scroll Sync"
-msgstr ""
+msgstr "გადახვევის სინქრონიზაცია"
 
 #: src/appactions.cpp:232
 msgctxt "ghostwriter::AppActions|"
 msgid "Keep the editor and preview scrolled to the same place"
-msgstr ""
+msgstr "რედაქტორისა და მინიატურის ერთდროული გადახვევა"
 
 #: src/appactions.cpp:234
 msgctxt "ghostwriter::AppActions|"
@@ -1418,12 +1418,12 @@ msgstr "მინიატურის მორგება"
 #: src/settings/previewoptionsdialog.cpp:93
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Scroll sync"
-msgstr ""
+msgstr "გადახვევის სინქრონიზაცია"
 
 #: src/settings/previewoptionsdialog.cpp:94
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Keep the editor and preview scrolled to the same place"
-msgstr ""
+msgstr "რედაქტორისა და მინიატურის ერთდროული გადახვევა"
 
 #: src/settings/previewoptionsdialog.cpp:104
 msgctxt "ghostwriter::PreviewOptionsDialog|"
