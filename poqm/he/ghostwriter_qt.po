@@ -1,11 +1,11 @@
-# SPDX-FileCopyrightText: 2024, 2025, 2026 Yaron Shahrabani <sh.yaron@gmail.com>
+# SPDX-FileCopyrightText: 2024-2026 Yaron Shahrabani <sh.yaron@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-03-02 09:34+0200\n"
+"PO-Revision-Date: 2026-12-24 09:04+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
-"Language-Team: צוות התרגום של KDE ישראל\n"
+"Language-Team: Hebrew <kde-l10n-he@kde.org>\n"
 "Language: he\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && "
 "n % 10 == 0) ? 2 : 3));\n"
 "X-Qt-Contexts: true\n"
-"X-Generator: Lokalize 25.12.2\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: src/appactions.cpp:74
 msgctxt "ghostwriter::AppActions|"
@@ -396,12 +396,12 @@ msgstr "CTRL+P"
 #: src/appactions.cpp:231
 msgctxt "ghostwriter::AppActions|"
 msgid "Scroll Sync"
-msgstr ""
+msgstr "סנכרון גלילה"
 
 #: src/appactions.cpp:232
 msgctxt "ghostwriter::AppActions|"
 msgid "Keep the editor and preview scrolled to the same place"
-msgstr ""
+msgstr "לשמור על הגלילה של העורך והתצוגה המקדימה באותו המקום"
 
 #: src/appactions.cpp:234
 msgctxt "ghostwriter::AppActions|"
@@ -1403,12 +1403,12 @@ msgstr "אפשרויות תצוגה מקדימה"
 #: src/settings/previewoptionsdialog.cpp:93
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Scroll sync"
-msgstr ""
+msgstr "סנכרון גלילה"
 
 #: src/settings/previewoptionsdialog.cpp:94
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Keep the editor and preview scrolled to the same place"
-msgstr ""
+msgstr "לשמור על הגלילה של העורך והתצוגה המקדימה באותו המקום"
 
 #: src/settings/previewoptionsdialog.cpp:104
 msgctxt "ghostwriter::PreviewOptionsDialog|"
