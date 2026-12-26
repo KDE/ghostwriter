@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2026-11-29 11:48+0200\n"
+"PO-Revision-Date: 2026-12-25 14:17+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -411,12 +411,14 @@ msgstr "CTRL+P"
 #: src/appactions.cpp:231
 msgctxt "ghostwriter::AppActions|"
 msgid "Scroll Sync"
-msgstr ""
+msgstr "Синхронізація гортання"
 
 #: src/appactions.cpp:232
 msgctxt "ghostwriter::AppActions|"
 msgid "Keep the editor and preview scrolled to the same place"
 msgstr ""
+"Підтримувати у редакторі і попередньому перегляді синхронізацію місця "
+"редагування"
 
 #: src/appactions.cpp:234
 msgctxt "ghostwriter::AppActions|"
@@ -1427,12 +1429,14 @@ msgstr "Параметри попереднього перегляду"
 #: src/settings/previewoptionsdialog.cpp:93
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Scroll sync"
-msgstr ""
+msgstr "Синхронізація гортання"
 
 #: src/settings/previewoptionsdialog.cpp:94
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Keep the editor and preview scrolled to the same place"
 msgstr ""
+"Підтримувати у редакторі і попередньому перегляді синхронізацію місця "
+"редагування"
 
 #: src/settings/previewoptionsdialog.cpp:104
 msgctxt "ghostwriter::PreviewOptionsDialog|"
