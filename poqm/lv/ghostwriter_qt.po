@@ -1,18 +1,20 @@
 # SPDX-FileCopyrightText: 2025-2026 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"PO-Revision-Date: 2026-11-11 12:31+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: 2026-12-27 16:52+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Qt-Contexts: true\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Poedit 3.10\n"
+"X-Qt-Contexts: true\n"
 
 #: src/appactions.cpp:74
 msgctxt "ghostwriter::AppActions|"
@@ -32,7 +34,7 @@ msgstr "Notīrīt sarakstu"
 #: src/appactions.cpp:91
 msgctxt "ghostwriter::AppActions|"
 msgid "Reload from Disk..."
-msgstr "Pārlādēt no diska..."
+msgstr "Pārlādēt no diska…"
 
 #: src/appactions.cpp:92
 msgctxt "ghostwriter::AppActions|"
@@ -57,12 +59,12 @@ msgstr "SHIFT+CTRL+C"
 #: src/appactions.cpp:105
 msgctxt "ghostwriter::AppActions|"
 msgid "&Insert Image..."
-msgstr "&Ievietot attēlu..."
+msgstr "&Ievietot attēlu…"
 
 #: src/appactions.cpp:114
 msgctxt "ghostwriter::AppActions|"
 msgid "Strong"
-msgstr "Stiprs"
+msgstr "Trekns"
 
 #: src/appactions.cpp:115
 msgctxt "ghostwriter::AppActions|"
@@ -97,7 +99,7 @@ msgstr "Atkāpe"
 #: src/appactions.cpp:118
 msgctxt "ghostwriter::AppActions|"
 msgid "Tab"
-msgstr "Tabulators"
+msgstr "Tab"
 
 #: src/appactions.cpp:119
 msgctxt "ghostwriter::AppActions|"
@@ -334,7 +336,7 @@ msgid ""
 "part of CommonMark.</p>"
 msgstr ""
 "<p>Pārslēdz pašreizējā uzdevuma vienumu vai atlasīto uzdevumu vienumu "
-"pabeigtību (pabeigts vai nav pabeigts).</p><p>Šīs darbības pielietošana "
+"pabeigtību (pabeigts vai nav pabeigts).</p><p>Šīs darbības lietošana "
 "nepabeigtam uzdevuma vienumam pie tā starp iekavām pievienos „x“, piemēram:</"
 "p><p>- [x] pirmais vienums<br/></p><p>Attiecīgi, ja šis uzdevumu vienums jau "
 "ir atzīmēts kā pabeigts, tad šī darbība noņems starp iekavām esošo „x“, "
@@ -345,20 +347,18 @@ msgstr ""
 #: src/appactions.cpp:212
 msgctxt "ghostwriter::AppActions|"
 msgid "Toggle Text Direction"
-msgstr ""
+msgstr "Pārslēgt teksta virzienu"
 
 #: src/appactions.cpp:212
-#, fuzzy
-#| msgctxt "ghostwriter::AppActions|"
-#| msgid "CTRL+SHIFT+."
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+SHIFT+X"
-msgstr "CTRL+SHIFT+."
+msgstr "CTRL+SHIFT+X"
 
 #: src/appactions.cpp:213
 msgctxt "ghostwriter::AppActions|"
 msgid "Forces the text direction of the current or selected paragraphs."
 msgstr ""
+"Piespiedu kārtā iestata pašreizējās vai atlasīto rindkopu teksta virzienu."
 
 #: src/appactions.cpp:215
 msgctxt "ghostwriter::AppActions|"
@@ -367,6 +367,9 @@ msgid ""
 "between automatic detection, right-to-left and left-to-right. This only "
 "changes how the text is displayed, not the contents of the document."
 msgstr ""
+"Cikliski pārslēdz pašreizējās rindkopas vai atlasīto rindkopu teksta "
+"virzienu starp automātisku noteikšanu, no labās uz kreiso un no kreisās uz "
+"labo. Tas maina tikai teksta attēlojumu, nevis dokumenta saturu."
 
 #: src/appactions.cpp:224
 msgctxt "ghostwriter::AppActions|"
@@ -379,33 +382,24 @@ msgid "SHIFT+F11"
 msgstr "SHIFT+F11"
 
 #: src/appactions.cpp:226
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "Markdown"
 msgctxt "ghostwriter::AppActions|"
 msgid "Markdown Only"
-msgstr "Markdown"
+msgstr "Tikai „Markdown“"
 
 #: src/appactions.cpp:227
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "Markdown"
 msgctxt "ghostwriter::AppActions|"
 msgid "Markdown + HTML"
-msgstr "Markdown"
+msgstr "„Markdown“ + HTML"
 
 #: src/appactions.cpp:228
 msgctxt "ghostwriter::AppActions|"
 msgid "HTML Only"
-msgstr ""
+msgstr "Tikai HTML"
 
 #: src/appactions.cpp:229
-#, fuzzy
-#| msgctxt "ghostwriter::AppActions|"
-#| msgid "Live Preview"
 msgctxt "ghostwriter::AppActions|"
 msgid "Cycle Preview Mode"
-msgstr "Dzīvais priekšskatījums"
+msgstr "Pārslēgt priekšskatījuma režīmu"
 
 #: src/appactions.cpp:229
 msgctxt "ghostwriter::AppActions|"
@@ -415,12 +409,12 @@ msgstr "CTRL+P"
 #: src/appactions.cpp:231
 msgctxt "ghostwriter::AppActions|"
 msgid "Scroll Sync"
-msgstr ""
+msgstr "Ritināšanas sinhronizācija"
 
 #: src/appactions.cpp:232
 msgctxt "ghostwriter::AppActions|"
 msgid "Keep the editor and preview scrolled to the same place"
-msgstr ""
+msgstr "Turēt redaktoru un priekšskatījumu ritinātu vienā un tajā pašā vietā"
 
 #: src/appactions.cpp:234
 msgctxt "ghostwriter::AppActions|"
@@ -430,7 +424,7 @@ msgstr "Hemingveja režīms"
 #: src/appactions.cpp:234
 msgctxt "ghostwriter::AppActions|"
 msgid "SHIFT+Backspace"
-msgstr "SHIFT+atkāpšanās taustiņš"
+msgstr "SHIFT+Backspace"
 
 #: src/appactions.cpp:235
 msgctxt "ghostwriter::AppActions|"
@@ -454,7 +448,7 @@ msgstr "Tumšais režīms"
 #: src/appactions.cpp:241
 msgctxt "ghostwriter::AppActions|"
 msgid "Enables/disables the current theme's dark color scheme."
-msgstr "Ieslēdz/izslēdz pašreizējo tumšā režīma krāsu shēmu."
+msgstr "Ieslēdz/izslēdz pašreizējā motīva tumšo krāsu shēmu."
 
 #: src/appactions.cpp:243
 msgctxt "ghostwriter::AppActions|"
@@ -463,8 +457,9 @@ msgid ""
 "current theme does not support a dark color scheme, then this option will "
 "have no effect.</p>"
 msgstr ""
-"<p>Ieslēdz/izslēdz pašreizējo tumšā režīma krāsu shēmu.</p><p>Ja "
-"pašreizējais motīvs neatbalsta tumšo shēmu, tad šī opcija neko nemainīs.</p>"
+"<p>Ieslēdz/izslēdz pašreizējā motīva tumšo krāsu shēmu.</p><p>Ja "
+"pašreizējais motīvs neatbalsta tumšo krāsu shēmu, šai opcijai nebūs nekādas "
+"ietekmes.</p>"
 
 #: src/appactions.cpp:247
 msgctxt "ghostwriter::AppActions|"
@@ -474,7 +469,7 @@ msgstr "Rādīt sānu joslu"
 #: src/appactions.cpp:247
 msgctxt "ghostwriter::AppActions|"
 msgid "CTRL+Space"
-msgstr "CTRL+Atstarpe"
+msgstr "CTRL+Space"
 
 #: src/appactions.cpp:249
 msgctxt "ghostwriter::AppActions|"
@@ -489,7 +484,7 @@ msgstr "CTRL+J"
 #: src/appactions.cpp:250
 msgctxt "ghostwriter::AppActions|"
 msgid "Shows the document outline."
-msgstr "Rāda dokumenta struktūru"
+msgstr "Rāda dokumenta struktūru."
 
 #: src/appactions.cpp:252
 msgctxt "ghostwriter::AppActions|"
@@ -522,22 +517,22 @@ msgstr "Atgādne"
 #: src/appactions.cpp:262
 msgctxt "ghostwriter::AppActions|"
 msgid "Shows a quick reference guide for Markdown in the sidebar."
-msgstr "Parāda īsu „Markdown“ rokasgrāmatu."
+msgstr "Sānu joslā parāda īsu „Markdown“ uzziņu."
 
 #: src/appactions.cpp:269
 msgctxt "ghostwriter::AppActions|"
 msgid "Theme..."
-msgstr "Motīvs..."
+msgstr "Motīvs…"
 
 #: src/appactions.cpp:270
 msgctxt "ghostwriter::AppActions|"
 msgid "Font..."
-msgstr "Fonts..."
+msgstr "Fonts…"
 
 #: src/appactions.cpp:272
 msgctxt "ghostwriter::AppActions|"
 msgid "Preview Options..."
-msgstr "Priekšskatījuma opcijas..."
+msgstr "Priekšskatījuma opcijas…"
 
 #: src/appmain.cpp:92
 msgctxt "main|"
@@ -552,7 +547,7 @@ msgstr "„Markdown“ redaktors"
 #: src/appmain.cpp:103
 msgctxt "main|"
 msgid "FocusWriter developer, whose Qt code mentored me"
-msgstr "„FocusWriter“ izstrādātājs, kuras „Qt“ kods man palīdzēja"
+msgstr "„FocusWriter“ izstrādātājs, kura „Qt“ kods man palīdzēja"
 
 #: src/appmain.cpp:108
 msgctxt "main|"
@@ -565,13 +560,13 @@ msgid ""
 "StretchPlayer developer, whose application showed me how to make frameless "
 "windows in Qt"
 msgstr ""
-"„StretchPlayer“ izstrādātājs, kura programma man parādīja, kā „Qt“ izveidot "
+"„StretchPlayer“ izstrādātājs, kura lietotne man parādīja, kā „Qt“ izveidot "
 "logus bez apmalēm"
 
 #: src/appmain.cpp:118
 msgctxt "main|"
 msgid "UberWriter (now Apostrophe) developer, for providing inspiration"
-msgstr "„UberWriter“ (tagad „Apostrophe“) izstrādātājs, kurš sniedz iedvesmu"
+msgstr "„UberWriter“ (tagad „Apostrophe“) izstrādātājs — par sniegto iedvesmu"
 
 #: src/appmain.cpp:122
 msgctxt "main|"
@@ -606,12 +601,12 @@ msgstr "„JavaScript“ matemātikas parādīšanas dzinis"
 #, qt-format
 msgctxt "main|"
 msgid "Copyright 2014-%1 The ghostwriter team"
-msgstr "Autortiesības 2014—%1 „ghostwriter“ komanda"
+msgstr "Autortiesības 2014–%1 „ghostwriter“ komanda"
 
 #: src/appmain.cpp:157
 msgctxt "main|"
 msgid "Welcome to ghostwriter!"
-msgstr "Laipni lūgti „ghostwriter“!"
+msgstr "Laipni lūdzam „ghostwriter“!"
 
 #: src/appmain.cpp:160
 msgctxt "main|"
@@ -626,12 +621,12 @@ msgstr "Izslēdz GPU paātrinājumu."
 #: src/appmain.cpp:165
 msgctxt "main|"
 msgid "Starts in HTML preview mode."
-msgstr ""
+msgstr "Palaiž HTML priekšskatījuma režīmā."
 
 #: src/documentmanager.cpp:56
 msgctxt "ghostwriter::DocumentManager|"
 msgid "untitled"
-msgstr "nenosaukts"
+msgstr "bez nosaukuma"
 
 #: src/documentmanager.cpp:168
 msgctxt "ghostwriter::DocumentManager|"
@@ -668,20 +663,17 @@ msgstr "Neizdevās atvērt %1"
 #: src/documentmanager.cpp:377
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Permission denied."
-msgstr "Piekļuve ir liegta."
+msgstr "Atļauja liegta."
 
 #: src/documentmanager.cpp:430
-#, fuzzy
-#| msgctxt "ghostwriter::DocumentManager|"
-#| msgid "The document has been modified."
 msgctxt "ghostwriter::DocumentManager|"
 msgid "The document in memory has been modified."
-msgstr "Dokuments ir izmainīts."
+msgstr "Atmiņā esošais dokuments ir izmainīts."
 
 #: src/documentmanager.cpp:431
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Load from disk anyway?"
-msgstr ""
+msgstr "Vai tomēr ielādēt no diska?"
 
 #: src/documentmanager.cpp:464
 msgctxt "ghostwriter::DocumentManager|"
@@ -692,7 +684,7 @@ msgstr "Pārdēvēt datni"
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Failed to rename %1"
-msgstr "Neizdevās pārdēvē „%1“"
+msgstr "Neizdevās pārdēvēt „%1“"
 
 #: src/documentmanager.cpp:537
 msgctxt "ghostwriter::DocumentManager|"
@@ -702,7 +694,7 @@ msgstr "Saglabāt datni"
 #: src/documentmanager.cpp:669
 msgctxt "ghostwriter::DocumentManager|"
 msgid "The document has been modified by another program."
-msgstr "Dokumentu ir izmainījusi cita programma."
+msgstr "Dokumentu ir izmainījusi cita lietotne."
 
 #: src/documentmanager.cpp:670
 msgctxt "ghostwriter::DocumentManager|"
@@ -766,30 +758,29 @@ msgstr "Saglabājiet datni citā vietā."
 #: src/documentmanager.cpp:926
 msgctxt "ghostwriter::DocumentManager|"
 msgid "File backup failed"
-msgstr "Neizdevās izveidot datnes rezerves kopiju"
+msgstr "Neizdevās dublēt datni"
 
 #: src/documentmanager.cpp:927
 msgctxt "ghostwriter::DocumentManager|"
 msgid "Error creating backup location: %d"
-msgstr "Kļūda, veidojot rezerves kopijas vietu: %d"
+msgstr "Kļūda, veidojot dublējumu vietu: %d"
 
 #: src/documentmanager.cpp:936
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "File backup failed: Could not replace %1"
-msgstr "Datnes rezerves kopijas izveide neizdevās. Neizdodas aizvietot „%1“"
+msgstr "Datnes dublēšana neizdevās: neizdevās aizstāt „%1“"
 
 #: src/documentmanager.cpp:946
 #, qt-format
 msgctxt "ghostwriter::DocumentManager|"
 msgid "File backup failed: Could not copy %1 to %2"
-msgstr ""
-"Datnes rezerves kopijas izveide neizdevās: nevarēja nokopēt „%1“ uz „%2“"
+msgstr "Datnes dublēšana neizdevās: neizdevās nokopēt „%1“ uz „%2“"
 
 #: src/editor/markdowndocument.cpp:92 src/editor/markdowndocument.cpp:168
 msgctxt "ghostwriter::MarkdownDocument|"
 msgid "untitled"
-msgstr "nenosaukts"
+msgstr "bez nosaukuma"
 
 #: src/editor/markdowneditor.cpp:1040
 msgctxt "ghostwriter::MarkdownEditor|"
@@ -878,7 +869,7 @@ msgstr "eksportē uz „%1“"
 #: src/export/exportdialog.cpp:201
 msgctxt "ghostwriter::ExportDialog|"
 msgid "Export failed."
-msgstr "Eksportēšanas neizdevās."
+msgstr "Eksportēšana neizdevās."
 
 #: src/export/exporter.cpp:78
 msgctxt "QObject|"
@@ -918,7 +909,7 @@ msgstr "Meklēt iepriekšējo"
 #: src/findreplace.cpp:123
 msgctxt "ghostwriter::FindReplace|"
 msgid "Find Next"
-msgstr "Meklet nākamo"
+msgstr "Meklēt nākamo"
 
 #: src/findreplace.cpp:124
 msgctxt "ghostwriter::FindReplace|"
@@ -928,12 +919,12 @@ msgstr "Meklēt nākamo"
 #: src/findreplace.cpp:129
 msgctxt "ghostwriter::FindReplace|"
 msgid "Replace"
-msgstr "Aizvietot"
+msgstr "Aizstāt"
 
 #: src/findreplace.cpp:133
 msgctxt "ghostwriter::FindReplace|"
 msgid "Replace All"
-msgstr "Aizvietot visus"
+msgstr "Aizstāt visus"
 
 #: src/findreplace.cpp:146 src/findreplace.cpp:147
 msgctxt "ghostwriter::FindReplace|"
@@ -948,15 +939,15 @@ msgstr "Meklēt:"
 #: src/findreplace.cpp:167
 msgctxt "ghostwriter::FindReplace|"
 msgid "Replace with:"
-msgstr "Aizvietot ar:"
+msgstr "Aizstāt ar:"
 
 #: src/findreplace.cpp:441
 msgctxt "ghostwriter::FindReplace|"
 msgid "%Ln replacement(s)"
 msgid_plural "%Ln replacement(s)"
-msgstr[0] "%Ln aizvietojums"
-msgstr[1] "%Ln aizvietojumi"
-msgstr[2] "%Ln aizvietojumu"
+msgstr[0] "%Ln aizstājums"
+msgstr[1] "%Ln aizstājumi"
+msgstr[2] "%Ln aizstājumu"
 
 #: src/findreplace.cpp:491
 msgctxt "ghostwriter::FindReplace|"
@@ -972,7 +963,7 @@ msgstr "Nekas nav atrasts"
 #, qt-format
 msgctxt "ghostwriter::FindReplace|"
 msgid "%1 matches"
-msgstr "%1 atbilstība"
+msgstr "Atbilstības: %1"
 
 #: src/mainwindow.cpp:112
 #, qt-format
@@ -991,17 +982,14 @@ msgid "&Edit"
 msgstr "&Rediģēt"
 
 #: src/mainwindow.cpp:1164
-#, fuzzy
-#| msgctxt "ghostwriter::ExportDialog|"
-#| msgid "File Format"
 msgctxt "ghostwriter::MainWindow|"
 msgid "&Format"
-msgstr "Datnes formāts"
+msgstr "&Formāts"
 
 #: src/mainwindow.cpp:1192
 msgctxt "ghostwriter::MainWindow|"
 msgid "&View"
-msgstr "&Skatīt"
+msgstr "&Skats"
 
 #: src/mainwindow.cpp:1214
 msgctxt "ghostwriter::MainWindow|"
@@ -1151,7 +1139,7 @@ msgstr "Kļūda, ielādējot „resources/preview.html“"
 #: src/settings/localedialog.cpp:36
 msgctxt "ghostwriter::LocaleDialog|"
 msgid "Set Application Language"
-msgstr "Iestatīt programmas valodu"
+msgstr "Iestatīt lietotnes valodu"
 
 #: src/settings/localedialog.cpp:56
 msgctxt "ghostwriter::LocaleDialog|"
@@ -1161,7 +1149,7 @@ msgstr "Tulkojumi nav pieejami!"
 #: src/settings/localedialog.cpp:57
 msgctxt "ghostwriter::LocaleDialog|"
 msgid "Please reinstall this application for more language options."
-msgstr "Pārinstalējiet programmu, ja vēlaties plašākas valodu opcijas."
+msgstr "Pārinstalējiet lietotni, ja vēlaties plašākas valodu opcijas."
 
 #: src/settings/localedialog.cpp:131
 msgctxt "ghostwriter::LocaleDialog|"
@@ -1176,7 +1164,7 @@ msgstr "Tulkojumu ielādēt neizdevās."
 #: src/settings/localedialog.cpp:138
 msgctxt "ghostwriter::LocaleDialog|"
 msgid "Please restart the application for changes to take effect."
-msgstr "Lai izmaiņas stātos spēkā, pārstartējiet programmu."
+msgstr "Lai izmaiņas stātos spēkā, pārstartējiet lietotni."
 
 #: src/settings/preferencesdialog.cpp:74
 msgctxt "ghostwriter::PreferencesDialog|"
@@ -1201,7 +1189,7 @@ msgstr "Kvadrātains"
 #: src/settings/preferencesdialog.cpp:204
 msgctxt "ghostwriter::PreferencesDialogPrivate|"
 msgid "Select Backup Directory"
-msgstr "Norādīt mapi rezerves kopijām"
+msgstr "Atlasīt dublējumu mapi"
 
 #: src/settings/preferencesdialog.cpp:235
 msgctxt "ghostwriter::PreferencesDialog|"
@@ -1272,7 +1260,7 @@ msgstr "Iestatījumi"
 #: src/settings/preferencesdialog.ui:24
 msgctxt "PreferencesDialog|"
 msgid "General"
-msgstr "Pamata"
+msgstr "Vispārīgi"
 
 #: src/settings/preferencesdialog.ui:30
 msgctxt "PreferencesDialog|"
@@ -1312,12 +1300,12 @@ msgstr "&Automātiska saglabāšana"
 #: src/settings/preferencesdialog.ui:103
 msgctxt "PreferencesDialog|"
 msgid "&Backup file on save"
-msgstr "Saglabājot izveidot &rezerves kopiju"
+msgstr "Saglabājot &dublēt datni"
 
 #: src/settings/preferencesdialog.ui:110
 msgctxt "PreferencesDialog|"
 msgid "&View untitled drafts…"
-msgstr "&Skatīt nenosauktus uzmetumus…"
+msgstr "&Skatīt uzmetumus bez nosaukuma…"
 
 #: src/settings/preferencesdialog.ui:117
 msgctxt "PreferencesDialog|"
@@ -1327,7 +1315,7 @@ msgstr "&"
 #: src/settings/preferencesdialog.ui:124
 msgctxt "PreferencesDialog|"
 msgid "&Select Backup Folder Location…"
-msgstr "&Norādīt mapi rezerves kopijām…"
+msgstr "&Norādīt dublējumu mapi…"
 
 #: src/settings/preferencesdialog.ui:147
 msgctxt "PreferencesDialog|"
@@ -1342,7 +1330,7 @@ msgstr "&Atcerēties nesenās datnes"
 #: src/settings/preferencesdialog.ui:160
 msgctxt "PreferencesDialog|"
 msgid "&Open last file on startup"
-msgstr "&Ieslēdzoties atvērt pēdējo datni"
+msgstr "&Palaižot atvērt pēdējo datni"
 
 #: src/settings/preferencesdialog.ui:183
 msgctxt "PreferencesDialog|"
@@ -1367,7 +1355,7 @@ msgstr "Tabulācija"
 #: src/settings/preferencesdialog.ui:225
 msgctxt "PreferencesDialog|"
 msgid "&Insert spaces for tabs"
-msgstr "&Pēc tabulatora ievietot atstarpes"
+msgstr "&Tabulatoru vietā ievietot atstarpes"
 
 #: src/settings/preferencesdialog.ui:234
 msgctxt "PreferencesDialog|"
@@ -1412,7 +1400,7 @@ msgstr "Rakstīšana"
 #: src/settings/preferencesdialog.ui:363
 msgctxt "PreferencesDialog|"
 msgid "C&ycle bullet point markers"
-msgstr "&Cikliski parādīt aizzīmju marķierus"
+msgstr "&Cikliski mainīt aizzīmju marķierus"
 
 #: src/settings/preferencesdialog.ui:370
 msgctxt "PreferencesDialog|"
@@ -1432,12 +1420,12 @@ msgstr "Priekšskatījuma opcijas"
 #: src/settings/previewoptionsdialog.cpp:93
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Scroll sync"
-msgstr ""
+msgstr "Ritināšanas sinhronizācija"
 
 #: src/settings/previewoptionsdialog.cpp:94
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Keep the editor and preview scrolled to the same place"
-msgstr ""
+msgstr "Turēt redaktoru un priekšskatījumu ritinātu vienā un tajā pašā vietā"
 
 #: src/settings/previewoptionsdialog.cpp:104
 msgctxt "ghostwriter::PreviewOptionsDialog|"
@@ -1448,7 +1436,7 @@ msgstr "„Markdown“ veids"
 #: src/settings/previewoptionsdialog.cpp:138
 msgctxt "ghostwriter::PreviewOptionsDialog|"
 msgid "Choose..."
-msgstr "Izvēlēties..."
+msgstr "Izvēlēties…"
 
 #: src/settings/previewoptionsdialog.cpp:130
 msgctxt "ghostwriter::PreviewOptionsDialog|"
@@ -1499,7 +1487,7 @@ msgstr "Rādīt tikai vienplatuma fontus"
 #: src/spelling/spellcheckdecorator.cpp:244
 msgctxt "ghostwriter::SpellCheckDecorator|"
 msgid "Check spelling..."
-msgstr "Pārbaudīt pareizrakstību..."
+msgstr "Pārbaudīt pareizrakstību…"
 
 #: src/spelling/spellcheckdecorator.cpp:272
 msgctxt "ghostwriter::SpellCheckDecorator|"
@@ -1646,7 +1634,7 @@ msgstr "Coleman-Liau lasīšanas indekss (CLI)"
 #: src/statistics/documentstatisticswidget.cpp:149
 msgctxt "ghostwriter::DocumentStatisticsWidget|"
 msgid "Kindergarten"
-msgstr "Bērnudārza"
+msgstr "Bērnudārzs"
 
 #: src/statistics/documentstatisticswidget.cpp:152
 msgctxt "ghostwriter::DocumentStatisticsWidget|"
@@ -1792,7 +1780,7 @@ msgstr "Fons"
 #: src/theme/themeeditordialog.cpp:174
 msgctxt "ghostwriter::ThemeEditorDialog|"
 msgid "Selection"
-msgstr "Atlasīšana"
+msgstr "Atlase"
 
 #: src/theme/themeeditordialog.cpp:175
 msgctxt "ghostwriter::ThemeEditorDialog|"
@@ -1843,7 +1831,7 @@ msgstr "Motīvu saglabāt neizdodas."
 #, qt-format
 msgctxt "ghostwriter::ThemeRepository|"
 msgid "The specified theme does not exist in the file system: %1"
-msgstr "Norādītā tēma datņu sistēmā nepastāv: %1"
+msgstr "Norādītais motīvs datņu sistēmā nepastāv: %1"
 
 #: src/theme/themerepository.cpp:146
 #, qt-format
@@ -1869,7 +1857,7 @@ msgid ""
 "The specified theme is not available.  Try restarting the application.  If "
 "problem persists, please file a bug report."
 msgstr ""
-"Norādītais motīvs nav pieejams. Mēģiniet pārstartēt programmu. Ja problēma "
+"Norādītais motīvs nav pieejams. Mēģiniet pārstartēt lietotni. Ja problēma "
 "saglabājas, lūdzu, ziņojiet par kļūdu."
 
 #: src/theme/themerepository.cpp:208
@@ -1897,7 +1885,7 @@ msgstr "„%1“ motīvs jau pastāv. Izdomājiet citu nosaukumu."
 #: src/theme/themerepository.cpp:244
 msgctxt "ghostwriter::ThemeRepository|"
 msgid "Failed to rename theme.  Please check file permissions."
-msgstr "Motīvu pārdēvē neizdevās. Pārbaudiet datnes atļaujas."
+msgstr "Motīvu pārdēvēt neizdevās. Pārbaudiet datnes atļaujas."
 
 #: src/theme/themerepository.cpp:282
 msgctxt "ghostwriter::ThemeRepository|"
@@ -1905,19 +1893,19 @@ msgid ""
 "Theme could not be saved to disk.  Please check file permissions or try "
 "renaming the theme."
 msgstr ""
-"Motīvu neizdevās saglabāt. Pārbaudīt datnes atļaujas vai mēģiniet datni "
-"pārdēvēt."
+"Motīvu neizdevās saglabāt diskā. Pārbaudiet datnes atļaujas vai mēģiniet "
+"motīvu pārdēvēt."
 
 #: src/theme/themerepository.cpp:312
 msgctxt "ghostwriter::ThemeRepository|"
 msgid "Untitled 1"
-msgstr "Nenosaukts 1"
+msgstr "Bez nosaukuma 1"
 
 #: src/theme/themerepository.cpp:322
 #, qt-format
 msgctxt "ghostwriter::ThemeRepository|"
 msgid "Untitled %1"
-msgstr "Nenosaukts %1"
+msgstr "Bez nosaukuma %1"
 
 #: src/theme/themeselectiondialog.cpp:91
 msgctxt "ghostwriter::ThemeSelectionDialog|"
@@ -1932,7 +1920,7 @@ msgstr "Priekšskatījums tumšajā režīmā"
 #: src/theme/themeselectiondialog.cpp:138
 msgctxt "ghostwriter::ThemeSelectionDialog|"
 msgid "Edit..."
-msgstr "Rediģēt..."
+msgstr "Rediģēt…"
 
 #: src/theme/themeselectiondialog.cpp:375
 msgctxt "ghostwriter::ThemeSelectionDialog|"
