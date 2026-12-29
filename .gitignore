@@ -39,8 +39,6 @@ CMakeLists.txt.user*
 /compile_commands.json
 /cmake-build*
 .vscode/
-.flatpak/
-.flatpak-builder/
 /_build/
 
 # Qt-es
@@ -69,7 +67,5 @@ Makefile*
 
 *.qm
 
-# Mac finder stub
-.DS_Store
-
-
+# Packaged application
+/dist/

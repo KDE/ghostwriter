@@ -9,6 +9,7 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QMenu>
+#include <QPointer>
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QSettings>
@@ -73,7 +74,7 @@ public:
     QStringList searchHistory;
     int searchHistoryIndex;
 
-    QWidget *prevFocusWidget;
+    QPointer<QWidget> prevFocusWidget;
 
 };
 
@@ -431,10 +432,16 @@ void FindReplace::replaceAll()
 
     int count = 0;
 
+    // Group the replacements so that they can be undone in a single step.
+    QTextCursor editCursor(d->editor->document());
+    editCursor.beginEditBlock();
+
     while (d->findMatch(cursor, false)) {
         cursor.insertText(d->replaceField->text());
         count++;
     }
+
+    editCursor.endEditBlock();
 
     //~ singular %Ln replacement
     //~ plural %Ln replacements
@@ -471,6 +478,18 @@ bool FindReplacePrivate::findMatch(QTextCursor& cursor, bool wrap, bool backward
         }
         else {
             cursor = this->editor->document()->find(expr, cursor, findFlags);
+
+            // Skip empty matches (i.e., for the expression "a*"), since there is
+            // nothing to select, and since searching forward from an empty match
+            // would find the same match again, forever.
+            while (!cursor.isNull() && !cursor.hasSelection()) {
+                if (!backwards && !cursor.movePosition(QTextCursor::NextCharacter)) {
+                    cursor = QTextCursor();
+                    break;
+                }
+
+                cursor = this->editor->document()->find(expr, cursor, findFlags);
+            }
         }
 
         if (!cursor.isNull()) {
@@ -599,7 +618,10 @@ void FindReplacePrivate::closeFindReplace()
     }
 
     q->setVisible(false);
-    q->focusWidget()->clearFocus();
+
+    if (nullptr != q->focusWidget()) {
+        q->focusWidget()->clearFocus();
+    }
 
     if (nullptr != this->prevFocusWidget) {
         this->prevFocusWidget->setFocus();

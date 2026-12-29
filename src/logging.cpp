@@ -19,6 +19,7 @@ void logMessage(QtMsgType type, const QMessageLogContext &context, const QString
 
 {
     FILE *dest = stdout;
+    QByteArray shortFilePath; // Must outlive shortContext, which refers to it.
     QMessageLogContext shortContext(context.file, context.line, context.function, context.category);
 
     if ((QtFatalMsg == type) || (QtCriticalMsg == type) || (QtWarningMsg == type)) {
@@ -44,7 +45,8 @@ void logMessage(QtMsgType type, const QMessageLogContext &context, const QString
             filePath = filePath.right(filePath.length() - (srcDirIndex + offset));
         }
 
-        shortContext.file = filePath.toUtf8().data();
+        shortFilePath = filePath.toUtf8();
+        shortContext.file = shortFilePath.constData();
     }
 
     QTextStream stream(dest);

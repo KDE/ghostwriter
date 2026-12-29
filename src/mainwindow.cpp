@@ -156,16 +156,11 @@ MainWindow::MainWindow(StartupOptions options, QWidget *parent)
     toggleHideMenuBarInFullScreen(appSettings->hideMenuBarInFullScreenEnabled());
     menuBarMenuActivated = false;
 
-    // Need this call for GTK / Gnome 42 segmentation fault workaround.
-    qApp->processEvents();
-
     show();
 
     // Apply the theme only after show() is called on all the widgets,
-    // since the Outline scrollbars can end up transparent in Windows if
-    // the theme is applied before show().  We cannot call show() and
-    // then apply the theme in the constructor due to a bug with
-    // Wayland + GTK that causes a segmentation fault.
+    // since the Outline scrollbars can end up transparent if the
+    // theme is applied before show().
     //
     applyTheme();
     adjustEditor();
@@ -774,7 +769,7 @@ void MainWindow::setupActions()
 
             if (action->data().isValid()) {
                 // Use the action's data for access to the actual file
-                // path, since KDE Plasma will add a keyboard
+                // path, since KDE Frameworks will add a keyboard
                 // accelerator to the action's text by inserting an
                 // ampersand (&) into it.
                 //
@@ -1569,10 +1564,10 @@ void MainWindow::applyTheme()
 
     const bool isDark = appSettings->darkModeEnabled() || (colorScheme.background.lightness() < 128);
 
-    // Update Qt color scheme hint for cross-platform OS / window decoration integration (Qt 6.5+)
+    // Update Qt color scheme hint so that the title bar matches the theme (Qt 6.5+)
     qApp->styleHints()->setColorScheme(isDark ? Qt::ColorScheme::Dark : Qt::ColorScheme::Light);
 
-    // Update KDE Plasma / KWin server-side window decoration scheme (title bar)
+    // Update the color scheme used by the KDE dialogs
 #if KCOLORSCHEME_VERSION >= QT_VERSION_CHECK(6, 6, 0)
     auto kcsManager = KColorSchemeManager::instance();
 #else

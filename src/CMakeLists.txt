@@ -7,7 +7,8 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
 set(UI_FILES settings/preferencesdialog.ui)
 
-add_executable(ghostwriter ../resources.qrc ../icons.qrc ${UI_FILES})
+enable_language(RC)
+add_executable(ghostwriter ../resources.qrc ../icons.qrc ../resources/windows/ghostwriter.rc ${UI_FILES})
 
 target_compile_definitions(ghostwriter PRIVATE APPVERSION="${RELEASE_SERVICE_VERSION}")
 
@@ -107,17 +108,10 @@ find_package(
 )
 
 # For whatever reason, MSVC has issues statically linking with cmark-gfm.
-if (MSVC)
-    set(CMARK_LIBS
-        libcmark-gfm
-        libcmark-gfm-extensions
-    )
-else()
-    set(CMARK_LIBS
-        libcmark-gfm_static
-        libcmark-gfm-extensions_static
-    )
-endif()
+set(CMARK_LIBS
+    libcmark-gfm
+    libcmark-gfm-extensions
+)
 
 target_link_libraries(ghostwriter PRIVATE
     Qt::Concurrent
@@ -140,8 +134,4 @@ target_link_libraries(ghostwriter PRIVATE
 
 set_target_properties(ghostwriter PROPERTIES
     WIN32_EXECUTABLE ON
-    MACOSX_BUNDLE ON
 )
-
-ecm_add_app_icon(ghostwriter ICONS ${ICON_FILES})
-

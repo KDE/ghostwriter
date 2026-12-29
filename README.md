@@ -1,6 +1,6 @@
 # <img src="./resources/icons/sc-apps-ghostwriter.svg" align="left" width="32" style="padding-right:5px"> ghostwriter
 
-*ghostwriter* is a Windows and Linux text editor for Markdown, which is a plain text markup format created by John Gruber. For more information about Markdown, please visit John Gruber’s website at <http://www.daringfireball.net>.  *ghostwriter* provides a relaxing, distraction-free writing environment, whether your masterpiece be that next blog post, your school paper, or your NaNoWriMo novel.  For a tour of its features, please visit the [*ghostwriter* project site](https://ghostwriter.kde.org).
+*ghostwriter* is a Windows text editor for Markdown, which is a plain text markup format created by John Gruber. For more information about Markdown, please visit John Gruber’s website at <http://www.daringfireball.net>.  *ghostwriter* provides a relaxing, distraction-free writing environment, whether your masterpiece be that next blog post, your school paper, or your NaNoWriMo novel.  For a tour of its features, please visit the [*ghostwriter* project site](https://ghostwriter.kde.org).
 
 ## Screenshots
 
@@ -12,103 +12,33 @@ A quick reference guide is available [here](https://ghostwriter.kde.org/document
 
 ## Installation
 
-### Windows
+*ghostwriter* runs on 64-bit Windows 10 (version 1809 or later) and Windows 11.  Other operating systems are not supported by this version of the source code.
 
-Portable binaries for Windows are available as tagged releases on the [GitHub Releases page](https://github.com/KDE/ghostwriter/releases). Currently, there are no official CI builds available.
-
-### Linux
-
-Versions of *ghostwriter* 2.2.0 and above are provided with KDE Gears releases and should be available with your Linux distribution.  For example, on Ubuntu, you can enter the following commands from your terminal:
-
-    $ sudo apt update
-    $ sudo apt install ghostwriter
-
-On Fedora, enter the following commands instead:
-
-    $ sudo dnf install ghostwriter
-
-You may also find packages on the author's personal repository locations version 2.1.6 in case your GNU/Linux distribution is behind.  If you are running Ubuntu or one of its derivatives (Linux Mint, Xubuntu, etc.), open a terminal, and enter the following commands:
-
-    $ sudo add-apt-repository ppa:wereturtle/ppa
-    $ sudo apt update
-    $ sudo apt install ghostwriter
-
-Fedora users can install older version of *ghostwriter* from [Copr](https://copr.fedorainfracloud.org/) by opening a terminal and entering the following commands:
-
-    $ sudo dnf copr enable wereturtle/stable
-    $ sudo dnf install ghostwriter
-
-Finally, you may follow the build instructions below to install on Linux with the latest source code.
-
-### MacOS
-
-An installer is planned in the future and will be hosted at the [KDE binary factory](https://binary-factory.kde.org/), along with a nightly build.  If you have any expertise to offer, please consider helping with a [Craft configuration](https://community.kde.org/Craft).
+Build the application from source as described below.
 
 ## Build
 
-If you wish to build from the source code, you will need Qt 6, available from <http://www.qt.io/> if you are on Windows, or in your Linux distribution's repository. If you are on MacOS you will need the latest Qt 6 from brew.
+You will need the following:
 
-This documentation assumes you already have the source code unzipped in a folder.
+* Visual Studio with the "Desktop development with C++" workload.  MinGW is not supported, since Qt WebEngine is not available for it.
+* CMake 3.16 or later, and Ninja
+* Qt 6.5 or later, including Qt SVG, Qt WebChannel, and Qt WebEngine
+* Extra CMake Modules and KDE Frameworks 6 (ColorScheme, ConfigWidgets, CoreAddons, Sonnet, SyntaxHighlighting, WidgetsAddons, and XmlGui)
 
-### Windows
+The simplest way to get Qt and KDE Frameworks is with [KDE Craft](https://community.kde.org/Craft), which provides prebuilt packages of both.
 
-Building on Windows requires Visual Studio.  General instructions for building KDE applications in Windows are available [here](https://community.kde.org/Get_Involved/development/Windows).
+Open the *x64 Native Tools Command Prompt for VS*, and enter the following commands, where `C:\CraftRoot` is the location of your Qt and KDE Frameworks installation:
 
-**IMPORTANT**: If compiling against Qt 6, note that having OpenGL components (in this case, QWebEngineView) will force the entire window to be rendered in OpenGL.  This triggers a bug in Windows in full screen mode where menus can no longer be displayed, such as the menu bar menus or popup menus.
+    > cd <your_ghostwriter_folder_location>
+    > cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=C:/CraftRoot -DCMAKE_INSTALL_PREFIX=C:/ghostwriter
+    > cmake --build build
+    > cmake --install build
 
-This issue was not present in Qt 5, since ANGLE was available to bypass the default OpenGL implementation and use DirectX.  With ANGLE having been removed from Qt 6 and the documented solutions not entirely working, you will have to use software rendering instead if you wish to work in full screen mode.  Please see the section below for command line arguments that will disable GPU acceleration.
+To run the application, the `bin` folder of your Qt and KDE Frameworks installation must be in your `PATH`.  See the [unit test documentation](autotest/README.md) for how to build and run the tests.
 
-Obviously, the best option is to continue using Qt 5 on Windows for as long as possible.
+### Known issue in full screen mode
 
-### Linux
-
-Before proceeding, ensure that you have the necessary packages installed for Qt 6 and KDE Frameworks.
-
-For Debian or Ubuntu distributions:
-
-    $ sudo apt install g++ qtbase5-dev libqt5svg5-dev qtmultimedia5-dev qtwebengine5-dev libqt5concurrent5 qttools5-dev-tools qttools5-dev libkf5coreaddons-dev libkf5xmlgui-dev libkf5configwidgets-dev libkf5sonnet-dev libkf5doctools5 libkf5doctools-dev cmake extra-cmake-modules
-
-For Fedora:
-
-    $ sudo dnf install qt-devel qt5-qtbase-devel qt5-qtsvg-devel qt5-qtmultimedia-devel qt5-qtwebengine-devel qt5-linguist kf5-kcoreaddons-devel kf5-kwidgetsaddons-devel kf5-kconfigwidgets-devel kf5-kxmlgui-devel kf5-sonnet-devel kf5-kdoctools kf5-kdoctools-devel cmake extra-cmake-modules
-
-For other Linux flavors, the list will be similar; `cmake` will tell you if you are missing anything.
-
-Next, open a terminal window, and enter the following commands:
-
-    $ cd <your_ghostwriter_folder_location>
-    $ mkdir build
-    $ cd build
-    $ cmake ..
-    $ make
-    # make install
-
-### MacOS
-
-Please consult the [KDE development guide](https://community.kde.org/Get_Involved/development/Mac) on how to build KDE applications for MacOS in general.
-
-### FreeBSD
-
-Prerequisites
-
-* Git (`git` or `git-lite`)
-
-Install the dependencies
-
-    sudo pkg install cmake ninja kf6-extra-cmake-modules kf6-kconfigwidgets kf6-kcoreaddons kf6-kdoctools kf6-kwidgetsaddons kf6-kxmlgui kf6-sonnet qt6-base qt6-svg qt6-tools qt6-webengine
-
-Get the sources
-
-    git clone https://invent.kde.org/office/ghostwriter
-
-Build
-
-    $ cd ghostwriter
-    $ mkdir build
-    $ cd build
-    $ cmake ..
-    $ make
-    $ sudo make install
+Qt WebEngine may cause the entire window to be rendered with OpenGL.  This can trigger a bug in Windows in full screen mode where menus are no longer displayed.  If this affects you, disable GPU acceleration as described below.
 
 ## Command Line Usage
 
@@ -126,7 +56,7 @@ Use `--reading-mode` to start directly in HTML preview mode:
 
     $ ghostwriter --reading-mode myfile.md
 
-A scenario where you may consider using software rendering would be if compiling against Qt 6 on Windows, and running the application in full screen mode.  See the documented bug under the Windows build instructions above for further details.  Note that the application may inconsistently launch on Windows with GPU acceleration disabled, and it may take several attempts before you can start it successfully.
+A scenario where you may consider using software rendering would be if running the application in full screen mode on Windows.  See the known issue in the build instructions above for further details.  Note that the application may inconsistently launch on Windows with GPU acceleration disabled, and it may take several attempts before you can start it successfully.
 
 ## Additional Markdown Processors
 

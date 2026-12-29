@@ -167,6 +167,7 @@ public:
     bool insertPairedCharacters(const QChar firstChar);
     bool handleEndPairCharacterTyped(const QChar ch);
     bool handleWhitespaceInEmptyMatch(const QChar whitespace);
+    QString imageLink(const QString &imagePath) const;
     QString priorIndentation();
     QString priorMarkdownBlockItemStart(
         const QRegularExpression &itemRegex,
@@ -960,7 +961,6 @@ void MarkdownEditor::dropEvent(QDropEvent *e)
 
         QUrl url = e->mimeData()->urls().first();
         QString path = url.toLocalFile();
-        bool isRelativePath = false;
 
         QFileInfo fileInfo(path);
         QString fileExtension = fileInfo.suffix().toLower();
@@ -980,20 +980,7 @@ void MarkdownEditor::dropEvent(QDropEvent *e)
             (fileExtension == "tiff") ||
             (fileExtension == "svg")
         ) {
-            if (!d->textDocument->isNew()) {
-                QFileInfo docInfo(d->textDocument->filePath());
-
-                if (docInfo.exists()) {
-                    path = docInfo.dir().relativeFilePath(path);
-                    isRelativePath = true;
-                }
-            }
-
-            if (!isRelativePath) {
-                path = url.toString();
-            }
-
-            dropCursor.insertText(QString("![](%1)").arg(path));
+            dropCursor.insertText(d->imageLink(path));
 
             // We have to call the super class so that clean up occurs,
             // otherwise the editor's cursor will freeze.  We also have to use
@@ -1055,26 +1042,8 @@ void MarkdownEditor::insertFromMimeData(const QMimeData *source)
                 return;
             }
 
-            QFileInfo imgInfo(imagePath);
-            bool isRelativePath = false;
-
-            if (imgInfo.exists()) {
-                if (!d->textDocument->isNew()) {
-                    QFileInfo docInfo(d->textDocument->filePath());
-
-                    if (docInfo.exists()) {
-                        imagePath = docInfo.dir().relativeFilePath(imagePath);
-                        isRelativePath = true;
-                    }
-                }
-            }
-
-            if (!isRelativePath) {
-                imagePath = QString("file://") + imagePath;
-            }
-
             QTextCursor cursor = (this->textCursor());
-            cursor.insertText(QString("![](%1)").arg(imagePath));
+            cursor.insertText(d->imageLink(imagePath));
         }
     } else {
         QPlainTextEdit::insertFromMimeData(source);
@@ -1117,22 +1086,6 @@ void MarkdownEditor::keyPressEvent(QKeyEvent *e)
         break;
     case Qt::Key_Backspace:
         if (!d->hemingwayModeEnabled) {
-#if defined(Q_OS_MAC)
-            if (e->modifiers() == Qt::ControlModifier) {
-                QTextCursor cursor = this->textCursor();
-                if (cursor.hasSelection()) {
-                    cursor.removeSelectedText();
-                } else {
-                    cursor.movePosition(QTextCursor::StartOfLine, QTextCursor::KeepAnchor);
-                    if (cursor.hasSelection()) {
-                        cursor.removeSelectedText();
-                    } else {
-                        cursor.deletePreviousChar();
-                    }
-                }
-                return;
-            }
-#endif
             if (!d->handleBackspaceKey()) {
                 QPlainTextEdit::keyPressEvent(e);
             }
@@ -1723,26 +1676,8 @@ void MarkdownEditor::insertImage()
         );
 
     if (!imagePath.isNull() && !imagePath.isEmpty()) {
-        QFileInfo imgInfo(imagePath);
-        bool isRelativePath = false;
-
-        if (imgInfo.exists()) {
-            if (!document->isNew()) {
-                QFileInfo docInfo(document->filePath());
-
-                if (docInfo.exists()) {
-                    imagePath = docInfo.dir().relativeFilePath(imagePath);
-                    isRelativePath = true;
-                }
-            }
-        }
-
-        if (!isRelativePath) {
-            imagePath = QString("file://") + imagePath;
-        }
-
         QTextCursor cursor = this->textCursor();
-        cursor.insertText(QString("![](%1)").arg(imagePath));
+        cursor.insertText(d->imageLink(imagePath));
     }
 }
 
@@ -2381,7 +2316,7 @@ bool MarkdownEditorPrivate::insertPairedCharacters(const QChar firstChar)
             // most likely the user is either manually adding a pair of
             // characters around some text,
             // or there's no need for a closing character at all.
-            if (!cursor.atBlockEnd() && !cursor.block().text()[blockPos + 1].isSpace()) {
+            if (!cursor.atBlockEnd() && !cursor.block().text().at(cursor.positionInBlock()).isSpace()) {
                 doMatch = false;
             }
 
@@ -2462,6 +2397,39 @@ bool MarkdownEditorPrivate::handleWhitespaceInEmptyMatch(const QChar whitespace)
     }
 
     return false;
+}
+
+// Returns the Markdown for displaying the image at the given local path.
+QString MarkdownEditorPrivate::imageLink(const QString &imagePath) const
+{
+    QString destination;
+
+    // Use a path relative to the document, if possible.
+    if (!textDocument->isNew()) {
+        QFileInfo docInfo(textDocument->filePath());
+
+        if (docInfo.exists()) {
+            destination = docInfo.dir().relativeFilePath(imagePath);
+        }
+    }
+
+    // Note: The path is still absolute if the image is located on a different
+    // drive than the document on Windows.
+    if (destination.isEmpty() || QDir::isAbsolutePath(destination)) {
+        destination = QUrl::fromLocalFile(imagePath).toString(QUrl::FullyEncoded);
+    }
+
+    // Link destinations having spaces or parentheses must be enclosed in angle
+    // brackets.
+    static const QRegularExpression specialCharRegex("[\\s()<>]");
+
+    if (destination.contains(specialCharRegex)) {
+        destination.replace('<', "\\<");
+        destination.replace('>', "\\>");
+        destination = '<' + destination + '>';
+    }
+
+    return QString("![](%1)").arg(destination);
 }
 
 QString MarkdownEditorPrivate::priorIndentation()

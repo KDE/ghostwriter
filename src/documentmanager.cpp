@@ -75,6 +75,24 @@ public:
     bool saveInProgress;
 
     /*
+    * Set to true if the last save operation failed, in which case the
+    * changes only exist in memory.
+    */
+    bool saveFailed;
+
+    /*
+    * Set to true while the user is being shown a save error, so that auto-save
+    * does not stack up further error messages.
+    */
+    bool saveErrorVisible;
+
+    /*
+    * Path of the draft file to delete once the document has been successfully
+    * saved to its new location.
+    */
+    QString obsoleteDraftPath;
+
+    /*
     * This timer's timeout signal is connected to the autoSaveFile() slot,
     * which saves the document if it can be saved and has been modified.
     */
@@ -117,6 +135,15 @@ public:
     * operation can proceed.
     */
     bool checkSaveChanges();
+
+    /*
+    * Returns the given cursor position, limited to the end of the document in
+    * case the text has since become shorter.
+    */
+    int boundedPosition(int position) const
+    {
+        return qBound(0, position, document->characterCount() - 1);
+    }
 
     /*
     * Checks if file on the disk is read only.  This method will return
@@ -181,7 +208,10 @@ DocumentManager::DocumentManager
     d->editor = editor;
     d->fileHistoryEnabled = true;
     d->createBackupOnSave = true;
+    d->restoreSessionEnabled = false;
     d->saveInProgress = false;
+    d->saveFailed = false;
+    d->saveErrorVisible = false;
     d->autoSaveEnabled = false;
     d->documentModifiedNotifVisible = false;
 
@@ -208,14 +238,34 @@ DocumentManager::DocumentManager
         if (!d->fileWatcher->files().contains(d->writer->fileName())) {
             d->fileWatcher->addPath(d->writer->fileName());
         }
+
+        // The document is now safely stored in its new location, so the draft
+        // is no longer needed.
+        if (!d->obsoleteDraftPath.isEmpty()) {
+            if (d->obsoleteDraftPath != d->writer->fileName()) {
+                QFile::remove(d->obsoleteDraftPath);
+                QFile::remove(d->obsoleteDraftPath + ".backup");
+            }
+
+            d->obsoleteDraftPath.clear();
+        }
     });
 
-    connect(d->writer, &AsyncTextWriter::writeError, [d](const QString &err) {
-        if (!err.isNull() && !err.isEmpty()) {
-            MessageBoxHelper::critical(d->editor, DocumentManager::tr("Error saving %1").arg(d->document->filePath()), err);
-        }
-
+    connect(d->writer, &AsyncTextWriter::writeError, [this, d](const QString &err) {
         d->saveInProgress = false;
+        d->saveFailed = true;
+        d->obsoleteDraftPath.clear();
+
+        // The changes were not saved, so make sure that they are not discarded
+        // without notice when the document is closed.
+        d->document->setModified(true);
+        emit documentModifiedChanged(true);
+
+        if (!err.isNull() && !err.isEmpty()) {
+            d->saveErrorVisible = true;
+            MessageBoxHelper::critical(d->editor, DocumentManager::tr("Error saving %1").arg(d->document->filePath()), err);
+            d->saveErrorVisible = false;
+        }
     });
 
     // Set up auto-save timer to save the file once every minute.
@@ -282,7 +332,8 @@ void DocumentManager::setAutoSaveEnabled(bool enabled)
 
         emit documentModifiedChanged(false);
     } else if (d->document->isModified()) {
-        d->document->setModified(false);
+        // There are changes that have not been auto-saved yet.
+        emit documentModifiedChanged(true);
     }
 }
 
@@ -343,27 +394,27 @@ void DocumentManager::setRestoreSessionEnabled(bool enabled)
 void DocumentManager::open()
 {
     Q_D(DocumentManager);
-    
-    if (d->checkSaveChanges()) {
-        QString startingDirectory = QString();
 
-        if (!d->document->isNew()) {
-            startingDirectory = QFileInfo(d->document->filePath()).dir().path();
+    QString startingDirectory = QString();
+
+    if (!d->document->isNew()) {
+        startingDirectory = QFileInfo(d->document->filePath()).dir().path();
+    }
+
+    QString path = QFileDialog::getOpenFileName(d->editor, tr("Open File"), startingDirectory, DocumentManagerPrivate::FILE_CHOOSER_FILTER);
+
+    if (!path.isEmpty()) {
+        // See if cursor position is stored in recent file history.
+        Library library;
+        Bookmark location = library.lookup(path);
+
+        if (!location.isValid()) {
+            location = Bookmark(path);
         }
 
-        QString path = QFileDialog::getOpenFileName(d->editor, tr("Open File"), startingDirectory, DocumentManagerPrivate::FILE_CHOOSER_FILTER);
-
-        if (!path.isEmpty()) {
-            // See if cursor position is stored in recent file history.
-            Library library;
-            Bookmark location = library.lookup(path);
-
-            if (!location.isValid()) {
-                location = Bookmark(path);
-            }
-
-            openFileAt(location);
-        }
+        // Note: The user is prompted to save any changes when the current
+        // document is closed.
+        openFileAt(location);
     }
 }
 
@@ -371,33 +422,37 @@ void DocumentManager::openFileAt(const Bookmark &location, bool omitFromHistory)
 {
     Q_D(DocumentManager);
 
-    if (d->checkSaveChanges()) {
-        if (location.isValid()) {
-            if (!location.isReadable()) {
-                MessageBoxHelper::critical(d->editor, tr("Could not open %1").arg(location.filePath()), tr("Permission denied."));
+    if (!location.isValid()) {
+        return;
+    }
 
-                return;
-            }
+    if (!location.isReadable()) {
+        MessageBoxHelper::critical(d->editor, tr("Could not open %1").arg(location.filePath()), tr("Permission denied."));
 
-            QString oldFilePath = d->document->filePath();
-            int oldCursorPosition = d->editor->textCursor().position();
+        return;
+    }
 
-            close();
+    QString oldFilePath = d->document->filePath();
+    int oldCursorPosition = d->editor->textCursor().position();
 
-            if (!d->loadFile(location)) {
-                // The error dialog should already have been displayed
-                // in loadFile().
-                //
-                return;
-            } else if (oldFilePath == d->document->filePath()) {
-                d->editor->navigateDocument(oldCursorPosition);
-            }
+    // Prompts to save any changes.  Keep the current document if the user
+    // cancels or if the changes could not be saved.
+    if (!close()) {
+        return;
+    }
 
-            if (d->restoreSessionEnabled) {
-                Library().setLastOpened(location, d->fileHistoryEnabled && !omitFromHistory);
-                emit sessionHistoryChanged();
-            }
-        }
+    if (!d->loadFile(location)) {
+        // The error dialog should already have been displayed
+        // in loadFile().
+        //
+        return;
+    } else if (oldFilePath == d->document->filePath()) {
+        d->editor->navigateDocument(d->boundedPosition(oldCursorPosition));
+    }
+
+    if (d->restoreSessionEnabled) {
+        Library().setLastOpened(location, d->fileHistoryEnabled && !omitFromHistory);
+        emit sessionHistoryChanged();
     }
 }
 
@@ -405,7 +460,9 @@ void DocumentManager::createUntitled()
 {
     Q_D(DocumentManager);
 
-    close();
+    if (!close()) {
+        return;
+    }
 
     if (d->restoreSessionEnabled) {
         Library().setLastOpened(Library::UNTITLED);
@@ -447,7 +504,7 @@ void DocumentManager::reload()
 
         if (d->loadFile(filePath)) {
             QTextCursor cursor = d->editor->textCursor();
-            cursor.setPosition(pos);
+            cursor.setPosition(d->boundedPosition(pos));
             d->editor->setTextCursor(cursor);
         }
     }
@@ -467,14 +524,27 @@ void DocumentManager::rename()
 
         if (!filePath.isNull() && !filePath.isEmpty()) {
             bool success;
+
+            if (d->writer->writeInProgress()) {
+                d->writer->waitForFinished();
+            }
+
+            if (QFileInfo(filePath).absoluteFilePath() == d->document->filePath()) {
+                // Same name, so there is nothing to rename.
+                return;
+            }
+
             QFile file(d->document->filePath());
             QFile destFile(filePath);
 
-            if (destFile.exists()) {
+            // Replace the destination file, unless it is the very file being
+            // renamed (i.e., when only changing the case of the file name on a
+            // case insensitive file system).
+            if (file.exists() && destFile.exists() && (QFileInfo(file) != QFileInfo(destFile))) {
                 success = destFile.remove();
 
                 if (!success) {
-                    MessageBoxHelper::critical(d->editor, tr("Failed to rename %1").arg(d->document->filePath()), file.errorString());
+                    MessageBoxHelper::critical(d->editor, tr("Failed to rename %1").arg(d->document->filePath()), destFile.errorString());
                     return;
                 }
             }
@@ -538,15 +608,8 @@ bool DocumentManager::saveAs()
 
     if (!filePath.isNull() && !filePath.isEmpty()) {
         if (d->documentIsDraft()) {
-            QFile draftFile(d->document->filePath());
-            draftFile.remove();
-
-            QString backupFilePath = d->document->filePath() + ".backup";
-            QFile backupFile(backupFilePath);
-
-            if (backupFile.exists()) {
-                backupFile.remove();
-            }
+            // Delete the draft only after the save succeeds.
+            d->obsoleteDraftPath = d->document->filePath();
         }
 
         d->setFilePath(filePath);
@@ -571,6 +634,12 @@ bool DocumentManager::close()
     if (d->checkSaveChanges()) {
         if (d->writer->writeInProgress()) {
             d->writer->waitForFinished();
+
+            // If the changes could not be saved, keep the document open so
+            // that they are not lost.  The user has already been notified.
+            if (d->saveFailed) {
+                return false;
+            }
         }
 
         if (d->restoreSessionEnabled && !d->document->isNew()) {
@@ -625,6 +694,12 @@ void DocumentManager::exportFile()
 void DocumentManagerPrivate::onFileChangedExternally(const QString &path)
 {
     Q_Q(DocumentManager);
+
+    // Ignore late notifications for a file that is no longer open (i.e., after
+    // having been renamed).
+    if (path != document->filePath()) {
+        return;
+    }
 
     QFileInfo fileInfo(path);
 
@@ -698,6 +773,7 @@ void DocumentManagerPrivate::saveFile()
     emit q->documentModifiedChanged(false);
     document->setTimestamp(QDateTime::currentDateTime());
     saveInProgress = true;
+    saveFailed = false;
 
     // If backup is enabled, back up the file first.
     if (createBackupOnSave) {
@@ -714,6 +790,9 @@ void DocumentManagerPrivate::saveFile()
         );
 
         saveInProgress = false;
+        saveFailed = true;
+        document->setModified(true);
+        emit q->documentModifiedChanged(true);
     }
 }
 
@@ -729,20 +808,6 @@ bool DocumentManagerPrivate::loadFile(const Bookmark &location)
         return false;
     }
 
-    // NOTE: Must set editor's text cursor to the beginning
-    // of the document before clearing the document/editor
-    // of text to prevent a crash in Qt 5.10 on opening or
-    // reloading a file if a file has already been previously
-    // opened in the editor.
-    //
-    QTextCursor cursor(document);
-    cursor.setPosition(0);
-    editor->setTextCursor(cursor);
-
-    document->clearUndoRedoStacks();
-    document->setUndoRedoEnabled(false);
-    document->clear();
-
     QApplication::setOverrideCursor(Qt::WaitCursor);
     emit q->operationStarted(DocumentManager::tr("opening %1").arg(location.filePath()));
     QTextStream inStream(&inputFile);
@@ -757,6 +822,8 @@ bool DocumentManagerPrivate::loadFile(const Bookmark &location)
     QString text = inStream.readAll();
 
     if (QFile::NoError != inputFile.error()) {
+        QApplication::restoreOverrideCursor();
+        emit q->operationFinished();
         MessageBoxHelper::critical(editor, DocumentManager::tr("Could not read %1").arg(location.filePath()), inputFile.errorString());
 
         inputFile.close();
@@ -765,6 +832,22 @@ bool DocumentManagerPrivate::loadFile(const Bookmark &location)
 
     inputFile.close();
 
+    // Only clear the current text once the file has been read successfully.
+    //
+    // NOTE: Must set editor's text cursor to the beginning
+    // of the document before clearing the document/editor
+    // of text to prevent a crash in Qt 5.10 on opening or
+    // reloading a file if a file has already been previously
+    // opened in the editor.
+    //
+    QTextCursor cursor(document);
+    cursor.setPosition(0);
+    editor->setTextCursor(cursor);
+
+    document->clearUndoRedoStacks();
+    document->setUndoRedoEnabled(false);
+    document->clear();
+
     setFilePath(location.filePath());
     editor->setPlainText(text);
     editor->navigateDocument(0);
@@ -772,7 +855,7 @@ bool DocumentManagerPrivate::loadFile(const Bookmark &location)
 
     document->setUndoRedoEnabled(true);
 
-    editor->navigateDocument(location.cursorPosition());
+    editor->navigateDocument(boundedPosition(location.cursorPosition()));
     editor->setReadOnly(!location.isWriteable());
     document->setReadOnly(!location.isWriteable());
 
@@ -825,7 +908,9 @@ bool DocumentManagerPrivate::checkSaveChanges()
     Q_Q(DocumentManager);
 
     if (document->isModified()) {
-        if (autoSaveEnabled && !document->isNew() && !document->isReadOnly()) {
+        // If the last save failed, then prompt instead of auto-saving, so that
+        // the user has the option to save elsewhere or to discard the changes.
+        if (autoSaveEnabled && !saveFailed && !document->isNew() && !document->isReadOnly()) {
             return q->save();
         } else {
             // Prompt user if he wants to save changes.
@@ -886,6 +971,14 @@ bool DocumentManagerPrivate::checkPermissionsBeforeSave()
             QFile file(document->filePath());
             fileWatcher->removePath(document->filePath());
 
+            // Prefer making the file writable over deleting it, so that its
+            // contents are not lost if the save fails.
+            if (file.setPermissions(file.permissions() | QFile::WriteOwner | QFile::WriteUser)
+                    && QFileInfo(document->filePath()).isWritable()) {
+                document->setReadOnly(false);
+                return true;
+            }
+
             if (!file.remove()) {
                 if (file.setPermissions(QFile::WriteUser | QFile::ReadUser) && file.remove()) {
                     document->setReadOnly(false);
@@ -924,7 +1017,7 @@ void DocumentManagerPrivate::backupFile(const QString &filePath) const
         if (!backupDir.mkpath(backupLocation)) {
             MessageBoxHelper::critical(editor,
                                        DocumentManager::tr("File backup failed"),
-                                       DocumentManager::tr("Error creating backup location: %d").arg(backupLocation));
+                                       DocumentManager::tr("Error creating backup location: %1").arg(backupLocation));
             return;
         }
     }
@@ -953,7 +1046,7 @@ void DocumentManagerPrivate::autoSaveFile()
 {
     Q_Q(DocumentManager);
 
-    if (autoSaveEnabled && !document->isNew() && !document->isReadOnly() && document->isModified()) {
+    if (autoSaveEnabled && !saveErrorVisible && !document->isNew() && !document->isReadOnly() && document->isModified()) {
         q->save();
     }
 }

@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+#include <QElapsedTimer>
 #include <QFile>
 #include <QTemporaryDir>
 #include <QTest>
@@ -33,6 +34,7 @@ private slots:
     void sourcePositionsArgument_data();
     void sourcePositionsArgument();
     void fileExportNeverGetsSourcePositions();
+    void emptyTextDoesNotWaitForInput();
 };
 
 void CommandLineExporterTest::sourcePositionsArgument_data()
@@ -82,6 +84,26 @@ void CommandLineExporterTest::fileExportNeverGetsSourcePositions()
     const QString content = QString::fromUtf8(file.readAll());
     QVERIFY2(content.startsWith("export"), qPrintable(content));
     QVERIFY(!content.contains("--sourcepos"));
+}
+
+/**
+ * The command must see the end of its input even if there is no text to write.
+ * Otherwise, it waits for input until the export times out after 30 seconds.
+ */
+void CommandLineExporterTest::emptyTextDoesNotWaitForInput()
+{
+    // Windows' sort command reads all of its input before writing any output.
+    CommandLineExporter exporter("sort");
+    exporter.setHtmlRenderCommand("sort");
+
+    QElapsedTimer timer;
+    timer.start();
+
+    QString html;
+    exporter.exportToHtml("", html, false);
+
+    QVERIFY2(html.isEmpty(), qPrintable(html));
+    QVERIFY(timer.elapsed() < 10000);
 }
 
 QTEST_GUILESS_MAIN(CommandLineExporterTest)

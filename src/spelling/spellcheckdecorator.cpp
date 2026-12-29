@@ -54,6 +54,20 @@ public:
 
     static Sonnet::Settings *settings;
 
+    /**
+     * Ensures the default language is one that the Windows spell checker
+     * offers.  Sonnet's initial default is in the format "en_US", whereas
+     * Windows names its languages in the format "en-US", which would otherwise
+     * leave the spell checker without a dictionary.
+     */
+    static void normalizeDefaultLanguage();
+
+    /**
+     * Returns the language to use for checking the given sentence when language
+     * detection is enabled.
+     */
+    static QString detectLanguage(const QString &sentence);
+
     SpellCheckDecorator *q_ptr;
     QPlainTextEdit *editor;
     Sonnet::Speller *speller;
@@ -78,6 +92,52 @@ public:
 
 Sonnet::Settings *SpellCheckDecoratorPrivate::settings = nullptr;
 
+// Returns the language without its region, i.e., "en" for "en-US".
+static QString primaryLanguage(const QString &language)
+{
+    return QString(language).replace('_', '-').section('-', 0, 0);
+}
+
+void SpellCheckDecoratorPrivate::normalizeDefaultLanguage()
+{
+    const QString current = settings->defaultLanguage();
+    const QStringList available = Sonnet::Speller().availableLanguages();
+
+    if (available.contains(current)) {
+        return;
+    }
+
+    const QString windowsName = QString(current).replace('_', '-');
+
+    if (available.contains(windowsName)) {
+        settings->setDefaultLanguage(windowsName);
+        return;
+    }
+
+    // Fall back to another region's dictionary for the same language.
+    for (const QString &language : available) {
+        if (primaryLanguage(language) == primaryLanguage(current)) {
+            settings->setDefaultLanguage(language);
+            return;
+        }
+    }
+}
+
+QString SpellCheckDecoratorPrivate::detectLanguage(const QString &sentence)
+{
+    const QString detected = Sonnet::GuessLanguage().identify(sentence);
+    const QString preferred = settings->defaultLanguage();
+
+    // Detection cannot tell regions apart, and returns an arbitrary one (i.e.,
+    // "en-029").  Prefer the region that the user has chosen.
+    if (detected.isEmpty()
+            || (primaryLanguage(detected) == primaryLanguage(preferred))) {
+        return preferred;
+    }
+
+    return detected;
+}
+
 SpellCheckDecorator::SpellCheckDecorator(QPlainTextEdit *editor)
 : QObject(editor),
   d_ptr(new SpellCheckDecoratorPrivate(this))
@@ -87,6 +147,8 @@ SpellCheckDecorator::SpellCheckDecorator(QPlainTextEdit *editor)
     if (nullptr == d->settings) {
         d->settings = new Sonnet::Settings();
     }
+
+    d->normalizeDefaultLanguage();
     
     d->editor = editor;
 
@@ -135,6 +197,8 @@ void SpellCheckDecorator::settingsChanged()
         delete d->settings;
         d->settings = new Sonnet::Settings(this);
     }
+
+    d->normalizeDefaultLanguage();
 
     d->speller->setLanguage(d->settings->defaultLanguage());
     this->rehighlight();
@@ -280,12 +344,7 @@ QMenu * SpellCheckDecoratorPrivate::createSpellingMenu(
                 QString sentence = text.mid(
                     sentenceBreak.start,
                     sentenceBreak.length);
-                QString language = Sonnet::GuessLanguage().identify(sentence);
-
-                if (!language.isNull()) {
-                    this->speller->setLanguage(language);
-                }
-
+                this->speller->setLanguage(detectLanguage(sentence));
                 break;
             }
         }
@@ -324,7 +383,7 @@ QMenu * SpellCheckDecoratorPrivate::createSpellingMenu(
                 }
             );
 
-            // Need the following line because KDE Plasma 5 will insert a hidden
+            // Need the following line because KDE Frameworks will insert a hidden
             // ampersand into the menu text as a keyboard accelerator.  Go off
             // of the data in the QAction rather than the text to avoid this.
             suggestionAction->setData(suggestion);
@@ -436,13 +495,7 @@ void SpellCheckDecoratorPrivate::spellCheckBlock(QTextBlock &block) const
             text.mid(sentenceSegment.start, sentenceSegment.length);
 
         if (this->settings->autodetectLanguage()) {
-            QString language = Sonnet::GuessLanguage().identify(sentence);
-
-            if (!language.isNull()) {
-                this->speller->setLanguage(language);
-            } else {
-                this->speller->setLanguage(this->settings->defaultLanguage());
-            }
+            this->speller->setLanguage(detectLanguage(sentence));
         }
 
         for (auto wordSegment : wordBreaks(sentence)) {

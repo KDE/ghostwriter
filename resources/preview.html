@@ -23,6 +23,33 @@ SPDX-License-Identifier: GPL-3.0-or-later
                 }
             }
 
+            // Block links that would run a script within the preview, which has
+            // access to local files.  All other links are opened externally.
+            function blockScriptLinks(event) {
+                var link = event.target.closest ? event.target.closest("a") : null;
+
+                if (!link) {
+                    return;
+                }
+
+                // Links within SVG images (i.e., math) have an object for href.
+                var href = (link.href && (undefined !== link.href.baseVal))
+                    ? link.href.baseVal : link.href;
+
+                try {
+                    if ("javascript:" === new URL(href, document.baseURI).protocol) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                }
+                catch (error) {
+                    // Not a valid URL, so there is nothing to block.
+                }
+            }
+
+            window.addEventListener("click", blockScriptLinks, true);
+            window.addEventListener("auxclick", blockScriptLinks, true);
+
             // ---- Scroll sync (measurement only; mapping is done in Qt) ----
 
             // The preview scrolls inside the placeholder (see preview.css:

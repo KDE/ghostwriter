@@ -11,17 +11,10 @@ find_package(Qt6 REQUIRED COMPONENTS Core Test)
 qt_standard_project_setup()
 
 # For whatever reason, MSVC has issues statically linking with cmark-gfm.
-if (MSVC)
-    set(CMARK_LIBS
-        libcmark-gfm
-        libcmark-gfm-extensions
-    )
-else()
-    set(CMARK_LIBS
-        libcmark-gfm_static
-        libcmark-gfm-extensions_static
-    )
-endif()
+set(CMARK_LIBS
+    libcmark-gfm
+    libcmark-gfm-extensions
+)
 
 ecm_add_test(
     scrollsynctest.cpp

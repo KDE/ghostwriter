@@ -770,13 +770,11 @@ AppSettings::AppSettings()
         QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
         + "/themes";
 
-#ifdef Q_OS_WIN32
-        // On Windows, don't ever use the registry to store settings, for the
-        // sake of cleanness, ability to load configuration files on other
-        // machines, and also for the user's privacy.
-        //
-        QSettings::setDefaultFormat(QSettings::IniFormat);
-#endif
+    // Don't ever use the registry to store settings, for the sake of cleanness,
+    // ability to load configuration files on other machines, and also for the
+    // user's privacy.
+    //
+    QSettings::setDefaultFormat(QSettings::IniFormat);
 
     QDir themeDir(d->themeDirectoryPath);
 
@@ -784,7 +782,7 @@ AppSettings::AppSettings()
         themeDir.mkpath(themeDir.path());
     }
 
-    // Depending on the OS and Qt version, the default monospaced font returned
+    // Depending on the Qt version, the default monospaced font returned
     // by the Monospace style hint and/or font family tends to something not
     // even monospaced, or, at best "Courier".  QTBUG-34082 seems to be what is
     // causing the issue.  Regardless, we want the prettiest monospaced font
@@ -793,23 +791,10 @@ AppSettings::AppSettings()
     //
     QStringList preferredMonospaceFonts;
 
-#ifdef Q_OS_MAC
-    preferredMonospaceFonts 
-        << "Menlo"
-        << "DejaVu Sans Mono"
-        << "Monaco";
-#elif defined(Q_OS_LINUX)
-    preferredMonospaceFonts
-        << "Noto Sans Mono"
-        << "DejaVu Sans Mono"
-        << "monospace";
-#elif defined(Q_OS_WIN32)
     preferredMonospaceFonts
         << "DejaVu Sans Mono"
         << "Consolas"
-        << "Lucida Console";
-#endif
-    preferredMonospaceFonts
+        << "Lucida Console"
         << "Courier New"
         << "Courier";
 

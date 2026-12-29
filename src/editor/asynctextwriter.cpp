@@ -194,13 +194,25 @@ QString AsyncTextWriterPrivate::writeToDisk(const QString &text,
 
     stream << text;
 
-    if (QFile::NoError != file.error()) {
+    // Text is buffered by the stream, so flush it now.  Otherwise, write
+    // errors (i.e., a full disk) would go unnoticed.
+    stream.flush();
+
+    if ((QTextStream::Ok != stream.status()) || (QFile::NoError != file.error())) {
+        // Get the error string before cancelling, since cancelWriting()
+        // replaces it.
+        QString err = file.errorString();
         file.cancelWriting();
+        return err;
+    }
+
+    // Commit changes (and close the file).  Note that the original file is
+    // only replaced at this point, which can also fail.
+    if (!file.commit()) {
         return file.errorString();
     }
 
-    // Commit changes (and close the file).  All done!
-    file.commit();
+    // All done!
     return QString();
 }
 

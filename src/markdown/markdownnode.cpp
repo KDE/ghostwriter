@@ -61,6 +61,12 @@ void MarkdownNode::setDataFrom(cmark_node *node)
     m_startLine = cmark_node_get_start_line(node);
     m_endLine = cmark_node_get_end_line(node);
 
+    // The position reported by cmark-gfm excludes the enclosing brackets.
+    if ((FootnoteReference == m_type) && (m_position > 0)) {
+        m_position -= 1;
+        m_length += 2;
+    }
+
     if (!isBlockType()) {
         m_text = QString::fromUtf8(cmark_node_get_literal(node));
     }

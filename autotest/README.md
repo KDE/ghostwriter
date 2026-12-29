@@ -7,36 +7,16 @@
 Before the unit tests can be built and run, you must install the following on your operating system:
 
 * cmake (version 3.16 or later)
-* Qt 5.15 or later
+* Qt 6.5 or later
+* KDE Frameworks 6 (Extra CMake Modules, Sonnet, and KSyntaxHighlighting)
 * Qt modules (see main README.md in root directory for Qt module dependencies)
 
-## Linux and MacOS
+## Building and running
 
-To build and run all tests on Linux, enter the following commands:
+Build the application with `-DBUILD_TESTING=ON`, as described in the main README.md.  Then run all tests from the build directory:
 
-    $ cd <ghostwriter path>
-    $ cd test
-    $ mkdir build
-    $ cd build
-    $ cmake ..
-    $ make
-    $ ctest
+    > ctest --test-dir build
 
-To run with verbose output of each assertion check, run `ctest`  with the `-V` parameter.
+To run with verbose output of each assertion check, add the `-V` parameter:
 
-    $ ctest -V
-
-## Windows
-
-    > cd <ghostwriter path>
-    > cd test
-    > mkdir build
-    > cd build
-    > cmake -G"NMake Makefiles" ..
-    > nmake
-    > ctest
-
-To run with verbose output of each assertion check, run `ctest`  with the `-V` parameter.
-
-    $ ctest -V
-
+    > ctest --test-dir build -V

@@ -14,7 +14,9 @@
         "tagAnnotation": "Release ${version}",
         "tagArgs": [],
         "push": true,
-        "pushArgs": ["--follow-tags"],
+        "pushArgs": [
+            "--follow-tags"
+        ],
         "pushRepo": "",
         "requireBranch": "master"
     },
@@ -25,7 +27,9 @@
         "preRelease": false,
         "draft": true,
         "tokenRef": "GITHUB_TOKEN",
-        "assets": ["COPYING"],
+        "assets": [
+            "COPYING"
+        ],
         "host": null,
         "timeout": 0,
         "proxy": null,
@@ -39,33 +43,6 @@
                     "file": "ghostwriter.pro",
                     "search": "VERSION = .*",
                     "replace": "VERSION = {{version}}"
-                },
-                {
-                    "file": "./resources/linux/ghostwriter.appdata.xml",
-                    "search": "<release .*/>",
-                    "replace": "<release version=\"{{version}}\" date=\"{{now:YYYY-MM-DD}}\" type=\"stable\"/>"
-                },
-                "./resources/linux/ghostwriter.1",
-                {
-                    "file": "./resources/linux/ghostwriter.1",
-                    "search": "(\\.TH man \\d+) \".*?\" (.*)",
-                    "replace": "$1 \"{{now:D MMM YYYY}}\" $2"
-                },
-                {
-                    "file": "ghostwriter.spec",
-                    "search": "%global changelog_date .*",
-                    "replace": "%global changelog_date {{now:ddd MMM DD YYYY}}"
-                },
-                {
-                    "file": "ghostwriter.spec",
-                    "search": "%global appver .*",
-                    "replace": "%global appver {{version}}"
-                },
-                "./debian/changelog",
-                {
-                    "file": "./debian/changelog",
-                    "search": "(\\s+--\\s+.*?>).*",
-                    "replace": "$1  {{now:ddd, DD MMM YYYY HH:mm:ss ZZ}}"
                 },
                 {
                     "file": "appveyor.yml",

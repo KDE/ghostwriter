@@ -101,6 +101,7 @@ MarkdownHighlighter::MarkdownHighlighter
 
     d->colors = colors;
     d->editor = editor;
+    d->useLargeHeadings = false;
     d->useUnderlineForEmphasis = false;
     d->italicizeBlockquotes = false;
     d->inBlockquote = false;
@@ -667,7 +668,16 @@ void MarkdownHighlighterPrivate::highlightCurrentCodeBlock(const MarkdownNode *c
     }
     setTheme(repository.defaultTheme(theme));
 
-    auto state = highlightLine(q->currentBlock().text(), codeBlockStates.value(blockNumber - 1));
+    // The first line of code follows the opening fence, for which there is no
+    // state.  Don't look it up, since there may be an outdated state stored for
+    // that line from before the document was last edited.
+    KSyntaxHighlighting::State previousState;
+
+    if (blockNumber > node->startLine()) {
+        previousState = codeBlockStates.value(blockNumber - 1);
+    }
+
+    auto state = highlightLine(q->currentBlock().text(), previousState);
     codeBlockStates.insert(blockNumber, state);
 }
 

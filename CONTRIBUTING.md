@@ -87,12 +87,10 @@ Found a workaround for a common issue? Have any useful tips? Please document you
 
 ## Tech Support
 
-Knowledgeable about Linux or building for MacOS? Know how to fix that one issue others keep running into? Your answering user questions and troubleshooting in the [GitHub issue tracker](https://github.com/wereturtle/ghostwriter/issues) would be much appreciated!
+Know how to fix that one issue others keep running into? Your answering user questions and troubleshooting in the [GitHub issue tracker](https://github.com/wereturtle/ghostwriter/issues) would be much appreciated!
 
 ## Automated Builds
 
-The ghostwriter project uses continuous integration for its Windows and Linux builds to provide regular releases. Sadly, this capability has not been implemented for MacOS.
+The ghostwriter project uses continuous integration for its Windows builds to provide regular releases.
 
-If you are familiar with MacOS, please consider creating automated builds. These builds will ideally provide an installer for the application.
-
-Also, the current Windows build does not provide an installer (`setup.exe` or `.msi`). If you are familiar with making Windows installers for Qt apps in AppVeyor, please consider contributing to the project's appveyor.yml file.
+The current Windows build does not provide an installer (`setup.exe` or `.msi`). If you are familiar with making Windows installers for Qt apps in AppVeyor, please consider contributing to the project's appveyor.yml file.

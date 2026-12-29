@@ -7,9 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+* The application icon now includes the EMtek symbol.
+
+### Removed
+
+* Support for Linux, macOS, and FreeBSD, including their packaging files and the man page.
+  *ghostwriter* now builds only for Windows with Visual Studio.
+
 ### Fixed
 
 * Issue #465799: Segmentation fault no longer occurs when .conf file is missing on first launch.
+* A failure to save (i.e., when the disk is full) is now reported, and the document stays open and
+  marked as modified, rather than the changes being lost upon closing it.
+* Renaming a file to its current name no longer deletes it.
+* Turning off auto-save no longer marks unsaved changes as saved.
+* Cancelling or failing to save when opening another file now keeps the current document open, and
+  choosing to discard changes no longer prompts more than once.
+* Drafts are now only deleted after the document is saved to its new location.
+* Overwriting a read-only file no longer deletes it before saving.
+* Find and replace no longer freezes on regular expressions that can match empty text (i.e., `a*`).
+* Replace All can now be undone in a single step.
+* Inserted image links now work with paths that have spaces, and with absolute paths on Windows.
+* Exporting an empty document with an external processor no longer hangs for 30 seconds.
+* Spell checking now finds the Windows dictionary for the default language, and automatic language
+  detection no longer switches to another region's spelling (i.e., American to Caribbean English).
+* The application icon is now shown in the title bar, taskbar, and File Explorer.
+* Syntax highlighting of a code block no longer depends on code previously located above it.
+
+### Security
+
+* Updated cmark-gfm to 0.29.0.gfm.14, which fixes several vulnerabilities.
+* Links with `javascript:` addresses can no longer run scripts within the live preview.
 
 ## [24.08.0]
 

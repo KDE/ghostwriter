@@ -236,6 +236,7 @@ void HtmlPreview::contextMenuEvent(QContextMenuEvent *event)
     QMenu *menu = createStandardContextMenu();
 #endif
 
+    menu->setAttribute(Qt::WA_DeleteOnClose);
     menu->popup(event->globalPos());
 }
 

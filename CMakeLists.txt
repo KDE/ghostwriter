@@ -38,6 +38,10 @@ set(RELEASE_SERVICE_VERSION "${RELEASE_SERVICE_VERSION_MAJOR}.${RELEASE_SERVICE_
 
 project(ghostwriter VERSION ${RELEASE_SERVICE_VERSION} LANGUAGES CXX)
 
+if(NOT MSVC)
+    message(FATAL_ERROR "ghostwriter only supports Windows, and must be built with Visual Studio (MSVC).")
+endif()
+
 find_package(ECM ${KF_MIN_VERSION} REQUIRED NO_MODULE)
 
 
@@ -51,8 +55,6 @@ remove_definitions(-DQT_NO_KEYWORDS)
 remove_definitions(-DQT_NO_CAST_TO_ASCII)
 remove_definitions(-DQT_NO_CAST_FROM_ASCII)
 include(KDECMakeSettings)
-include(ECMInstallIcons)
-include(ECMAddAppIcon)
 include(ECMAddTests)
 include(ECMPoQmTools)
 include(KDEClangFormat)
@@ -67,85 +69,20 @@ if (IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/poqm")
     ecm_install_po_files_as_qm(poqm)
 endif()
 
-find_package(KF${KF_MAJOR_VERSION}DocTools ${KF_MIN_VERSION})
-set_package_properties(KF${KF_MAJOR_VERSION}DocTools PROPERTIES DESCRIPTION
-    "Tools to generate documentation"
-    TYPE OPTIONAL
-)
-
-# Icon files, bundled in the executable by src/CMakeLists.txt and installed below.
-set(ICONS_FOLDER ${CMAKE_CURRENT_SOURCE_DIR}/resources/icons)
-
-set(ICON_FILES
-    ${ICONS_FOLDER}/sc-apps-ghostwriter.svg
-    ${ICONS_FOLDER}/16-apps-ghostwriter.png
-    ${ICONS_FOLDER}/22-apps-ghostwriter.png
-    ${ICONS_FOLDER}/32-apps-ghostwriter.png
-    ${ICONS_FOLDER}/64-apps-ghostwriter.png
-    ${ICONS_FOLDER}/128-apps-ghostwriter.png
-    ${ICONS_FOLDER}/256-apps-ghostwriter.png
-)
-
 set(CMARK_TESTS OFF)
 add_subdirectory(3rdparty/cmark-gfm EXCLUDE_FROM_ALL)
 add_subdirectory(src)
-
-if(KF${QT_MAJOR_VERSION}DocTools_FOUND)
-    kdoctools_install(po)
-    add_subdirectory(doc)
-endif()
 
 if(BUILD_TESTING)
    add_subdirectory(autotest)
 endif()
 
-
-# See https://cmake.org/cmake/help/v3.15/prop_tgt/MACOSX_BUNDLE_INFO_PLIST.html
-if(APPLE)
-    string(TIMESTAMP CURRENT_YEAR "%Y")
-
-    set_property(
-        TARGET ghostwriter
-        PROPERTY MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/resources/mac/MacOSBundleInfo.plist.in
-    )
-
-    # These are substituted by CMake into MacOSBundleInfo.plist.in.
-    set(MACOSX_BUNDLE_DISPLAY_NAME "ghostwriter")
-    set(MACOSX_BUNDLE_GUI_IDENTIFIER "org.kde.ghostwriter")
-    set(MACOSX_BUNDLE_BUNDLE_NAME "ghostwriter")
-    set(MACOSX_BUNDLE_DISPLAY_NAME "ghostwriter")
-    set(MACOSX_BUNDLE_INFO_STRING "ghostwriter - A Markdown Editor")
-    set(MACOSX_BUNDLE_LONG_VERSION_STRING "ghostwriter ${RELEASE_SERVICE_VERSION}")
-    set(MACOSX_BUNDLE_SHORT_VERSION_STRING "${RELEASE_SERVICE_VERSION_MAJOR}.${RELEASE_SERVICE_VERSION_MINOR}")
-    set(MACOSX_BUNDLE_BUNDLE_VERSION "${RELEASE_SERVICE_VERSION}")
-    set(MACOSX_BUNDLE_COPYRIGHT "2014-${CURRENT_YEAR} the ghostwriter authors")
-endif()
-
 install(TARGETS ghostwriter ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
 
-# With MSVC, ghostwriter links cmark-gfm dynamically (see src/CMakeLists.txt).
 # The cmark-gfm subdirectory is EXCLUDE_FROM_ALL, so its own install rules are
 # skipped; install the DLLs here so that the installed ghostwriter can start.
-if(MSVC)
-    install(TARGETS libcmark-gfm libcmark-gfm-extensions
-        RUNTIME DESTINATION ${KDE_INSTALL_BINDIR}
-    )
-endif()
-
-ecm_install_icons(
-    ICONS ${ICON_FILES}
-    DESTINATION ${KDE_INSTALL_ICONDIR}
-    THEME hicolor
-)
-
-install(
-    PROGRAMS ${CMAKE_CURRENT_SOURCE_DIR}/resources/linux/org.kde.ghostwriter.desktop
-    DESTINATION ${KDE_INSTALL_APPDIR}
-)
-
-install(
-    FILES ${CMAKE_CURRENT_SOURCE_DIR}/resources/linux/org.kde.ghostwriter.metainfo.xml
-    DESTINATION ${KDE_INSTALL_METAINFODIR}
+install(TARGETS libcmark-gfm libcmark-gfm-extensions
+    RUNTIME DESTINATION ${KDE_INSTALL_BINDIR}
 )
 
 feature_summary(WHAT ALL INCLUDE_QUIET_PACKAGES FATAL_ON_MISSING_REQUIRED_PACKAGES)

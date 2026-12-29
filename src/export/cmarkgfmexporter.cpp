@@ -80,6 +80,10 @@ void CmarkGfmExporter::exportToFile
     outStream << html;
     outStream << "</body></html>";
 
+    // Flush all buffers so that any write errors are detected.
+    outStream.flush();
+    outputFile.flush();
+
     if (QFile::NoError != outputFile.error()) {
         err = outputFile.errorString();
     }

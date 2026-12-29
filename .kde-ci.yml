@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: CC0-1.0
 
 Dependencies:
-- 'on': ['@all']
+- 'on': ['Windows']
   'require':
     'frameworks/extra-cmake-modules': '@latest-kf6'
     'frameworks/syntax-highlighting': '@latest-kf6'
@@ -12,4 +12,4 @@ Dependencies:
     'frameworks/kconfigwidgets': '@latest-kf6'
 
 Options:
-  require-passing-tests-on: ['@all']
+  require-passing-tests-on: ['Windows']

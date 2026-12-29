@@ -58,24 +58,6 @@ int main(int argc, char *argv[])
     QApplication::setAttribute(Qt::AA_UseHighDpiPixmaps);
 #endif
 
-#if defined(Q_OS_WIN)
-    // For Qt 5, use ANGLE instead of OpenGL to bypass bug where full screen
-    // windows under Windows 10 and OpenGL will not show menus from the menu
-    // bar (or any other popup menus).  For Qt 6, this is option is no longer
-    // available, so allow the user to pass in the software OpenGL option if
-    // desired. (Note: Software rendering can be buggy, so leave it optional).
-    // Sadly, the full screen OpenGL workaround in Qt's documentation does not
-    // actually work.
-    //
-    // Thank you, Microsoft (and now Qt for removing ANGLE), you made my day.
-    //
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    if (!disableGPU) {
-        QCoreApplication::setAttribute(Qt::AA_UseOpenGLES, true);
-    }
-#endif
-#endif
-
     // Disable icons in menus for now, since matching their colors to the
     // current theme is not supported yet.
     // QCoreApplication::setAttribute(Qt::AA_DontShowIconsInMenus, true);
@@ -83,10 +65,6 @@ int main(int argc, char *argv[])
     QApplication app(argc, argv);
 
     qApp->installEventFilter(KToolTipHelper::instance());
-
-#if defined(Q_OS_LINUX)
-    QGuiApplication::setDesktopFileName("ghostwriter");
-#endif
 
     KAboutData aboutData("ghostwriter",
                     QCoreApplication::translate("main", "ghostwriter"),
@@ -140,7 +118,6 @@ int main(int argc, char *argv[])
         "Copyright 2014-%1 The ghostwriter team")
             .arg(QDateTime::currentDateTime().date().year()));
     aboutData.setHomepage("https://ghostwriter.kde.org");
-    aboutData.setDesktopFileName("org.kde.ghostwriter");
 
     // Set the application metadata.
     KAboutData::setApplicationData(aboutData);
@@ -171,7 +148,7 @@ int main(int argc, char *argv[])
 
     QStringList posArgs = clParser.positionalArguments();
 
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("ghostwriter")));
+    app.setWindowIcon(QIcon(QStringLiteral(":/resources/icons/sc-apps-ghostwriter.svg")));
 
     if (posArgs.size() > 0) {
         filePath = posArgs.first();

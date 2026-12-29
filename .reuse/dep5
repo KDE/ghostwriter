@@ -20,8 +20,9 @@ License: GPL-3.0-or-later
 Files: resources/icons/*ghostwriter.png
        resources/icons/sc-apps-ghostwriter.svg
        resources/windows/ghostwriter.ico
-       resources/mac/ghostwriter.icns
 Copyright: Megan Conkle <megan.conkle@kdemail.net>
+Comment: Modified to include the EMtek symbol, which is the property of EMtek and
+ is not covered by this license.
 License: CC-BY-SA-4.0
 
 Files: resources/icons/kdeapp.svg

@@ -282,8 +282,11 @@ bool CommandLineExporterPrivate::executeCommand
     } else {
         if (!textInput.isNull() && !textInput.isEmpty()) {
             process.write(textInput.toUtf8());
-            process.closeWriteChannel();
         }
+
+        // Always close the channel, even if there is no text to write.
+        // Otherwise, the command would wait for input until it times out.
+        process.closeWriteChannel();
 
         if (!process.waitForFinished()) {
             return false;

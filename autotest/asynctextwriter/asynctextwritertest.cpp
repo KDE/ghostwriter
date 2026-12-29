@@ -5,6 +5,8 @@
  */
 
 #include <QApplication>
+#include <QSignalSpy>
+#include <QTemporaryDir>
 #include <QTest>
 #include <QThread>
 #include <QDebug>
@@ -49,8 +51,8 @@ private slots:
     void nullFileName();
     void write();
     void writeToReadOnlyFile();
-    void writeToReadOnlyDirectory();
     void writeAlreadyInProgress();
+    void writeFailureKeepsOriginalFile();
 };
 
 void AsyncTextWriterTest::runWriteTest(const QString &fileName,
@@ -344,57 +346,6 @@ void AsyncTextWriterTest::writeToReadOnlyFile()
 
 /**
  * OBJECTIVE:
- *      Attempt to create a file in a read-only directory (robustness case).
- *
- * INPUTS:
- *      A new file name whose path is in a read-only directory.
- *
- * EXPECTED RESULTS:
- *      A writeError() signal is received.
- */
-void AsyncTextWriterTest::writeToReadOnlyDirectory()
-{
-
-#if defined(Q_OS_WIN)
-    QSKIP("Cannot programmatically create read-only directories on Windows.");
-#else
-    bool readOnlyDirectoryCreated;
-    QDir dir("");
-    
-    QFile currentDir(".");
-
-    readOnlyDirectoryCreated = dir.mkdir("readonly");
-
-    // Verify directory could be created.
-    QVERIFY(readOnlyDirectoryCreated);
-
-    dir.cd("readonly");
-
-    QFile dirFile(dir.path());
-
-    // Set directory permissions to read-only.
-    dirFile.setPermissions(QFileDevice::ReadOwner |
-        QFileDevice::ReadUser |
-        QFileDevice::ReadGroup |
-        QFileDevice::ReadOwner |
-        QFileDevice::ReadOther);
-
-    QString fileName = dir.path() + "/newfile.txt";
-
-    runWriteTest(fileName, Utf8Encoding, false);
-
-    // Revert permissions so directory can be deleted.
-    dirFile.setPermissions(QFileDevice::WriteOwner |
-        QFileDevice::WriteUser);
-    
-    // Cleanup.
-    dir.cdUp();
-    dir.rmdir("readonly");
-#endif
-}
-
-/**
- * OBJECTIVE:
  *      Attempt to write when a write is already in progress.
  *
  * INPUTS:
@@ -475,6 +426,47 @@ void AsyncTextWriterTest::writeAlreadyInProgress()
         // Cleanup.
         file.remove();
     }
+}
+
+/**
+ * OBJECTIVE:
+ *      Attempt to replace a file that is in use by another program (robustness
+ *      case).
+ *
+ * INPUTS:
+ *      - A file that already exists on disk, and that is held open such that it
+ *        cannot be replaced.
+ *
+ * EXPECTED RESULTS:
+ *      - A writeError() signal is received with an error message.
+ *      - A writeComplete() signal is NOT received.
+ *      - The original file is unchanged.
+ */
+void AsyncTextWriterTest::writeFailureKeepsOriginalFile()
+{
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+
+    const QString fileName = dir.filePath("inuse.txt");
+    QFile file(fileName);
+    QVERIFY(file.open(QIODevice::WriteOnly));
+    file.write("original");
+    file.close();
+
+    AsyncTextWriter writer(fileName);
+    QSignalSpy completeSpy(&writer, &AsyncTextWriter::writeComplete);
+    QSignalSpy errorSpy(&writer, &AsyncTextWriter::writeError);
+
+    // Windows does not allow replacing a file while it is open.
+    QVERIFY(file.open(QIODevice::ReadOnly));
+
+    QVERIFY(writer.write("changed"));
+    writer.waitForFinished();
+
+    QCOMPARE(completeSpy.count(), 0);
+    QCOMPARE(errorSpy.count(), 1);
+    QVERIFY(!errorSpy.at(0).at(0).toString().isEmpty());
+    QCOMPARE(file.readAll(), QByteArray("original"));
 }
 
 QTEST_MAIN(AsyncTextWriterTest)
