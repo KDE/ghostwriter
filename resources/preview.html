@@ -68,25 +68,6 @@ SPDX-License-Identifier: GPL-3.0-or-later
                     this.loadStyleSheet = this.loadStyleSheet.bind(this);
                     this.updateLivePreview = this.updateLivePreview.bind(this);
                     this.setMathEnabled = this.setMathEnabled.bind(this);
-                    this.scrollToChange = this.scrollToChange.bind(this);
-
-                    this.mutationObserver = new MutationObserver(
-                        this.scrollToChange
-                    );
-
-                    this.scrollElement = null;
-
-                    this.mutationObserver.observe(
-                        document.getElementById("livepreviewplaceholder"),
-                        {
-                            attributes: true,
-                            characterData: true,
-                            childList: true,
-                            subtree: true,
-                            attributeOldValue: false,
-                            characterDataOldValue: false
-                        }
-                    );
 
                     this.state = {
                         livePreviewHTML: '',
@@ -128,14 +109,33 @@ SPDX-License-Identifier: GPL-3.0-or-later
                 }
 
                 updateLivePreview(html) {
-                    this.setState({ livePreviewHTML: html });
+                    var scrollX = window.scrollX;
+                    var scrollY = window.scrollY;
 
-                    // Call MathJax to update document, if the library is
-                    // available and the math feature is enabled.
-                    if ((typeof window.MathJax !== 'undefined')
-                            && (this.state.mathEnabled)) {
-                        window.MathJax.typeset();
-                    }
+                    this.setState({ livePreviewHTML: html }, () => {
+                        // Call MathJax to update document, if the library is
+                        // available and the math feature is enabled.
+                        var typesetResult = null;
+
+                        if ((typeof window.MathJax !== 'undefined')
+                                && (this.state.mathEnabled)) {
+                            typesetResult = window.MathJax.typeset();
+                        }
+
+                        // React replaces the rendered HTML on every update.
+                        // Restore the previous scroll position so editing near
+                        // the end of a document does not jump the preview back
+                        // to the top.
+                        var restoreScroll = function () {
+                            window.scrollTo(scrollX, scrollY);
+                        };
+
+                        if (typesetResult && (typeof typesetResult.then === 'function')) {
+                            typesetResult.then(restoreScroll);
+                        } else {
+                            restoreScroll();
+                        }
+                    });
                 }
 
                 setMathEnabled(enabled) {
@@ -153,49 +153,6 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
                 getLivePreviewContent() {
                     return this.state.livePreviewHTML;
-                }
-
-                scrollToChange(mutations) {
-                    var scrollToNode = null;
-
-                    for (var i = 0; i < mutations.length; i++) {
-                        var mutation = mutations[0];
-
-                        if ("attributes" === mutation.type) {
-                            scrollToNode = mutation.target;
-                        }
-                        else if ("characterData" === mutation.type) {
-                            scrollToNode = mutation.target.parentNode;
-                        }
-                        else if ("childList" === mutation.type) {
-                            if (mutation.addedNodes.length > 0) {
-                                for (var j = 0; j < mutation.addedNodes.length; j++) {
-                                    if (1 === mutation.addedNodes[j].nodeType) {
-                                        scrollToNode = mutation.addedNodes[j];
-                                        break;
-                                    }
-                                }
-                            }
-                            else if (mutation.removedNodes.length > 0) {
-                                scrollToNode = mutation.removedNodes[0].previousSibling;
-
-                                // If there is no previous sibling to the deleted nodes, then
-                                // go to the parent node.
-                                //
-                                if (!scrollToNode) {
-                                    scrollToNode = mutation.target;
-                                }
-                            }
-                        }
-                        else {
-                            console.error("Unsupported mutation type from MutationObserver: "
-                                + mutation.type);
-                        }
-                    }
-
-                    if (scrollToNode && (typeof scrollToNode.scrollIntoView !== 'undefined')) {
-                        scrollToNode.scrollIntoView();
-                    }
                 }
 
                 render() {
